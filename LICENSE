@@ -20,6 +20,3 @@ LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
 OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
 SOFTWARE.
 
-This license covers the format, the schema (schema/) and the tools (tools/).
-The score sheets in sheets/ and index.json are dedicated to the public domain
-under CC0 1.0: see LICENSE-SHEETS.
