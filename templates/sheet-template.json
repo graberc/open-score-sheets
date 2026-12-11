@@ -1,0 +1,34 @@
+{
+  "$schema": "https://raw.githubusercontent.com/graberc/open-score-sheets/main/schema/open-score-sheet-0.3.json",
+  "format": "open-score-sheet/0.3",
+  "id": "bgg-BGGID-base",
+  "game": { "name": "GAME NAME", "bgg_id": 0, "edition": "base game" },
+  "players": { "min": 2, "max": 4, "scoring": "per_player" },
+  "win": "highest",
+  "blocks": [
+    { "id": "points_row", "label": "ROW NAME IN YOUR OWN WORDS", "type": "points", "min": 0 },
+    { "id": "count_row", "label": "ROW NAME (each is worth 2)", "type": "count", "value": 2 },
+    { "id": "bonus_row", "label": "ROW NAME (bonus)", "type": "check", "value": 5 },
+    { "id": "tie_row", "label": "ROW NAME (for ties)", "type": "reference", "counts_toward_total": false }
+  ],
+  "sections": [
+    { "id": "main", "title": "SECTION NAME", "blocks": ["points_row", "count_row", "bonus_row"] }
+  ],
+  "tiebreakers": [
+    { "block": "tie_row", "order": "most" },
+    { "outcome": "shared" }
+  ],
+  "tests": [
+    { "values": { "points_row": 10, "count_row": 3, "bonus_row": true, "tie_row": 4 }, "total": 21 },
+    { "values": { "points_row": 0, "count_row": 0, "bonus_row": false, "tie_row": 0 }, "total": 0 }
+  ],
+  "meta": {
+    "made_with": "AI MODEL NAME, from the official rulebook",
+    "license": "CC0-1.0",
+    "updated": "YYYY-MM-DD",
+    "reviewed": false,
+    "notes": "Not checked at a real table yet.",
+    "source_url": "https://OFFICIAL RULEBOOK LINK",
+    "source_page": "PAGE NUMBER, e.g. page 12"
+  }
+}
