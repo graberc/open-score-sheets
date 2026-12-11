@@ -467,6 +467,26 @@ def changed_sheets(base):
     return {ROOT / p for p in out.split()}
 
 
+# What someone who isn't a maintainer may change in a pull request: sheets (no deleting) and the work lists.
+# Everything else (this checker, the format, templates, docs, GitHub settings) only a maintainer changes.
+OPEN_PATHS = ("sheets/", "work-lists/", "index.json")
+
+
+def outside_changes(base):
+    """Files a non-maintainer's pull request may not touch: deletions of sheets, and anything outside OPEN_PATHS."""
+    out = subprocess.run(["git", "diff", "--name-status", f"{base}...HEAD"],
+                         cwd=ROOT, capture_output=True, text=True, check=True).stdout
+    bad = []
+    for line in out.splitlines():
+        status, *paths = line.split("\t")
+        for path in paths:
+            if not path.startswith(OPEN_PATHS):
+                bad.append(f"{path}: only a maintainer can change this file")
+            elif status.startswith("D") and path.startswith("sheets/"):
+                bad.append(f"{path}: only a maintainer can delete a sheet")
+    return sorted(set(bad))
+
+
 def main():
     if "--block-word" in sys.argv:
         word = sys.argv[sys.argv.index("--block-word") + 1].lower().translate(LEET)
@@ -479,6 +499,10 @@ def main():
     author, base = os.environ.get("PR_AUTHOR"), os.environ.get("PR_BASE")
     guarded = changed_sheets(base) if author and base and author not in MAINTAINERS else set()
     entries, failed = [], 0
+    if author and base and author not in MAINTAINERS:
+        for problem in outside_changes(base):
+            failed += 1
+            print(f"FAIL {problem}")
     for path in sorted((ROOT / "sheets").glob("*/*.json")):
         sheet, errors = check(path)
         rel = path.relative_to(ROOT).as_posix()
@@ -514,8 +538,12 @@ def main():
         index_path.write_text(text, encoding="utf-8")
         print(f"wrote index.json ({len(entries)} sheets)")
     elif not index_path.exists() or index_path.read_text(encoding="utf-8") != text:
-        print("FAIL index.json is out of date: run  python3 tools/check.py --write")
-        failed += 1
+        if base:
+            # A pull request needn't rebuild it: GitHub rebuilds index.json on main after the merge.
+            print("note index.json will be rebuilt automatically after this is merged")
+        else:
+            print("FAIL index.json is out of date: run  python3 tools/check.py --write")
+            failed += 1
     print(f"\n{len(entries)} sheets passed, {failed} problem(s)")
     return 1 if failed else 0
 

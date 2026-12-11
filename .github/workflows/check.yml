@@ -18,8 +18,39 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: "3.12"
-      - name: Check every sheet (worked examples, text, verified status)
+      # On a pull request, check with main's own checker, so a pull request can't loosen the checks on itself.
+      - name: Use main's checker
+        if: github.event_name == 'pull_request'
+        run: git checkout "${{ github.event.pull_request.base.sha }}" -- tools
+      - name: Check every sheet (worked examples, text, verified status, files changed)
         env:
           PR_AUTHOR: ${{ github.event.pull_request.user.login }}
           PR_BASE: ${{ github.event.pull_request.base.sha }}
-        run: python3 tools/check.py
+        # On main, index.json may lag a merge by a minute until rebuild-index below catches up.
+        run: python3 tools/check.py ${{ github.event_name == 'push' && '--write' || '' }}
+
+  # After a merge, rebuild index.json so contributors working in a browser never have to.
+  rebuild-index:
+    if: github.event_name == 'push'
+    needs: check
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    concurrency:
+      group: rebuild-index
+      cancel-in-progress: false
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Rebuild index.json and commit it if it changed
+        run: |
+          git pull --ff-only origin main
+          python3 tools/check.py --write
+          if ! git diff --quiet -- index.json; then
+            git config user.name "github-actions[bot]"
+            git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+            git commit -m "Rebuild index.json after merge" -- index.json
+            git push origin HEAD:main || echo "::warning::Could not push index.json (main is protected); a maintainer rebuilds it with python3 tools/check.py --write"
+          fi

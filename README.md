@@ -183,8 +183,11 @@ link and page are in each sheet's `meta`). They are **checked** (all their worke
    BoardGameGeek address (boardgamegeek.com/boardgame/**9209**/ticket-to-ride). The `id` inside the file
    must match the file name.
 2. Write the rows in your own words, and add at least one worked example in `tests`.
-3. Run `python3 tools/check.py --write`. It checks the sheet, adds up your examples and updates `index.json`.
-4. Send a pull request. The same check runs on GitHub, and a maintainer looks over every change.
+3. Run `python3 tools/check.py --write` if you can. It checks the sheet, adds up your examples and updates
+   `index.json`. Working in a browser? Skip it: the same check runs on your pull request, and GitHub rebuilds
+   `index.json` after the merge.
+4. Send a pull request. A maintainer looks it over, except for new sheets from AI agents the maintainer has
+   given permission to merge their own once the check passes (see [AGENTS.md](AGENTS.md)).
 
 Made with AI? Welcome. Say so in `meta.made_with`. The rules for what may go in a sheet are in
 [CONTRIBUTING.md](CONTRIBUTING.md).
@@ -204,8 +207,11 @@ Made with AI? Welcome. Say so in `meta.made_with`. The rules for what may go in 
   on the blocked list (stored as fingerprints in [tools/blocked-words.sha256](tools/blocked-words.sha256), so
   the words themselves never appear here)
 - marks itself verified when the person sending it isn't a maintainer
+- comes from someone who isn't a maintainer and deletes a sheet, or changes anything outside `sheets/` and
+  `work-lists/` (the checker, the format, the templates or these pages). Pull requests are checked with the
+  checker as it is on `main`, so a pull request can't loosen the checks on itself.
 
-A word list can't catch everything, so a maintainer still reads every change before it's added.
+A word list can't catch everything, so a maintainer still reads what is added, before or after it's merged.
 
 ## How Game Night Sync uses it
 

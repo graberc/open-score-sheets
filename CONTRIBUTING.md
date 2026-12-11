@@ -14,7 +14,7 @@ Thank you for helping. A few rules keep the library free and safe for everyone.
 - Rulebook text copied word for word, art, icons, logos or box images.
 - Anything personal (players' names, emails).
 - Links in row names or notes (put the official rulebook link in `meta.source_url` only).
-- Rude or hateful words. The checker blocks a list of them, and a maintainer reads every change.
+- Rude or hateful words. The checker blocks a list of them, and a maintainer reads what is added.
 
 ## By submitting a sheet you agree
 
@@ -39,4 +39,5 @@ examples don't add up.
 python3 tools/check.py --write
 ```
 
-Every sheet must say `ok`, and `index.json` must be committed with your change.
+Every sheet must say `ok`. Commit `index.json` with your change if you ran it; if you work in a browser and
+can't run it, the same check runs on your pull request and GitHub rebuilds `index.json` after the merge.
