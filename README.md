@@ -184,6 +184,10 @@ link and page are in each sheet's `meta`). They are **checked** (all their worke
 Made with AI? Welcome. Say so in `meta.made_with`. The rules for what may go in a sheet are in
 [CONTRIBUTING.md](CONTRIBUTING.md).
 
+**AI agents:** follow [AGENTS.md](AGENTS.md), step by step. Start from a blank template in
+[templates/](templates/) ([a base game](templates/sheet-template.json) or
+[an expansion](templates/addon-template.json)); the checker skips that folder.
+
 ## What the checker guards
 
 [tools/check.py](tools/check.py) runs on every change and refuses a sheet that:
