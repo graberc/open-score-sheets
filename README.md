@@ -121,7 +121,6 @@ The add-on's worked examples are checked against the combined sheet.
   "addon": {
     "base": "bgg-204583-base",
     "changes": [{ "id": "wheat", "label": "Wheat fields: squares × crowns (crowns under a giant don't count)" }],
-    "hides": ["middle", "harmony"],
     "adds": [{ "id": "challenges", "label": "Challenge tiles", "type": "points", "min": 0 }]
   },
   "players": { "max": 5 },

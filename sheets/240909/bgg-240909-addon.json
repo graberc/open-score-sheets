@@ -36,10 +36,6 @@
         "label": "Mines: squares × crowns (crowns under a giant don't count)"
       }
     ],
-    "hides": [
-      "middle",
-      "harmony"
-    ],
     "adds": [
       {
         "id": "challenges",
@@ -72,6 +68,8 @@
         "swamp": 0,
         "mine": 9,
         "challenges": 20,
+        "middle": true,
+        "harmony": false,
         "largest": 6,
         "crowns": 9
       },
@@ -79,13 +77,29 @@
         "lands": 39,
         "giants": 20
       },
-      "total": 59
+      "total": 69
+    },
+    {
+      "values": {
+        "wheat": 12,
+        "forest": 8,
+        "lake": 6,
+        "grass": 4,
+        "swamp": 0,
+        "mine": 9,
+        "challenges": 20,
+        "middle": true,
+        "harmony": true,
+        "largest": 6,
+        "crowns": 9
+      },
+      "total": 74
     }
   ],
   "meta": {
     "author": "Chris Graber",
     "made_with": "hand (example add-on for format 0.3)",
-    "notes": "Example add-on. It hides the base game's optional Middle Kingdom and Harmony rows to show how hiding works; check that against the rulebook. Not checked at a real table yet.",
+    "notes": "Example add-on. The base game's optional Middle Kingdom and Harmony bonuses stay available. Not checked at a real table yet.",
     "license": "CC0-1.0",
     "updated": "2026-12-11",
     "reviewed": false
