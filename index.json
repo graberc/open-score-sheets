@@ -1,5 +1,5 @@
 {
-  "format": "open-score-sheet/0.3",
+  "format": "open-score-sheet/0.4",
   "count": 78,
   "sheets": [
     {
@@ -633,7 +633,7 @@
       "bgg_id": 316554,
       "edition": "Dune: Imperium 2020 base 3-4 player competitive rules; solo/two-player supplement and expansions excluded",
       "path": "sheets/316554/bgg-316554-top100.json",
-      "format": "open-score-sheet/0.1",
+      "format": "open-score-sheet/0.4",
       "kind": "sheet",
       "updated": "2026-12-11",
       "badge": "checked",
@@ -837,7 +837,7 @@
       "bgg_id": 397598,
       "edition": "Uprising 3-4 player base rules, main rulebook 2023-10-12; solo/2-player supplements, CHOAM, modules and 6-player excluded",
       "path": "sheets/397598/bgg-397598-top100.json",
-      "format": "open-score-sheet/0.1",
+      "format": "open-score-sheet/0.4",
       "kind": "sheet",
       "updated": "2026-12-11",
       "badge": "checked",

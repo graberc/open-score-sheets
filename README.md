@@ -90,11 +90,16 @@ The whole game says how it is won, and the sheet covers every ending we've found
 | Teams or one shared column | Tichu teams, Hanabi | `players.scoring`: `per_team` (with `teams`) or `shared` |
 
 Also:
-- `tiebreakers`: rows to compare in order (`most` or `least`), then an `outcome` (`shared`, `replay`, `first_player_loses`).
+- `tiebreakers`: rows to compare in order (`most` or `least`), as many as the rulebook lists, then an `outcome`
+  (`shared`, `replay`, `first_player_loses`). Dune: Imperium compares spice, then Solari, then water, then
+  garrisoned troops (rulebook, Endgame).
 - `sections` (optional): headings that group rows.
+- `end_of_game` (0.4, on a section or a row): scored once the game is over, not during play, like Dune: Imperium's
+  Endgame Intrigue cards or final goal tiles. Apps show these under "At the end of the game" and remind players
+  to score them.
 
-Every field is described in the rule file, [schema/open-score-sheet-0.3.json](schema/open-score-sheet-0.3.json).
-Sheets written for versions 0.1 and 0.2 are still valid; each version only adds. See the examples:
+Every field is described in the rule file, [schema/open-score-sheet-0.4.json](schema/open-score-sheet-0.4.json).
+Sheets written for versions 0.1, 0.2 and 0.3 are still valid; each version only adds. See the examples:
 [King of Tokyo](sheets/70323/bgg-70323-base.json), [Clank!](sheets/201808/bgg-201808-base.json),
 [Pandemic](sheets/30549/bgg-30549-base.json), [Hanabi](sheets/98778/bgg-98778-base.json) and
 [Tichu](sheets/215/bgg-215-base.json).

@@ -1,26 +1,102 @@
 {
-  "$schema": "https://raw.githubusercontent.com/graberc/open-score-sheets/main/schema/open-score-sheet-0.3.json",
-  "format": "open-score-sheet/0.3",
+  "$schema": "https://raw.githubusercontent.com/graberc/open-score-sheets/main/schema/open-score-sheet-0.4.json",
+  "format": "open-score-sheet/0.4",
   "id": "bgg-BGGID-base",
-  "game": { "name": "GAME NAME", "bgg_id": 0, "edition": "base game" },
-  "players": { "min": 2, "max": 4, "scoring": "per_player" },
+  "game": {
+    "name": "GAME NAME",
+    "bgg_id": 0,
+    "edition": "base game"
+  },
+  "players": {
+    "min": 2,
+    "max": 4,
+    "scoring": "per_player"
+  },
   "win": "highest",
   "blocks": [
-    { "id": "points_row", "label": "ROW NAME IN YOUR OWN WORDS", "type": "points", "min": 0 },
-    { "id": "count_row", "label": "ROW NAME (each is worth 2)", "type": "count", "value": 2 },
-    { "id": "bonus_row", "label": "ROW NAME (bonus)", "type": "check", "value": 5 },
-    { "id": "tie_row", "label": "ROW NAME (for ties)", "type": "reference", "counts_toward_total": false }
+    {
+      "id": "points_row",
+      "label": "ROW NAME IN YOUR OWN WORDS",
+      "type": "points",
+      "min": 0
+    },
+    {
+      "id": "count_row",
+      "label": "ROW NAME (each is worth 2)",
+      "type": "count",
+      "value": 2
+    },
+    {
+      "id": "bonus_row",
+      "label": "ROW NAME (bonus)",
+      "type": "check",
+      "value": 5
+    },
+    {
+      "id": "tie_row",
+      "label": "ROW NAME (only for ties, e.g. money left)",
+      "type": "reference",
+      "counts_toward_total": false
+    },
+    {
+      "id": "tie_row_2",
+      "label": "ROW NAME (second tiebreak)",
+      "type": "reference",
+      "counts_toward_total": false
+    }
   ],
   "sections": [
-    { "id": "main", "title": "SECTION NAME", "blocks": ["points_row", "count_row", "bonus_row"] }
+    {
+      "id": "main",
+      "title": "During the game",
+      "blocks": [
+        "points_row",
+        "count_row"
+      ]
+    },
+    {
+      "id": "end",
+      "title": "At the end of the game",
+      "blocks": [
+        "bonus_row"
+      ],
+      "end_of_game": true
+    }
   ],
   "tiebreakers": [
-    { "block": "tie_row", "order": "most" },
-    { "outcome": "shared" }
+    {
+      "block": "tie_row",
+      "order": "most"
+    },
+    {
+      "block": "tie_row_2",
+      "order": "most"
+    },
+    {
+      "outcome": "shared"
+    }
   ],
   "tests": [
-    { "values": { "points_row": 10, "count_row": 3, "bonus_row": true, "tie_row": 4 }, "total": 21 },
-    { "values": { "points_row": 0, "count_row": 0, "bonus_row": false, "tie_row": 0 }, "total": 0 }
+    {
+      "values": {
+        "points_row": 10,
+        "count_row": 3,
+        "bonus_row": true,
+        "tie_row": 4,
+        "tie_row_2": 4
+      },
+      "total": 21
+    },
+    {
+      "values": {
+        "points_row": 0,
+        "count_row": 0,
+        "bonus_row": false,
+        "tie_row": 0,
+        "tie_row_2": 0
+      },
+      "total": 0
+    }
   ],
   "meta": {
     "made_with": "AI MODEL NAME, from the official rulebook",

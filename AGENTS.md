@@ -18,7 +18,7 @@ library. Follow these steps in order. A maintainer reads every pull request befo
 1. [README.md](README.md): what a sheet looks like, the row types and how games end.
 2. [CONTRIBUTING.md](CONTRIBUTING.md): what may and may not go in a sheet.
 3. The newest rule file in [schema/](schema/) (the highest number, now
-   [open-score-sheet-0.3.json](schema/open-score-sheet-0.3.json)). Use its `format` value in your sheet.
+   [open-score-sheet-0.4.json](schema/open-score-sheet-0.4.json)). Use its `format` value in your sheet.
 
 ## 2. Check the game isn't already here
 
@@ -61,9 +61,10 @@ match the folder. Replace every CAPITALS placeholder, and delete template rows y
 | `reference` | a number | nothing: only used for ties (`counts_toward_total: false`) |
 
 Main game options: `win` (`highest`, `lowest`, `cooperative`, or a list like a target score),
-`tiebreakers` (rows to compare, then `shared`), `players` (`min`, `max`, `scoring`: `per_player`,
-`per_team` or `shared`), `sections` (headings, with `subtotal: true` for a running total), `knockout`
-and `outcome`. Every field is described in the rule file.
+`tiebreakers` (every tiebreak the rulebook lists, in its order, then `shared`), `players` (`min`, `max`,
+`scoring`: `per_player`, `per_team` or `shared`), `sections` (headings, with `subtotal: true` for a running
+total, and `end_of_game: true` for scoring done once the game is over, like bonus cards or final goals),
+`knockout` and `outcome`. Every field is described in the rule file.
 
 ### The meta block
 

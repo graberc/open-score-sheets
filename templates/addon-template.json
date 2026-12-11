@@ -1,6 +1,6 @@
 {
-  "$schema": "https://raw.githubusercontent.com/graberc/open-score-sheets/main/schema/open-score-sheet-0.3.json",
-  "format": "open-score-sheet/0.3",
+  "$schema": "https://raw.githubusercontent.com/graberc/open-score-sheets/main/schema/open-score-sheet-0.4.json",
+  "format": "open-score-sheet/0.4",
   "id": "bgg-EXPANSIONBGGID-addon",
   "game": { "name": "GAME NAME: EXPANSION NAME", "bgg_id": 0, "edition": "expansion" },
   "addon": {

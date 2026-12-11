@@ -1,6 +1,6 @@
 {
-  "$schema": "https://raw.githubusercontent.com/graberc/open-score-sheets/main/schema/open-score-sheet-0.1.json",
-  "format": "open-score-sheet/0.1",
+  "$schema": "https://raw.githubusercontent.com/graberc/open-score-sheets/main/schema/open-score-sheet-0.4.json",
+  "format": "open-score-sheet/0.4",
   "id": "bgg-397598-top100",
   "game": {
     "name": "Dune: Imperium – Uprising",
@@ -22,7 +22,7 @@
     },
     {
       "id": "endgame_intrigue_vp_delta",
-      "label": "Net VP from resolved Endgame Intrigue",
+      "label": "Endgame Intrigue cards (net VP)",
       "type": "points"
     },
     {
@@ -56,11 +56,17 @@
   ],
   "sections": [
     {
-      "title": "Scoring",
+      "title": "During the game",
       "blocks": [
-        "score_track_vp",
-        "endgame_intrigue_vp_delta"
+        "score_track_vp"
       ]
+    },
+    {
+      "title": "At the end of the game",
+      "blocks": [
+        "endgame_intrigue_vp_delta"
+      ],
+      "end_of_game": true
     },
     {
       "title": "Tie-breaks",

@@ -29,8 +29,9 @@ import sys
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
-FORMATS = {"open-score-sheet/0.1", "open-score-sheet/0.2", "open-score-sheet/0.3"}
-CURRENT = "open-score-sheet/0.3"
+FORMATS = {"open-score-sheet/0.1", "open-score-sheet/0.2", "open-score-sheet/0.3", "open-score-sheet/0.4"}
+CURRENT = "open-score-sheet/0.4"
+ADDON_FORMATS = {"open-score-sheet/0.3", "open-score-sheet/0.4"}
 TYPES = {"points", "count", "table", "sets", "majority", "check", "per_round", "formula", "reference"}
 NEEDS = {"count": "value", "table": "table", "sets": "table", "majority": "places", "formula": "expr"}
 WINS = {"highest", "lowest", "cooperative", "none"}
@@ -283,10 +284,14 @@ def structure_problems(sheet, path):
             errors.append(f"block '{bid}': chips must be numbers")
         if b.get("per") is not None and not (isinstance(b["per"], (int, float)) and b["per"] > 0):
             errors.append(f"block '{bid}': per must be a number above 0")
+        if "end_of_game" in b and not isinstance(b["end_of_game"], bool):
+            errors.append(f"block '{bid}': end_of_game must be true or false")
     section_ids = set()
     for s in sheet.get("sections", []):
         if "id" in s:
             section_ids.add(s["id"])
+        if "end_of_game" in s and not isinstance(s["end_of_game"], bool):
+            errors.append(f"section '{s.get('title')}': end_of_game must be true or false")
         for bid in s.get("blocks", []):
             if bid not in ids:
                 errors.append(f"section '{s.get('title')}' names unknown block '{bid}'")
@@ -409,8 +414,8 @@ def addon_problems(addon):
     errors = [f"missing '{k}'" for k in ("format", "id", "game", "addon", "tests") if k not in addon]
     if errors:
         return None, errors
-    if addon["format"] != "open-score-sheet/0.3":
-        errors.append("an add-on sheet needs format open-score-sheet/0.3")
+    if addon["format"] not in ADDON_FORMATS:
+        errors.append("an add-on sheet needs format open-score-sheet/0.3 or newer")
     if "blocks" in addon:
         errors.append("an add-on lists rows under addon.adds / changes / hides, not 'blocks'")
     a = addon["addon"]
