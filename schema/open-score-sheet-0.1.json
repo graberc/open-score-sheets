@@ -1,0 +1,368 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://raw.githubusercontent.com/graberc/open-score-sheets/main/schema/open-score-sheet-0.1.json",
+  "title": "Open Score Sheet v0.1",
+  "description": "An open board game score sheet. MIT license for this schema; shared sheets are CC0. Holds field names and math only, never rulebook text or art.",
+  "type": "object",
+  "required": [
+    "format",
+    "id",
+    "game",
+    "win",
+    "blocks"
+  ],
+  "properties": {
+    "$schema": {
+      "type": "string"
+    },
+    "format": {
+      "const": "open-score-sheet/0.1"
+    },
+    "id": {
+      "type": "string",
+      "pattern": "^[a-z0-9][a-z0-9-]*$"
+    },
+    "game": {
+      "type": "object",
+      "required": [
+        "name"
+      ],
+      "properties": {
+        "name": {
+          "type": "string"
+        },
+        "bgg_id": {
+          "type": "integer"
+        },
+        "edition": {
+          "type": "string"
+        },
+        "expansions": {
+          "type": "array",
+          "items": {
+            "type": "integer"
+          }
+        }
+      }
+    },
+    "players": {
+      "type": "object",
+      "properties": {
+        "min": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "max": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "scoring": {
+          "enum": [
+            "per_player",
+            "per_team",
+            "shared"
+          ]
+        }
+      }
+    },
+    "win": {
+      "enum": [
+        "highest",
+        "lowest",
+        "cooperative",
+        "none"
+      ]
+    },
+    "sections": {
+      "description": "Optional headings that group blocks, in order.",
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": [
+          "title",
+          "blocks"
+        ],
+        "properties": {
+          "title": {
+            "type": "string"
+          },
+          "blocks": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          }
+        }
+      }
+    },
+    "blocks": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "$ref": "#/$defs/block"
+      }
+    },
+    "tiebreakers": {
+      "type": "array",
+      "items": {
+        "oneOf": [
+          {
+            "type": "object",
+            "required": [
+              "block",
+              "order"
+            ],
+            "properties": {
+              "block": {
+                "type": "string"
+              },
+              "order": {
+                "enum": [
+                  "most",
+                  "least"
+                ]
+              }
+            }
+          },
+          {
+            "type": "object",
+            "required": [
+              "outcome"
+            ],
+            "properties": {
+              "outcome": {
+                "enum": [
+                  "shared",
+                  "replay",
+                  "first_player_loses"
+                ]
+              }
+            }
+          }
+        ]
+      }
+    },
+    "tests": {
+      "description": "Worked examples: these values must add up to this total.",
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": [
+          "values",
+          "total"
+        ],
+        "properties": {
+          "values": {
+            "type": "object",
+            "additionalProperties": {
+              "type": [
+                "number",
+                "boolean",
+                "array"
+              ]
+            }
+          },
+          "total": {
+            "type": "number"
+          },
+          "others": {
+            "description": "Other players' values, for majority blocks.",
+            "type": "array",
+            "items": {
+              "type": "object"
+            }
+          }
+        }
+      }
+    },
+    "meta": {
+      "type": "object",
+      "properties": {
+        "author": {
+          "type": "string"
+        },
+        "made_with": {
+          "description": "hand, builder, or the AI model name",
+          "type": "string"
+        },
+        "license": {
+          "type": "string",
+          "default": "CC0-1.0"
+        },
+        "updated": {
+          "type": "string",
+          "format": "date"
+        },
+        "source_page": {
+          "description": "Rulebook page the scoring comes from (a page number, never text).",
+          "type": "string"
+        },
+        "reviewed": {
+          "type": "boolean"
+        }
+      }
+    }
+  },
+  "$defs": {
+    "block": {
+      "type": "object",
+      "required": [
+        "id",
+        "label",
+        "type"
+      ],
+      "properties": {
+        "id": {
+          "type": "string",
+          "pattern": "^[a-z0-9_]+$"
+        },
+        "label": {
+          "type": "string"
+        },
+        "icon": {
+          "type": "string"
+        },
+        "color": {
+          "type": "string"
+        },
+        "type": {
+          "enum": [
+            "points",
+            "count",
+            "table",
+            "sets",
+            "majority",
+            "check",
+            "per_round",
+            "formula"
+          ]
+        },
+        "min": {
+          "type": "number"
+        },
+        "max": {
+          "type": "number"
+        },
+        "value": {
+          "description": "count: points per item. check: points if yes.",
+          "type": "number"
+        },
+        "table": {
+          "description": "table: points for 0, 1, 2, ... items. sets: points for 0, 1, 2, ... full sets. Past the end, the last value repeats.",
+          "type": "array",
+          "items": {
+            "type": "number"
+          }
+        },
+        "kinds": {
+          "description": "sets: names of the different things that make a set.",
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "places": {
+          "description": "majority: points for 1st, 2nd, ... place.",
+          "type": "array",
+          "items": {
+            "type": "number"
+          }
+        },
+        "ties": {
+          "description": "majority: how tied players share points.",
+          "enum": [
+            "split_down",
+            "all_get",
+            "none_get"
+          ]
+        },
+        "rounds": {
+          "description": "per_round: number of rounds.",
+          "type": "integer"
+        },
+        "expr": {
+          "description": "formula: arithmetic using block ids, + - * / ( ), floor(), max(), min(). Example: floor((coins + gems) / 3)",
+          "type": "string"
+        },
+        "counts_toward_total": {
+          "description": "False for values only used by tiebreakers.",
+          "type": "boolean",
+          "default": true
+        }
+      },
+      "allOf": [
+        {
+          "if": {
+            "properties": {
+              "type": {
+                "const": "count"
+              }
+            }
+          },
+          "then": {
+            "required": [
+              "value"
+            ]
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "type": {
+                "const": "table"
+              }
+            }
+          },
+          "then": {
+            "required": [
+              "table"
+            ]
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "type": {
+                "const": "sets"
+              }
+            }
+          },
+          "then": {
+            "required": [
+              "table",
+              "kinds"
+            ]
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "type": {
+                "const": "majority"
+              }
+            }
+          },
+          "then": {
+            "required": [
+              "places"
+            ]
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "type": {
+                "const": "formula"
+              }
+            }
+          },
+          "then": {
+            "required": [
+              "expr"
+            ]
+          }
+        }
+      ]
+    }
+  }
+}

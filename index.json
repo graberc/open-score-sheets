@@ -1,0 +1,33 @@
+{
+  "format": "open-score-sheet/0.1",
+  "count": 3,
+  "sheets": [
+    {
+      "id": "bgg-230802-base",
+      "name": "Azul",
+      "bgg_id": 230802,
+      "edition": "base game",
+      "path": "sheets/230802/bgg-230802-base.json",
+      "updated": "2026-12-11",
+      "reviewed": true
+    },
+    {
+      "id": "bgg-266192-base",
+      "name": "Wingspan",
+      "bgg_id": 266192,
+      "edition": "base game",
+      "path": "sheets/266192/bgg-266192-base.json",
+      "updated": "2026-12-11",
+      "reviewed": false
+    },
+    {
+      "id": "bgg-9209-base",
+      "name": "Ticket to Ride",
+      "bgg_id": 9209,
+      "edition": "base game (USA map)",
+      "path": "sheets/9209/bgg-9209-base.json",
+      "updated": "2026-12-11",
+      "reviewed": false
+    }
+  ]
+}

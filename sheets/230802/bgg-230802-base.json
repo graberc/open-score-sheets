@@ -1,0 +1,76 @@
+{
+  "$schema": "https://raw.githubusercontent.com/graberc/open-score-sheets/main/schema/open-score-sheet-0.1.json",
+  "format": "open-score-sheet/0.1",
+  "id": "bgg-230802-base",
+  "game": {
+    "name": "Azul",
+    "bgg_id": 230802,
+    "edition": "base game"
+  },
+  "players": {
+    "min": 2,
+    "max": 4,
+    "scoring": "per_player"
+  },
+  "win": "highest",
+  "blocks": [
+    {
+      "id": "wall",
+      "label": "Points on the wall",
+      "type": "points"
+    },
+    {
+      "id": "rows",
+      "label": "Full rows",
+      "type": "count",
+      "value": 2
+    },
+    {
+      "id": "columns",
+      "label": "Full columns",
+      "type": "count",
+      "value": 7
+    },
+    {
+      "id": "colours",
+      "label": "Colours with all 5 tiles",
+      "type": "count",
+      "value": 10
+    },
+    {
+      "id": "floor",
+      "label": "Floor penalty (end of game)",
+      "type": "points",
+      "min": -14,
+      "max": 0
+    }
+  ],
+  "tiebreakers": [
+    {
+      "block": "rows",
+      "order": "most"
+    },
+    {
+      "outcome": "shared"
+    }
+  ],
+  "tests": [
+    {
+      "values": {
+        "wall": 40,
+        "rows": 2,
+        "columns": 1,
+        "colours": 1,
+        "floor": -2
+      },
+      "total": 59
+    }
+  ],
+  "meta": {
+    "author": "Chris Graber",
+    "made_with": "hand",
+    "license": "CC0-1.0",
+    "updated": "2026-12-11",
+    "reviewed": true
+  }
+}

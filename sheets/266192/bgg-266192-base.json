@@ -1,0 +1,94 @@
+{
+  "$schema": "https://raw.githubusercontent.com/graberc/open-score-sheets/main/schema/open-score-sheet-0.1.json",
+  "format": "open-score-sheet/0.1",
+  "id": "bgg-266192-base",
+  "game": {
+    "name": "Wingspan",
+    "bgg_id": 266192,
+    "edition": "base game"
+  },
+  "players": {
+    "min": 1,
+    "max": 5,
+    "scoring": "per_player"
+  },
+  "win": "highest",
+  "blocks": [
+    {
+      "id": "birds",
+      "label": "Birds",
+      "type": "points",
+      "min": 0
+    },
+    {
+      "id": "bonus",
+      "label": "Bonus cards",
+      "type": "points",
+      "min": 0
+    },
+    {
+      "id": "goals",
+      "label": "End-of-round goals",
+      "type": "points",
+      "min": 0
+    },
+    {
+      "id": "eggs",
+      "label": "Eggs",
+      "type": "count",
+      "value": 1,
+      "min": 0
+    },
+    {
+      "id": "cached",
+      "label": "Food on cards",
+      "type": "count",
+      "value": 1,
+      "min": 0
+    },
+    {
+      "id": "tucked",
+      "label": "Tucked cards",
+      "type": "count",
+      "value": 1,
+      "min": 0
+    },
+    {
+      "id": "unused_food",
+      "label": "Unused food (for ties)",
+      "type": "points",
+      "min": 0,
+      "counts_toward_total": false
+    }
+  ],
+  "tiebreakers": [
+    {
+      "block": "unused_food",
+      "order": "most"
+    },
+    {
+      "outcome": "shared"
+    }
+  ],
+  "tests": [
+    {
+      "values": {
+        "birds": 45,
+        "bonus": 8,
+        "goals": 12,
+        "eggs": 14,
+        "cached": 3,
+        "tucked": 6,
+        "unused_food": 2
+      },
+      "total": 88
+    }
+  ],
+  "meta": {
+    "author": "Chris Graber",
+    "made_with": "hand",
+    "license": "CC0-1.0",
+    "updated": "2026-12-11",
+    "reviewed": false
+  }
+}
