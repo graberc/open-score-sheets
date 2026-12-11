@@ -7,12 +7,17 @@ Uses only the Python standard library, so anyone can run it:
     python3 tools/check.py --write    # check all sheets and rewrite index.json
     python3 tools/check.py --block-word WORD   # add a word to the blocked list
 
+An add-on sheet (format 0.3) is for an expansion: it names its base game's sheet
+and lists the rows it adds, changes and hides. The checker lays it over the base
+sheet and checks the combined sheet, the same way an app shows it.
+
 For each sheet it checks the required fields, the block rules, the text and the
 file location, then works out every worked example in "tests" (totals, section
 subtotals, results and score bands) and compares them with the expected answers.
 It is also a short, readable reference for how an app should add up a sheet.
 """
 import ast
+import copy
 import hashlib
 import json
 import math
@@ -24,8 +29,8 @@ import sys
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
-FORMATS = {"open-score-sheet/0.1", "open-score-sheet/0.2"}
-CURRENT = "open-score-sheet/0.2"
+FORMATS = {"open-score-sheet/0.1", "open-score-sheet/0.2", "open-score-sheet/0.3"}
+CURRENT = "open-score-sheet/0.3"
 TYPES = {"points", "count", "table", "sets", "majority", "check", "per_round", "formula", "reference"}
 NEEDS = {"count": "value", "table": "table", "sets": "table", "majority": "places", "formula": "expr"}
 WINS = {"highest", "lowest", "cooperative", "none"}
@@ -337,11 +342,107 @@ def test_problems(sheet, ids, section_ids):
     return errors
 
 
+# ---------- expansion add-ons --------------------------------------------------------------------
+
+REPLACES = ("win", "tiebreakers", "outcome", "knockout")  # an add-on's own value replaces the base's
+
+
+def find_sheet(sheet_id):
+    hits = list((ROOT / "sheets").glob(f"*/{sheet_id}.json"))
+    return hits[0] if hits else None
+
+
+def apply_addon(base, addon):
+    """Lay an add-on over its base sheet. Returns (combined sheet, problems).
+
+    This is exactly what an app does when a player turns an expansion on:
+    hide rows, change rows, add the new rows (and sections) at the end, and take
+    the add-on's players, win, tiebreakers, outcome and knockout where it gives them.
+    """
+    errors = []
+    a = addon["addon"]
+    sheet = copy.deepcopy(base)
+    for k in ("format", "id", "game", "meta", "tests"):
+        if k in addon:
+            sheet[k] = copy.deepcopy(addon[k])
+    sheet.pop("$schema", None)
+    sheet["players"] = {**base.get("players", {}), **addon.get("players", {})}
+    for k in REPLACES:
+        if k in addon:
+            sheet[k] = copy.deepcopy(addon[k])
+    base_ids = {b["id"] for b in base.get("blocks", [])}
+    hides = set(a.get("hides", []))
+    for bid in sorted(hides - base_ids):
+        errors.append(f"add-on hides '{bid}', but the base sheet has no such row")
+    changes = {}
+    for c in a.get("changes", []):
+        bid = c.get("id")
+        if bid not in base_ids:
+            errors.append(f"add-on changes '{bid}', but the base sheet has no such row")
+        elif bid in hides:
+            errors.append(f"add-on both changes and hides '{bid}'")
+        else:
+            changes[bid] = c
+    blocks = []
+    for b in sheet.get("blocks", []):
+        if b["id"] in hides:
+            continue
+        blocks.append({**b, **changes.get(b["id"], {})})
+    for b in a.get("adds", []):
+        if b.get("id") in base_ids:
+            errors.append(f"add-on adds '{b.get('id')}', but the base sheet already has a row with that id")
+        blocks.append(copy.deepcopy(b))
+    sheet["blocks"] = blocks
+    sections = []
+    for s in sheet.get("sections", []):
+        sections.append({**s, "blocks": [x for x in s.get("blocks", []) if x not in hides]})
+    sheet["sections"] = sections + copy.deepcopy(a.get("sections", []))
+    if not sheet["sections"]:
+        del sheet["sections"]
+    for t in sheet.get("tiebreakers", []):
+        if t.get("block") in hides:
+            errors.append(f"tiebreaker uses '{t['block']}', which the add-on hides: give the add-on its own tiebreakers")
+    return sheet, errors
+
+
+def addon_problems(addon):
+    errors = [f"missing '{k}'" for k in ("format", "id", "game", "addon", "tests") if k not in addon]
+    if errors:
+        return None, errors
+    if addon["format"] != "open-score-sheet/0.3":
+        errors.append("an add-on sheet needs format open-score-sheet/0.3")
+    if "blocks" in addon:
+        errors.append("an add-on lists rows under addon.adds / changes / hides, not 'blocks'")
+    a = addon["addon"]
+    if not any(a.get(k) for k in ("adds", "changes", "hides")) and "players" not in addon:
+        errors.append("an add-on must add, change or hide at least one row, or change the player count")
+    base_path = find_sheet(a.get("base", ""))
+    if base_path is None:
+        return None, errors + [f"base sheet '{a.get('base')}' is not in the library"]
+    base = json.loads(base_path.read_text(encoding="utf-8"))
+    if "addon" in base:
+        return None, errors + ["the base sheet is itself an add-on: point at the base game's sheet"]
+    bgg = base["game"].get("bgg_id")
+    if a.get("base_bgg_id") is not None and a["base_bgg_id"] != bgg:
+        errors.append(f"addon.base_bgg_id is {a['base_bgg_id']}, but the base sheet is for BGG game {bgg}")
+    sheet, more = apply_addon(base, addon)
+    return sheet, errors + more
+
+
 def check(path):
     try:
         sheet = json.loads(path.read_text(encoding="utf-8"))
     except Exception as e:  # noqa: BLE001
         return None, [f"not valid JSON: {e}"]
+    if "addon" in sheet:
+        combined, errors = addon_problems(sheet)
+        if combined is None or errors:
+            return sheet, errors
+        more, ids, section_ids = structure_problems(combined, path)
+        more += text_problems(combined, blocked_hashes())
+        if more:
+            return sheet, more
+        return sheet, test_problems(combined, ids, section_ids)
     errors = [f"missing '{k}'" for k in ("format", "id", "game", "win", "blocks") if k not in sheet]
     if errors:
         return sheet, errors
@@ -393,10 +494,14 @@ def main():
         badge = "verified" if meta.get("reviewed") else "checked"
         print(f"ok   {rel}  ({len(sheet.get('tests', []))} worked examples, {badge})")
         g = sheet["game"]
-        entries.append({"id": sheet["id"], "name": g["name"], "bgg_id": g.get("bgg_id"),
-                        "edition": g.get("edition"), "path": rel, "format": sheet["format"],
-                        "updated": meta.get("updated"), "badge": badge,
-                        "reviewed": meta.get("reviewed", False)})
+        entry = {"id": sheet["id"], "name": g["name"], "bgg_id": g.get("bgg_id"),
+                 "edition": g.get("edition"), "path": rel, "format": sheet["format"],
+                 "kind": "addon" if "addon" in sheet else "sheet",
+                 "updated": meta.get("updated"), "badge": badge,
+                 "reviewed": meta.get("reviewed", False)}
+        if "addon" in sheet:
+            entry["base"] = sheet["addon"]["base"]
+        entries.append(entry)
     index = {"format": CURRENT, "count": len(entries), "sheets": entries}
     text = json.dumps(index, indent=2, ensure_ascii=False) + "\n"
     index_path = ROOT / "index.json"

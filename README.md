@@ -93,11 +93,45 @@ Also:
 - `tiebreakers`: rows to compare in order (`most` or `least`), then an `outcome` (`shared`, `replay`, `first_player_loses`).
 - `sections` (optional): headings that group rows.
 
-Every field is described in the rule file, [schema/open-score-sheet-0.2.json](schema/open-score-sheet-0.2.json).
-Sheets written for version 0.1 are still valid; 0.2 only adds. See the examples:
+Every field is described in the rule file, [schema/open-score-sheet-0.3.json](schema/open-score-sheet-0.3.json).
+Sheets written for versions 0.1 and 0.2 are still valid; each version only adds. See the examples:
 [King of Tokyo](sheets/70323/bgg-70323-base.json), [Clank!](sheets/201808/bgg-201808-base.json),
 [Pandemic](sheets/30549/bgg-30549-base.json), [Hanabi](sheets/98778/bgg-98778-base.json) and
 [Tichu](sheets/215/bgg-215-base.json).
+
+## Expansions: add-on sheets
+
+An expansion doesn't need a whole new sheet. An **add-on sheet** names the base game's sheet and lists only
+what the expansion changes:
+
+- `adds`: new rows (Age of Giants adds a "Challenge tiles" row)
+- `changes`: base rows with a different label or rule (in Age of Giants, crowns under a giant don't count)
+- `hides`: base rows the expansion removes
+- `players`: a new player count (Age of Giants goes up to 5), and its own `win` or `tiebreakers` if they change
+
+At the table, the app shows the base sheet and lays the add-on over it when you switch the expansion on:
+the expansion's rows appear (Game Night Sync colours them gold), and the scores already typed in stay.
+The add-on's worked examples are checked against the combined sheet.
+
+```json
+{
+  "format": "open-score-sheet/0.3",
+  "id": "bgg-240909-addon",
+  "game": { "name": "Kingdomino: Age of Giants", "bgg_id": 240909, "edition": "expansion" },
+  "addon": {
+    "base": "bgg-204583-base",
+    "changes": [{ "id": "wheat", "label": "Wheat fields: squares × crowns (crowns under a giant don't count)" }],
+    "hides": ["middle", "harmony"],
+    "adds": [{ "id": "challenges", "label": "Challenge tiles", "type": "points", "min": 0 }]
+  },
+  "players": { "max": 5 },
+  "tests": [{ "values": { "wheat": 12, "challenges": 20 }, "total": 32 }]
+}
+```
+
+The full example is [Kingdomino: Age of Giants](sheets/240909/bgg-240909-addon.json), over the
+[Kingdomino](sheets/204583/bgg-204583-base.json) sheet. In `index.json`, add-ons have `"kind": "addon"`
+and a `base`. An add-on always points at a base game's sheet, never at another add-on.
 
 ## Icons
 
@@ -156,6 +190,8 @@ Made with AI? Welcome. Say so in `meta.made_with`. The rules for what may go in 
 [tools/check.py](tools/check.py) runs on every change and refuses a sheet that:
 - is missing something the format needs, or names a row that doesn't exist
 - has a worked example that doesn't add up, or a subtotal, result or score band that doesn't match
+- is an add-on whose base sheet is missing, or that adds a row the base already has, or changes or hides
+  a row the base doesn't have
 - has text that is too long to read on a phone, has links or phone numbers in it (only `meta.source_url` may hold a link), or uses a word
   on the blocked list (stored as fingerprints in [tools/blocked-words.sha256](tools/blocked-words.sha256), so
   the words themselves never appear here)

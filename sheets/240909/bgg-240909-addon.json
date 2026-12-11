@@ -1,0 +1,93 @@
+{
+  "$schema": "https://raw.githubusercontent.com/graberc/open-score-sheets/main/schema/open-score-sheet-0.3.json",
+  "format": "open-score-sheet/0.3",
+  "id": "bgg-240909-addon",
+  "game": {
+    "name": "Kingdomino: Age of Giants",
+    "bgg_id": 240909,
+    "edition": "expansion"
+  },
+  "addon": {
+    "base": "bgg-204583-base",
+    "base_bgg_id": 204583,
+    "changes": [
+      {
+        "id": "wheat",
+        "label": "Wheat fields: squares × crowns (crowns under a giant don't count)"
+      },
+      {
+        "id": "forest",
+        "label": "Forests: squares × crowns (crowns under a giant don't count)"
+      },
+      {
+        "id": "lake",
+        "label": "Lakes: squares × crowns (crowns under a giant don't count)"
+      },
+      {
+        "id": "grass",
+        "label": "Grasslands: squares × crowns (crowns under a giant don't count)"
+      },
+      {
+        "id": "swamp",
+        "label": "Swamps: squares × crowns (crowns under a giant don't count)"
+      },
+      {
+        "id": "mine",
+        "label": "Mines: squares × crowns (crowns under a giant don't count)"
+      }
+    ],
+    "hides": [
+      "middle",
+      "harmony"
+    ],
+    "adds": [
+      {
+        "id": "challenges",
+        "label": "Challenge tiles",
+        "type": "points",
+        "min": 0,
+        "default": 0
+      }
+    ],
+    "sections": [
+      {
+        "id": "giants",
+        "title": "Age of Giants",
+        "blocks": [
+          "challenges"
+        ]
+      }
+    ]
+  },
+  "players": {
+    "max": 5
+  },
+  "tests": [
+    {
+      "values": {
+        "wheat": 12,
+        "forest": 8,
+        "lake": 6,
+        "grass": 4,
+        "swamp": 0,
+        "mine": 9,
+        "challenges": 20,
+        "largest": 6,
+        "crowns": 9
+      },
+      "subtotals": {
+        "lands": 39,
+        "giants": 20
+      },
+      "total": 59
+    }
+  ],
+  "meta": {
+    "author": "Chris Graber",
+    "made_with": "hand (example add-on for format 0.3)",
+    "notes": "Example add-on. It hides the base game's optional Middle Kingdom and Harmony rows to show how hiding works; check that against the rulebook. Not checked at a real table yet.",
+    "license": "CC0-1.0",
+    "updated": "2026-12-11",
+    "reviewed": false
+  }
+}

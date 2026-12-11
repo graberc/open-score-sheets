@@ -1,0 +1,165 @@
+{
+  "$schema": "https://raw.githubusercontent.com/graberc/open-score-sheets/main/schema/open-score-sheet-0.2.json",
+  "format": "open-score-sheet/0.2",
+  "id": "bgg-204583-base",
+  "game": {
+    "name": "Kingdomino",
+    "bgg_id": 204583,
+    "edition": "base game",
+    "expansions": [
+      240909
+    ]
+  },
+  "players": {
+    "min": 2,
+    "max": 4,
+    "scoring": "per_player"
+  },
+  "win": "highest",
+  "sections": [
+    {
+      "id": "lands",
+      "title": "Lands",
+      "blocks": [
+        "wheat",
+        "forest",
+        "lake",
+        "grass",
+        "swamp",
+        "mine"
+      ],
+      "subtotal": true
+    },
+    {
+      "id": "bonus",
+      "title": "Bonuses",
+      "blocks": [
+        "middle",
+        "harmony"
+      ]
+    },
+    {
+      "id": "ties",
+      "title": "For ties",
+      "blocks": [
+        "largest",
+        "crowns"
+      ]
+    }
+  ],
+  "blocks": [
+    {
+      "id": "wheat",
+      "label": "Wheat fields (each area: squares × crowns)",
+      "type": "points",
+      "min": 0,
+      "default": 0
+    },
+    {
+      "id": "forest",
+      "label": "Forests (each area: squares × crowns)",
+      "type": "points",
+      "min": 0,
+      "default": 0
+    },
+    {
+      "id": "lake",
+      "label": "Lakes (each area: squares × crowns)",
+      "type": "points",
+      "min": 0,
+      "default": 0
+    },
+    {
+      "id": "grass",
+      "label": "Grasslands (each area: squares × crowns)",
+      "type": "points",
+      "min": 0,
+      "default": 0
+    },
+    {
+      "id": "swamp",
+      "label": "Swamps (each area: squares × crowns)",
+      "type": "points",
+      "min": 0,
+      "default": 0
+    },
+    {
+      "id": "mine",
+      "label": "Mines (each area: squares × crowns)",
+      "type": "points",
+      "min": 0,
+      "default": 0
+    },
+    {
+      "id": "middle",
+      "label": "Middle Kingdom: castle in the centre (optional rule)",
+      "type": "check",
+      "value": 10
+    },
+    {
+      "id": "harmony",
+      "label": "Harmony: full grid, no tiles thrown away (optional rule)",
+      "type": "check",
+      "value": 5
+    },
+    {
+      "id": "largest",
+      "label": "Largest area, in squares (for ties)",
+      "type": "reference",
+      "min": 0
+    },
+    {
+      "id": "crowns",
+      "label": "Crowns in all (for ties)",
+      "type": "reference",
+      "min": 0
+    }
+  ],
+  "tiebreakers": [
+    {
+      "block": "largest",
+      "order": "most"
+    },
+    {
+      "block": "crowns",
+      "order": "most"
+    },
+    {
+      "outcome": "shared"
+    }
+  ],
+  "tests": [
+    {
+      "values": {
+        "wheat": 12,
+        "forest": 8,
+        "lake": 6,
+        "grass": 4,
+        "swamp": 0,
+        "mine": 9,
+        "middle": true,
+        "harmony": false,
+        "largest": 6,
+        "crowns": 9
+      },
+      "subtotals": {
+        "lands": 39
+      },
+      "total": 49
+    },
+    {
+      "values": {
+        "wheat": 3,
+        "lake": 10
+      },
+      "total": 13
+    }
+  ],
+  "meta": {
+    "author": "Chris Graber",
+    "made_with": "hand (base sheet for the Age of Giants add-on example)",
+    "license": "CC0-1.0",
+    "updated": "2026-12-11",
+    "reviewed": false
+  }
+}
