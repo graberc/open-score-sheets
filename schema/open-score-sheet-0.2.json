@@ -1,0 +1,607 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://raw.githubusercontent.com/graberc/open-score-sheets/main/schema/open-score-sheet-0.2.json",
+  "title": "Open Score Sheet v0.2",
+  "description": "An open board game score sheet. MIT license for this schema; shared sheets are CC0. Holds field names and math only, never rulebook text or art.",
+  "type": "object",
+  "required": [
+    "format",
+    "id",
+    "game",
+    "win",
+    "blocks"
+  ],
+  "properties": {
+    "$schema": {
+      "type": "string"
+    },
+    "format": {
+      "enum": [
+        "open-score-sheet/0.2",
+        "open-score-sheet/0.1"
+      ],
+      "description": "0.2 adds reference rows, sections with subtotals, teams, outcomes, more ways to win, knockouts, default values, chips and icons. Every 0.1 sheet is still valid."
+    },
+    "id": {
+      "type": "string",
+      "pattern": "^[a-z0-9][a-z0-9-]*$"
+    },
+    "game": {
+      "type": "object",
+      "required": [
+        "name"
+      ],
+      "properties": {
+        "name": {
+          "type": "string"
+        },
+        "bgg_id": {
+          "type": "integer"
+        },
+        "edition": {
+          "type": "string"
+        },
+        "expansions": {
+          "type": "array",
+          "items": {
+            "type": "integer"
+          }
+        }
+      }
+    },
+    "players": {
+      "type": "object",
+      "properties": {
+        "min": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "max": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "scoring": {
+          "enum": [
+            "per_player",
+            "per_team",
+            "shared"
+          ]
+        },
+        "teams": {
+          "description": "For per_team scoring: how many teams and players per team.",
+          "type": "object",
+          "properties": {
+            "count": {
+              "type": "integer",
+              "minimum": 2
+            },
+            "size": {
+              "type": "integer",
+              "minimum": 1
+            }
+          }
+        }
+      }
+    },
+    "win": {
+      "description": "How a game is won: one word, or a list of conditions when there is more than one way to win (the app asks which one ended the game).",
+      "oneOf": [
+        {
+          "enum": [
+            "highest",
+            "lowest",
+            "cooperative",
+            "none"
+          ]
+        },
+        {
+          "type": "array",
+          "minItems": 1,
+          "items": {
+            "type": "object",
+            "required": [
+              "type"
+            ],
+            "properties": {
+              "type": {
+                "enum": [
+                  "highest",
+                  "lowest",
+                  "target",
+                  "rounds_won",
+                  "best_round",
+                  "last_standing",
+                  "cooperative",
+                  "none"
+                ]
+              },
+              "target": {
+                "type": "number",
+                "description": "target: the score that wins (first to reach it)."
+              },
+              "label": {
+                "type": "string",
+                "description": "How players say it, e.g. 'Reached 20 points'."
+              }
+            },
+            "if": {
+              "properties": {
+                "type": {
+                  "const": "target"
+                }
+              }
+            },
+            "then": {
+              "required": [
+                "target"
+              ]
+            }
+          }
+        }
+      ]
+    },
+    "sections": {
+      "description": "Optional headings that group blocks, in order.",
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": [
+          "title",
+          "blocks"
+        ],
+        "properties": {
+          "title": {
+            "type": "string"
+          },
+          "blocks": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "id": {
+            "type": "string",
+            "pattern": "^[a-z0-9_]+$"
+          },
+          "subtotal": {
+            "type": "boolean",
+            "description": "Show a subtotal under this section."
+          }
+        }
+      }
+    },
+    "blocks": {
+      "type": "array",
+      "minItems": 0,
+      "items": {
+        "$ref": "#/$defs/block"
+      },
+      "description": "The rows. May be empty only for a game scored by its outcome alone."
+    },
+    "tiebreakers": {
+      "type": "array",
+      "items": {
+        "oneOf": [
+          {
+            "type": "object",
+            "required": [
+              "block",
+              "order"
+            ],
+            "properties": {
+              "block": {
+                "type": "string"
+              },
+              "order": {
+                "enum": [
+                  "most",
+                  "least"
+                ]
+              }
+            }
+          },
+          {
+            "type": "object",
+            "required": [
+              "outcome"
+            ],
+            "properties": {
+              "outcome": {
+                "enum": [
+                  "shared",
+                  "replay",
+                  "first_player_loses"
+                ]
+              }
+            }
+          }
+        ]
+      }
+    },
+    "tests": {
+      "description": "Worked examples: these values must add up to this total.",
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": [
+          "values"
+        ],
+        "properties": {
+          "values": {
+            "type": "object",
+            "additionalProperties": {
+              "type": [
+                "number",
+                "boolean",
+                "array"
+              ]
+            }
+          },
+          "total": {
+            "type": "number"
+          },
+          "others": {
+            "description": "Other players' values, for majority blocks.",
+            "type": "array",
+            "items": {
+              "type": "object"
+            }
+          },
+          "out": {
+            "type": "boolean",
+            "description": "This player was knocked out."
+          },
+          "result": {
+            "enum": [
+              "won",
+              "lost",
+              "no_winner",
+              "shared"
+            ]
+          },
+          "reason": {
+            "type": "string",
+            "description": "The lose reason, from outcome.lose_reasons."
+          },
+          "subtotals": {
+            "type": "object",
+            "additionalProperties": {
+              "type": "number"
+            },
+            "description": "Expected subtotal per section id."
+          },
+          "band": {
+            "type": "string",
+            "description": "Expected score band label."
+          }
+        }
+      }
+    },
+    "meta": {
+      "type": "object",
+      "properties": {
+        "author": {
+          "type": "string"
+        },
+        "made_with": {
+          "description": "hand, builder, or the AI model name",
+          "type": "string"
+        },
+        "license": {
+          "type": "string",
+          "default": "CC0-1.0"
+        },
+        "updated": {
+          "type": "string",
+          "format": "date"
+        },
+        "source_page": {
+          "description": "Rulebook page the scoring comes from (a page number, never text).",
+          "type": "string"
+        },
+        "reviewed": {
+          "description": "Verified: a maintainer confirmed the sheet scores real games correctly. Only maintainers may set this to true; everyone else leaves it false.",
+          "type": "boolean",
+          "default": false
+        },
+        "notes": {
+          "description": "Short plain-language note for players, e.g. 'Not checked at a real table yet.'",
+          "type": "string"
+        },
+        "source_url": {
+          "description": "Link to the official rulebook the scoring comes from.",
+          "type": "string"
+        },
+        "reviewed_by": {
+          "description": "Who verified it (GitHub account).",
+          "type": "string"
+        },
+        "reviewed_on": {
+          "description": "When it was verified.",
+          "type": "string",
+          "format": "date"
+        }
+      }
+    },
+    "knockout": {
+      "description": "Players can be knocked out: the app shows an Out switch on each column and an out player cannot win.",
+      "oneOf": [
+        {
+          "type": "boolean"
+        },
+        {
+          "type": "object",
+          "properties": {
+            "label": {
+              "type": "string"
+            },
+            "scores_zero": {
+              "type": "boolean",
+              "description": "An out player's total is 0."
+            }
+          }
+        }
+      ]
+    },
+    "outcome": {
+      "description": "For games that end in a result instead of (or as well as) points: co-op wins and losses, no winner, score bands.",
+      "type": "object",
+      "properties": {
+        "results": {
+          "type": "array",
+          "items": {
+            "enum": [
+              "won",
+              "lost",
+              "no_winner",
+              "shared"
+            ]
+          }
+        },
+        "lose_reasons": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          },
+          "description": "Ways a co-op game is lost, to pick from."
+        },
+        "bands": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "required": [
+              "label"
+            ],
+            "properties": {
+              "min": {
+                "type": "number"
+              },
+              "max": {
+                "type": "number"
+              },
+              "label": {
+                "type": "string"
+              }
+            }
+          },
+          "description": "Named score ranges, e.g. 21 to 24 is 'Amazing'."
+        }
+      }
+    }
+  },
+  "$defs": {
+    "block": {
+      "type": "object",
+      "required": [
+        "id",
+        "label",
+        "type"
+      ],
+      "properties": {
+        "id": {
+          "type": "string",
+          "pattern": "^[a-z0-9_]+$"
+        },
+        "label": {
+          "type": "string"
+        },
+        "icon": {
+          "type": "string",
+          "pattern": "^[a-z0-9-]+/[a-z0-9-]+$",
+          "description": "Optional icon from game-icons.net as 'artist/icon' (e.g. lorc/crossed-swords). Those icons are CC BY 3.0: an app that shows them must credit the artist."
+        },
+        "color": {
+          "type": "string"
+        },
+        "type": {
+          "enum": [
+            "points",
+            "count",
+            "table",
+            "sets",
+            "majority",
+            "check",
+            "per_round",
+            "formula",
+            "reference"
+          ],
+          "description": "reference: a number shown on the sheet but never added to the total, e.g. coins left for tiebreaks."
+        },
+        "min": {
+          "type": "number"
+        },
+        "max": {
+          "type": "number"
+        },
+        "value": {
+          "description": "count: points per item. check: points if yes.",
+          "type": "number"
+        },
+        "table": {
+          "description": "table: points for 0, 1, 2, ... items. sets: points for 0, 1, 2, ... full sets. Past the end, the last value repeats.",
+          "type": "array",
+          "items": {
+            "type": "number"
+          }
+        },
+        "kinds": {
+          "description": "sets: names of the different things that make a set.",
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "places": {
+          "description": "majority: points for 1st, 2nd, ... place.",
+          "type": "array",
+          "items": {
+            "type": "number"
+          }
+        },
+        "ties": {
+          "enum": [
+            "split_down",
+            "all_get",
+            "skip_next",
+            "none_get"
+          ],
+          "description": "majority ties: split_down shares the points and rounds down; all_get gives every tied player the full place and the next player the next place; skip_next gives tied players the place and skips the following ones; none_get gives tied players nothing."
+        },
+        "rounds": {
+          "description": "per_round: number of rounds, if fixed.",
+          "type": "integer"
+        },
+        "expr": {
+          "description": "formula: arithmetic using block ids (a check counts as 1 or 0): + - * / ( ), comparisons == != < <= > >=, floor(), ceil(), max(), min(), and when(condition, then, otherwise). Example: when(knocked_out == 1, 0, floor((coins + gems) / 3))",
+          "type": "string"
+        },
+        "counts_toward_total": {
+          "description": "False for values only used by tiebreakers.",
+          "type": "boolean",
+          "default": true
+        },
+        "default": {
+          "type": [
+            "number",
+            "boolean"
+          ],
+          "description": "The value a row starts with; the player changes it only if needed."
+        },
+        "chips": {
+          "type": "array",
+          "items": {
+            "type": "number"
+          },
+          "description": "Values to tap instead of typing (each tap adds), e.g. artifacts worth 5 to 30."
+        },
+        "subtracts": {
+          "type": "boolean",
+          "description": "points: a penalty row, entered as a positive number and taken off the total."
+        },
+        "per": {
+          "type": "number",
+          "exclusiveMinimum": 0,
+          "description": "count: divide by this and round down first, e.g. per 3 for '1 point per 3 coins'."
+        },
+        "missed": {
+          "type": "number",
+          "description": "check: points for an explicit no, e.g. -100 for a Tichu call that failed. Left blank (not called) scores 0."
+        },
+        "only_one": {
+          "type": "boolean",
+          "description": "check: only one player can have it (like a longest-road card)."
+        },
+        "order": {
+          "enum": [
+            "most",
+            "fewest"
+          ],
+          "description": "majority: points go to the most (default) or the fewest."
+        },
+        "places_by_players": {
+          "type": "object",
+          "additionalProperties": {
+            "type": "array",
+            "items": {
+              "type": "number"
+            }
+          },
+          "description": "majority: different places for different player counts, keyed by player count."
+        }
+      },
+      "allOf": [
+        {
+          "if": {
+            "properties": {
+              "type": {
+                "const": "count"
+              }
+            }
+          },
+          "then": {
+            "required": [
+              "value"
+            ]
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "type": {
+                "const": "table"
+              }
+            }
+          },
+          "then": {
+            "required": [
+              "table"
+            ]
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "type": {
+                "const": "sets"
+              }
+            }
+          },
+          "then": {
+            "required": [
+              "table",
+              "kinds"
+            ]
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "type": {
+                "const": "majority"
+              }
+            }
+          },
+          "then": {
+            "required": [
+              "places"
+            ]
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "type": {
+                "const": "formula"
+              }
+            }
+          },
+          "then": {
+            "required": [
+              "expr"
+            ]
+          }
+        }
+      ]
+    }
+  }
+}

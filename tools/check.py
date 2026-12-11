@@ -5,32 +5,43 @@ Uses only the Python standard library, so anyone can run it:
 
     python3 tools/check.py            # check all sheets, fail if index.json is out of date
     python3 tools/check.py --write    # check all sheets and rewrite index.json
+    python3 tools/check.py --block-word WORD   # add a word to the blocked list
 
-For each sheet it checks the required fields, the block rules and the file
-location, then adds up every worked example in "tests" and compares the total.
+For each sheet it checks the required fields, the block rules, the text and the
+file location, then works out every worked example in "tests" (totals, section
+subtotals, results and score bands) and compares them with the expected answers.
+It is also a short, readable reference for how an app should add up a sheet.
 """
 import ast
 import hashlib
 import json
+import math
+import operator
 import os
 import re
 import subprocess
-import math
-import operator
 import sys
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
-FORMAT = "open-score-sheet/0.1"
-TYPES = {"points", "count", "table", "sets", "majority", "check", "per_round", "formula"}
+FORMATS = {"open-score-sheet/0.1", "open-score-sheet/0.2"}
+CURRENT = "open-score-sheet/0.2"
+TYPES = {"points", "count", "table", "sets", "majority", "check", "per_round", "formula", "reference"}
 NEEDS = {"count": "value", "table": "table", "sets": "table", "majority": "places", "formula": "expr"}
 WINS = {"highest", "lowest", "cooperative", "none"}
+WIN_TYPES = WINS | {"target", "rounds_won", "best_round", "last_standing"}
+RESULTS = {"won", "lost", "no_winner", "shared"}
+TIES = {"split_down", "all_get", "skip_next", "none_get"}
 MAINTAINERS = {"graberc"}  # GitHub accounts allowed to mark a sheet as verified
 BLOCKED = ROOT / "tools" / "blocked-words.sha256"
 # Longest text allowed in each place, so sheets stay short and readable on a phone.
-LIMITS = {"label": 100, "title": 60, "name": 120, "edition": 200, "notes": 300, "author": 80, "made_with": 120}
+LIMITS = {"label": 100, "title": 60, "name": 120, "edition": 200, "notes": 300, "author": 80,
+          "made_with": 120, "icon": 60}
+ICON = re.compile(r"^[a-z0-9-]+/[a-z0-9-]+$")  # game-icons.net "artist/icon", e.g. lorc/crossed-swords
 LEET = str.maketrans("013457@$!", "oieastasi")
 
+
+# ---------- text checks -------------------------------------------------------------------------
 
 def word_hash(word):
     return hashlib.sha256(word.encode()).hexdigest()
@@ -49,10 +60,23 @@ def texts(sheet):
     yield "game edition", "edition", g.get("edition", "")
     for b in sheet.get("blocks", []):
         yield f"block '{b.get('id')}' label", "label", b.get("label", "")
+        if "icon" in b:
+            yield f"block '{b.get('id')}' icon", "icon", b["icon"]
         for k in b.get("kinds", []):
             yield f"block '{b.get('id')}' kind", "label", k
     for s in sheet.get("sections", []):
         yield "section title", "title", s.get("title", "")
+    win = sheet.get("win")
+    for w in win if isinstance(win, list) else []:
+        yield "win condition label", "label", w.get("label", "")
+    ko = sheet.get("knockout")
+    if isinstance(ko, dict):
+        yield "knockout label", "label", ko.get("label", "")
+    out = sheet.get("outcome", {})
+    for r in out.get("lose_reasons", []):
+        yield "lose reason", "label", r
+    for band in out.get("bands", []):
+        yield "score band", "label", band.get("label", "")
     m = sheet.get("meta", {})
     for key in ("notes", "author", "made_with"):
         yield f"meta {key}", key, m.get(key, "")
@@ -67,11 +91,15 @@ def text_problems(sheet, blocked):
             errors.append(f"{where} is {len(text)} characters; keep it under {LIMITS[kind]}")
         if re.search(r"https?://|www\.|@[a-z0-9-]+\.[a-z]", text, re.I):
             errors.append(f"{where} has a link or email address; only meta.source_url may hold a link")
+        if re.search(r"\d{3}[\s.-]?\d{3}[\s.-]?\d{4}", text):
+            errors.append(f"{where} looks like it has a phone number")
         words = re.findall(r"[a-z]+", text.lower().translate(LEET))
         if any(word_hash(w) in blocked for w in words):
             errors.append(f"{where} has a word on the blocked list; please reword it")
     return errors
 
+
+# ---------- adding up ---------------------------------------------------------------------------
 
 def lookup(table, n):
     n = int(n)
@@ -120,13 +148,24 @@ def raw(v):
     return v or 0
 
 
+def entered(block, values):
+    """What the player entered, or the row's default when they left it alone."""
+    return values.get(block["id"], block.get("default", 0))
+
+
 def majority_points(block, mine, others):
-    places, ties = block["places"], block.get("ties", "split_down")
+    """Your points for 'most of something' (or 'fewest', with "order": "fewest")."""
+    places = block.get("places_by_players", {}).get(str(len(others) + 1), block["places"])
+    ties = block.get("ties", "split_down")
+    if block.get("order") == "fewest":
+        mine, others = -mine, [-o for o in others]
     better = sum(1 for o in others if o > mine)
     tied = sum(1 for o in others if o == mine)
+    if ties == "all_get":  # tied players share a place and the next player is not pushed down
+        better = len({o for o in others if o > mine})
     if better >= len(places):
         return 0
-    if tied == 0 or ties == "all_get":
+    if tied == 0 or ties in ("all_get", "skip_next"):
         return places[better]
     if ties == "none_get":
         return 0
@@ -135,12 +174,17 @@ def majority_points(block, mine, others):
 
 
 def block_score(block, values, others):
-    bid, kind = block["id"], block["type"]
-    v = values.get(bid, 0)
+    kind = block["type"]
+    v = entered(block, values)
+    if kind == "reference":
+        return 0
     if kind == "points":
-        return raw(v)
+        return -abs(raw(v)) if block.get("subtracts") else raw(v)
     if kind == "count":
-        return raw(v) * block["value"]
+        n = raw(v)
+        if block.get("per"):
+            n = math.floor(n / block["per"])
+        return n * block["value"]
     if kind == "table":
         return lookup(block["table"], raw(v))
     if kind == "sets":
@@ -148,41 +192,72 @@ def block_score(block, values, others):
         full = min(counts) if len(counts) == len(block["kinds"]) else 0
         return lookup(block["table"], full)
     if kind == "check":
-        return block.get("value", 0) if v else 0
+        if v is False:  # an explicit "no": the missed value (e.g. a failed Tichu call)
+            return block.get("missed", 0)
+        return block.get("value", 0) if v else 0  # left blank scores nothing
     if kind == "per_round":
         return raw(v)
     if kind == "majority":
-        return majority_points(block, raw(v), [raw(o.get(bid, 0)) for o in others])
+        return majority_points(block, raw(v), [raw(entered(block, o)) for o in others])
     if kind == "formula":
-        return formula(block["expr"], {k: raw(x) for k, x in values.items()})
+        names = {b["id"]: raw(entered(b, values)) for b in values.get("__blocks__", [])}
+        names.update({k: raw(x) for k, x in values.items() if k != "__blocks__"})
+        return formula(block["expr"], names)
     raise ValueError(f"unknown block type {kind}")
 
 
-def total(sheet, values, others=()):
-    return sum(block_score(b, values, others) for b in sheet["blocks"]
-               if b.get("counts_toward_total", True))
+def counts(block):
+    return block["type"] != "reference" and block.get("counts_toward_total", True)
 
 
-def check(path):
+def score_blocks(sheet, blocks, values, others=()):
+    values = dict(values, __blocks__=sheet["blocks"])
+    return sum(block_score(b, values, others) for b in blocks if counts(b))
+
+
+def total(sheet, values, others=(), out=False):
+    ko = sheet.get("knockout")
+    if out and isinstance(ko, dict) and ko.get("scores_zero"):
+        return 0
+    return score_blocks(sheet, sheet["blocks"], values, others)
+
+
+def band_for(sheet, score):
+    for band in sheet.get("outcome", {}).get("bands", []):
+        if band.get("min", -math.inf) <= score <= band.get("max", math.inf):
+            return band["label"]
+    return None
+
+
+# ---------- checking one sheet ------------------------------------------------------------------
+
+def win_problems(sheet):
+    win = sheet["win"]
+    if isinstance(win, str):
+        return [] if win in WINS else [f"win must be one of {sorted(WINS)}, or a list of win conditions"]
+    if not isinstance(win, list) or not win:
+        return ["win must be a word or a list of win conditions"]
     errors = []
-    try:
-        sheet = json.loads(path.read_text(encoding="utf-8"))
-    except Exception as e:  # noqa: BLE001
-        return None, [f"not valid JSON: {e}"]
-    for key in ("format", "id", "game", "win", "blocks"):
-        if key not in sheet:
-            errors.append(f"missing '{key}'")
-    if errors:
-        return sheet, errors
-    if sheet["format"] != FORMAT:
-        errors.append(f"format must be '{FORMAT}'")
-    if sheet["win"] not in WINS:
-        errors.append(f"win must be one of {sorted(WINS)}")
+    for w in win:
+        if w.get("type") not in WIN_TYPES:
+            errors.append(f"win condition type must be one of {sorted(WIN_TYPES)}")
+        if w.get("type") == "target" and not isinstance(w.get("target"), (int, float)):
+            errors.append("a 'target' win condition needs a target score")
+    return errors
+
+
+def structure_problems(sheet, path):
+    errors = []
+    if sheet["format"] not in FORMATS:
+        errors.append(f"format must be one of {sorted(FORMATS)}")
+    errors += win_problems(sheet)
     if path.stem != sheet["id"]:
         errors.append(f"file name must be the sheet id: {sheet['id']}.json")
     bgg = sheet["game"].get("bgg_id")
     if bgg is not None and path.parent.name != str(bgg):
         errors.append(f"file must sit in sheets/{bgg}/")
+    if not sheet["blocks"] and "outcome" not in sheet:
+        errors.append("a sheet needs at least one block, or an outcome (for a game with no points)")
     ids = set()
     for b in sheet["blocks"]:
         bid = b.get("id", "?")
@@ -195,19 +270,38 @@ def check(path):
             errors.append(f"block '{bid}': a {b['type']} block needs '{NEEDS[b['type']]}'")
         if not b.get("label"):
             errors.append(f"block '{bid}': needs a label")
+        if "icon" in b and not ICON.match(str(b["icon"])):
+            errors.append(f"block '{bid}': icon must be a game-icons.net name like 'lorc/crossed-swords'")
+        if "ties" in b and b["ties"] not in TIES:
+            errors.append(f"block '{bid}': ties must be one of {sorted(TIES)}")
+        if "chips" in b and not all(isinstance(c, (int, float)) for c in b["chips"]):
+            errors.append(f"block '{bid}': chips must be numbers")
+        if b.get("per") is not None and not (isinstance(b["per"], (int, float)) and b["per"] > 0):
+            errors.append(f"block '{bid}': per must be a number above 0")
+    section_ids = set()
     for s in sheet.get("sections", []):
+        if "id" in s:
+            section_ids.add(s["id"])
         for bid in s.get("blocks", []):
             if bid not in ids:
                 errors.append(f"section '{s.get('title')}' names unknown block '{bid}'")
     for t in sheet.get("tiebreakers", []):
         if "block" in t and t["block"] not in ids:
             errors.append(f"tiebreaker names unknown block '{t['block']}'")
-    errors += text_problems(sheet, blocked_hashes())
-    if errors:
-        return sheet, errors
+    out = sheet.get("outcome", {})
+    if any(r not in RESULTS for r in out.get("results", [])):
+        errors.append(f"outcome results must be from {sorted(RESULTS)}")
+    return errors, ids, section_ids
+
+
+def test_problems(sheet, ids, section_ids):
+    errors = []
     tests = sheet.get("tests", [])
     if not tests:
         errors.append("needs at least one worked example in 'tests'")
+    out = sheet.get("outcome", {})
+    sections = {s["id"]: s for s in sheet.get("sections", []) if "id" in s}
+    blocks = {b["id"]: b for b in sheet["blocks"]}
     for i, t in enumerate(tests, 1):
         for bid in t["values"]:
             if bid not in ids:
@@ -217,15 +311,48 @@ def check(path):
             if isinstance(v, (int, float)) and not isinstance(v, bool):
                 if "min" in b and v < b["min"] or "max" in b and v > b["max"]:
                     errors.append(f"test {i}: '{b['id']}' = {v} is outside its min/max")
+        if t.get("out") and not sheet.get("knockout"):
+            errors.append(f"test {i}: a player is out, but the sheet has no knockout switch")
+        if "result" in t and t["result"] not in out.get("results", RESULTS):
+            errors.append(f"test {i}: result '{t['result']}' is not one of the sheet's outcome results")
+        if "reason" in t and t["reason"] not in out.get("lose_reasons", []):
+            errors.append(f"test {i}: reason '{t['reason']}' is not one of the sheet's lose reasons")
         try:
-            got = total(sheet, t["values"], t.get("others", []))
+            got = total(sheet, t["values"], t.get("others", []), t.get("out", False))
+            for sid, want in t.get("subtotals", {}).items():
+                if sid not in sections:
+                    errors.append(f"test {i}: unknown section '{sid}'")
+                    continue
+                sub = score_blocks(sheet, [blocks[b] for b in sections[sid]["blocks"]], t["values"],
+                                   t.get("others", []))
+                if abs(sub - want) > 1e-9:
+                    errors.append(f"test {i}: section '{sid}' adds up to {sub:g}, expected {want:g}")
         except Exception as e:  # noqa: BLE001
             errors.append(f"test {i}: could not add up: {e}")
             continue
-        if abs(got - t["total"]) > 1e-9:
+        if "total" in t and abs(got - t["total"]) > 1e-9:
             errors.append(f"test {i}: adds up to {got:g}, expected {t['total']:g}")
-    return sheet, errors
+        if "band" in t and band_for(sheet, got) != t["band"]:
+            errors.append(f"test {i}: score {got:g} falls in band '{band_for(sheet, got)}', expected '{t['band']}'")
+    return errors
 
+
+def check(path):
+    try:
+        sheet = json.loads(path.read_text(encoding="utf-8"))
+    except Exception as e:  # noqa: BLE001
+        return None, [f"not valid JSON: {e}"]
+    errors = [f"missing '{k}'" for k in ("format", "id", "game", "win", "blocks") if k not in sheet]
+    if errors:
+        return sheet, errors
+    errors, ids, section_ids = structure_problems(sheet, path)
+    errors += text_problems(sheet, blocked_hashes())
+    if errors:
+        return sheet, errors
+    return sheet, test_problems(sheet, ids, section_ids)
+
+
+# ---------- whole library -----------------------------------------------------------------------
 
 def changed_sheets(base):
     """Sheets added or changed since the given git commit (used on pull requests)."""
@@ -255,20 +382,22 @@ def main():
             for e in errors:
                 print(f"     - {e}")
             continue
-        if path in guarded and sheet.get("meta", {}).get("reviewed"):
+        meta = sheet.get("meta", {})
+        if path in guarded and meta.get("reviewed"):
             failed += 1
             print(f"FAIL {rel}")
             print('     - only a maintainer can mark a sheet verified: set "reviewed": false;'
                   " it will be verified after someone plays it")
             continue
-        status = "verified" if sheet.get("meta", {}).get("reviewed") else "unverified"
-        print(f"ok   {rel}  ({len(sheet.get('tests', []))} worked examples, {status})")
+        # Every sheet in the library passes its worked examples, so it is at least "checked".
+        badge = "verified" if meta.get("reviewed") else "checked"
+        print(f"ok   {rel}  ({len(sheet.get('tests', []))} worked examples, {badge})")
         g = sheet["game"]
         entries.append({"id": sheet["id"], "name": g["name"], "bgg_id": g.get("bgg_id"),
-                        "edition": g.get("edition"), "path": rel,
-                        "updated": sheet.get("meta", {}).get("updated"),
-                        "reviewed": sheet.get("meta", {}).get("reviewed", False)})
-    index = {"format": FORMAT, "count": len(entries), "sheets": entries}
+                        "edition": g.get("edition"), "path": rel, "format": sheet["format"],
+                        "updated": meta.get("updated"), "badge": badge,
+                        "reviewed": meta.get("reviewed", False)})
+    index = {"format": CURRENT, "count": len(entries), "sheets": entries}
     text = json.dumps(index, indent=2, ensure_ascii=False) + "\n"
     index_path = ROOT / "index.json"
     if write:

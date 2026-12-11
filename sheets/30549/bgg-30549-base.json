@@ -1,0 +1,67 @@
+{
+  "$schema": "https://raw.githubusercontent.com/graberc/open-score-sheets/main/schema/open-score-sheet-0.2.json",
+  "format": "open-score-sheet/0.2",
+  "id": "bgg-30549-base",
+  "game": {
+    "name": "Pandemic",
+    "bgg_id": 30549,
+    "edition": "base game"
+  },
+  "players": {
+    "min": 2,
+    "max": 4,
+    "scoring": "shared"
+  },
+  "win": "cooperative",
+  "outcome": {
+    "results": [
+      "won",
+      "lost"
+    ],
+    "lose_reasons": [
+      "8th outbreak",
+      "Ran out of disease cubes",
+      "Ran out of player cards"
+    ]
+  },
+  "blocks": [
+    {
+      "id": "cures",
+      "label": "Diseases cured",
+      "type": "reference",
+      "min": 0,
+      "max": 4
+    },
+    {
+      "id": "epidemics",
+      "label": "Epidemic cards used (difficulty)",
+      "type": "reference",
+      "min": 4,
+      "max": 6,
+      "default": 4
+    }
+  ],
+  "tests": [
+    {
+      "values": {
+        "cures": 4
+      },
+      "result": "won"
+    },
+    {
+      "values": {
+        "cures": 2,
+        "epidemics": 5
+      },
+      "result": "lost",
+      "reason": "8th outbreak"
+    }
+  ],
+  "meta": {
+    "author": "Chris Graber",
+    "made_with": "hand (example for format 0.2)",
+    "license": "CC0-1.0",
+    "updated": "2026-12-11",
+    "reviewed": false
+  }
+}

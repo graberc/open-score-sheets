@@ -1,6 +1,6 @@
 {
-  "format": "open-score-sheet/0.1",
-  "count": 71,
+  "format": "open-score-sheet/0.2",
+  "count": 76,
   "sheets": [
     {
       "id": "bgg-102794-top100",
@@ -8,7 +8,9 @@
       "bgg_id": 102794,
       "edition": "English Caverna base multiplayer, no Forgotten Folk or other expansions",
       "path": "sheets/102794/bgg-102794-top100.json",
+      "format": "open-score-sheet/0.1",
       "updated": "2026-12-11",
+      "badge": "checked",
       "reviewed": false
     },
     {
@@ -17,7 +19,9 @@
       "bgg_id": 120677,
       "edition": "English Feuerland base game; no expansion final-scoring tiles",
       "path": "sheets/120677/bgg-120677-top100.json",
+      "format": "open-score-sheet/0.1",
       "updated": "2026-12-11",
+      "badge": "checked",
       "reviewed": false
     },
     {
@@ -26,7 +30,9 @@
       "bgg_id": 124361,
       "edition": "Original English base Concordia, Imperium/Italia; no Salsa/Venus",
       "path": "sheets/124361/bgg-124361-top100.json",
+      "format": "open-score-sheet/0.1",
       "updated": "2026-12-11",
+      "badge": "checked",
       "reviewed": false
     },
     {
@@ -35,7 +41,9 @@
       "bgg_id": 125153,
       "edition": "The Gallerist English multiplayer base2-4, Tabletopia hosted20page manual, no solo or expansions",
       "path": "sheets/125153/bgg-125153-top100.json",
+      "format": "open-score-sheet/0.1",
       "updated": "2026-12-11",
+      "badge": "checked",
       "reviewed": false
     },
     {
@@ -44,7 +52,9 @@
       "bgg_id": 126163,
       "edition": "Tzolkin The Mayan Calendar English base2013,2-4 players, no Tribes and Prophecies",
       "path": "sheets/126163/bgg-126163-top100.json",
+      "format": "open-score-sheet/0.1",
       "updated": "2026-12-11",
+      "badge": "checked",
       "reviewed": false
     },
     {
@@ -53,7 +63,9 @@
       "bgg_id": 157354,
       "edition": "English 2014-2018 base Five Tribes with Fakirs, 2-4 players; resolved Djinn effects",
       "path": "sheets/157354/bgg-157354-top100.json",
+      "format": "open-score-sheet/0.1",
       "updated": "2026-12-11",
+      "badge": "checked",
       "reviewed": false
     },
     {
@@ -62,7 +74,9 @@
       "bgg_id": 161533,
       "edition": "Lisboa English base multiplayer2-4; mirroredv3 manualp23 cross-checked Tabletopiafinal; manual store-majority awards due conflicting print tables; no solo/expansions",
       "path": "sheets/161533/bgg-161533-top100.json",
+      "format": "open-score-sheet/0.1",
       "updated": "2026-12-11",
+      "badge": "checked",
       "reviewed": false
     },
     {
@@ -71,7 +85,9 @@
       "bgg_id": 164928,
       "edition": "2019 dlp English base rules, no expansions",
       "path": "sheets/164928/bgg-164928-top100.json",
+      "format": "open-score-sheet/0.1",
       "updated": "2026-12-11",
+      "badge": "checked",
       "reviewed": false
     },
     {
@@ -80,7 +96,9 @@
       "bgg_id": 167791,
       "edition": "2016 base multiplayer game and Corporate Era; no expansion/solo rules",
       "path": "sheets/167791/bgg-167791-top100.json",
+      "format": "open-score-sheet/0.1",
       "updated": "2026-12-11",
+      "badge": "checked",
       "reviewed": false
     },
     {
@@ -89,7 +107,9 @@
       "bgg_id": 169786,
       "edition": "Base Scythe scoring, standard sixth-star end; no expansions or modular end rules",
       "path": "sheets/169786/bgg-169786-top100.json",
+      "format": "open-score-sheet/0.1",
       "updated": "2026-12-11",
+      "badge": "checked",
       "reviewed": false
     },
     {
@@ -98,7 +118,9 @@
       "bgg_id": 170216,
       "edition": "English base Blood Rage 2-4 players, end after Third Age Release Valhalla",
       "path": "sheets/170216/bgg-170216-top100.json",
+      "format": "open-score-sheet/0.1",
       "updated": "2026-12-11",
+      "badge": "checked",
       "reviewed": false
     },
     {
@@ -107,7 +129,9 @@
       "bgg_id": 173346,
       "edition": "English base game only: civilian scoring after AgeIII, explicitly excludes military/science supremacy wins",
       "path": "sheets/173346/bgg-173346-top100.json",
+      "format": "open-score-sheet/0.1",
       "updated": "2026-12-11",
+      "badge": "checked",
       "reviewed": false
     },
     {
@@ -116,7 +140,9 @@
       "bgg_id": 175914,
       "edition": "Original Food Chain Magnate full base game, no ketchup expansion or introductory variant",
       "path": "sheets/175914/bgg-175914-top100.json",
+      "format": "open-score-sheet/0.1",
       "updated": "2026-12-11",
+      "badge": "checked",
       "reviewed": false
     },
     {
@@ -125,7 +151,9 @@
       "bgg_id": 177736,
       "edition": "English second-printing base A Feast for Odin, multiplayer long or short game; no Norwegians",
       "path": "sheets/177736/bgg-177736-top100.json",
+      "format": "open-score-sheet/0.1",
       "updated": "2026-12-11",
+      "badge": "checked",
       "reviewed": false
     },
     {
@@ -134,7 +162,9 @@
       "bgg_id": 182028,
       "edition": "English CGE new-story base game, full game through Age IV; no expansions",
       "path": "sheets/182028/bgg-182028-top100.json",
+      "format": "open-score-sheet/0.1",
       "updated": "2026-12-11",
+      "badge": "checked",
       "reviewed": false
     },
     {
@@ -143,7 +173,9 @@
       "bgg_id": 182874,
       "edition": "Grand Austria Hotel English2022base rules, no Lets Waltz expansion",
       "path": "sheets/182874/bgg-182874-top100.json",
+      "format": "open-score-sheet/0.1",
       "updated": "2026-12-11",
+      "badge": "checked",
       "reviewed": false
     },
     {
@@ -152,7 +184,9 @@
       "bgg_id": 183394,
       "edition": "Essential Edition standard multiplayer, no Tuscany or visitor expansions",
       "path": "sheets/183394/bgg-183394-top100.json",
+      "format": "open-score-sheet/0.1",
       "updated": "2026-12-11",
+      "badge": "checked",
       "reviewed": false
     },
     {
@@ -161,7 +195,9 @@
       "bgg_id": 184267,
       "edition": "On Mars English24page FINAL manual multiplayer2-4 base, mirrorGamersHQ; no solo/AlienInvasion/variants",
       "path": "sheets/184267/bgg-184267-top100.json",
+      "format": "open-score-sheet/0.1",
       "updated": "2026-12-11",
+      "badge": "checked",
       "reviewed": false
     },
     {
@@ -170,7 +206,9 @@
       "bgg_id": 185343,
       "edition": "Anachrony Essential Edition English2021 base multiplayer2-4; no Chronobot/expansions/variants",
       "path": "sheets/185343/bgg-185343-top100.json",
+      "format": "open-score-sheet/0.1",
       "updated": "2026-12-11",
+      "badge": "checked",
       "reviewed": false
     },
     {
@@ -179,7 +217,9 @@
       "bgg_id": 193738,
       "edition": "2016 original English base game, not second edition or expansion",
       "path": "sheets/193738/bgg-193738-top100.json",
+      "format": "open-score-sheet/0.1",
       "updated": "2026-12-11",
+      "badge": "checked",
       "reviewed": false
     },
     {
@@ -188,7 +228,9 @@
       "bgg_id": 199792,
       "edition": "Original English base Everdell, 2-4 players; no expansion or solo Rugwort scoring",
       "path": "sheets/199792/bgg-199792-top100.json",
+      "format": "open-score-sheet/0.1",
       "updated": "2026-12-11",
+      "badge": "checked",
       "reviewed": false
     },
     {
@@ -197,7 +239,31 @@
       "bgg_id": 200680,
       "edition": "Agricola Revised Edition2016 English base multiplayer2-4, no solo/campaign/expansion",
       "path": "sheets/200680/bgg-200680-top100.json",
+      "format": "open-score-sheet/0.1",
       "updated": "2026-12-11",
+      "badge": "checked",
+      "reviewed": false
+    },
+    {
+      "id": "bgg-201808-base",
+      "name": "Clank!: A Deck-Building Adventure",
+      "bgg_id": 201808,
+      "edition": "base game",
+      "path": "sheets/201808/bgg-201808-base.json",
+      "format": "open-score-sheet/0.2",
+      "updated": "2026-12-11",
+      "badge": "checked",
+      "reviewed": false
+    },
+    {
+      "id": "bgg-215-base",
+      "name": "Tichu",
+      "bgg_id": 215,
+      "edition": "base game",
+      "path": "sheets/215/bgg-215-base.json",
+      "format": "open-score-sheet/0.2",
+      "updated": "2026-12-11",
+      "badge": "checked",
       "reviewed": false
     },
     {
@@ -206,7 +272,9 @@
       "bgg_id": 216132,
       "edition": "English base Clans of Caledonia, 2-4 players; standard variable-import scoring",
       "path": "sheets/216132/bgg-216132-top100.json",
+      "format": "open-score-sheet/0.1",
       "updated": "2026-12-11",
+      "badge": "checked",
       "reviewed": false
     },
     {
@@ -215,7 +283,9 @@
       "bgg_id": 220308,
       "edition": "English base game, 2017 Feuerland rulebook; multiplayer only",
       "path": "sheets/220308/bgg-220308-top100.json",
+      "format": "open-score-sheet/0.1",
       "updated": "2026-12-11",
+      "badge": "checked",
       "reviewed": false
     },
     {
@@ -224,7 +294,9 @@
       "bgg_id": 224517,
       "edition": "English base game, 2018-11-20 rulebook; no variants",
       "path": "sheets/224517/bgg-224517-top100.json",
+      "format": "open-score-sheet/0.1",
       "updated": "2026-12-11",
+      "badge": "checked",
       "reviewed": false
     },
     {
@@ -233,7 +305,9 @@
       "bgg_id": 230802,
       "edition": "base game",
       "path": "sheets/230802/bgg-230802-base.json",
+      "format": "open-score-sheet/0.1",
       "updated": "2026-12-11",
+      "badge": "checked",
       "reviewed": false
     },
     {
@@ -242,7 +316,9 @@
       "bgg_id": 230802,
       "edition": "English base colored-wall scoring, Next Move official rulebook",
       "path": "sheets/230802/bgg-230802-top100.json",
+      "format": "open-score-sheet/0.1",
       "updated": "2026-12-11",
+      "badge": "checked",
       "reviewed": false
     },
     {
@@ -251,7 +327,9 @@
       "bgg_id": 231733,
       "edition": "Obsession English2018 base manual mirrored atUniversity of Waterloo, multiplayer2-4 standard or extended; no solo/expansions",
       "path": "sheets/231733/bgg-231733-top100.json",
+      "format": "open-score-sheet/0.1",
       "updated": "2026-12-11",
+      "badge": "checked",
       "reviewed": false
     },
     {
@@ -260,7 +338,9 @@
       "bgg_id": 233078,
       "edition": "TI4 ORIGINAL PRINTED BASE RULES,10VP STATUS-PHASE terminal or public-objective exhaustion ONLY; no14VP/expansion/agenda-action terminal/current-LRR claim.",
       "path": "sheets/233078/bgg-233078-top100.json",
+      "format": "open-score-sheet/0.1",
       "updated": "2026-12-11",
+      "badge": "checked",
       "reviewed": false
     },
     {
@@ -269,7 +349,9 @@
       "bgg_id": 244521,
       "edition": "English Quacks 2024 Schmidt base rules, front-side pots, 2-4 players",
       "path": "sheets/244521/bgg-244521-top100.json",
+      "format": "open-score-sheet/0.1",
       "updated": "2026-12-11",
+      "badge": "checked",
       "reviewed": false
     },
     {
@@ -278,7 +360,9 @@
       "bgg_id": 246900,
       "edition": "Second Dawn English base game, no expansions",
       "path": "sheets/246900/bgg-246900-top100.json",
+      "format": "open-score-sheet/0.1",
       "updated": "2026-12-11",
+      "badge": "checked",
       "reviewed": false
     },
     {
@@ -287,7 +371,9 @@
       "bgg_id": 247763,
       "edition": "Underwater Cities English base multiplayer2-4; official DeliciousGames20page manual, no solo/expansions",
       "path": "sheets/247763/bgg-247763-top100.json",
+      "format": "open-score-sheet/0.1",
       "updated": "2026-12-11",
+      "badge": "checked",
       "reviewed": false
     },
     {
@@ -296,7 +382,9 @@
       "bgg_id": 251247,
       "edition": "English core base Barrage, no expansions or solo",
       "path": "sheets/251247/bgg-251247-top100.json",
+      "format": "open-score-sheet/0.1",
       "updated": "2026-12-11",
+      "badge": "checked",
       "reviewed": false
     },
     {
@@ -305,7 +393,9 @@
       "bgg_id": 256960,
       "edition": "Pax Pamir Second Edition second printing, ordinary 2-5 player final/legally ended game, no Wakhan",
       "path": "sheets/256960/bgg-256960-top100.json",
+      "format": "open-score-sheet/0.1",
       "updated": "2026-12-11",
+      "badge": "checked",
       "reviewed": false
     },
     {
@@ -314,7 +404,9 @@
       "bgg_id": 2651,
       "edition": "Power Grid Recharged 2018 English base, standard 3-6 players; earlier edition and other maps excluded",
       "path": "sheets/2651/bgg-2651-top100.json",
+      "format": "open-score-sheet/0.1",
       "updated": "2026-12-11",
+      "badge": "checked",
       "reviewed": false
     },
     {
@@ -323,7 +415,9 @@
       "bgg_id": 266192,
       "edition": "base game",
       "path": "sheets/266192/bgg-266192-base.json",
+      "format": "open-score-sheet/0.1",
       "updated": "2026-12-11",
+      "badge": "checked",
       "reviewed": false
     },
     {
@@ -332,7 +426,9 @@
       "bgg_id": 266192,
       "edition": "2019 English base Wingspan, no expansions",
       "path": "sheets/266192/bgg-266192-top100.json",
+      "format": "open-score-sheet/0.1",
       "updated": "2026-12-11",
+      "badge": "checked",
       "reviewed": false
     },
     {
@@ -341,7 +437,9 @@
       "bgg_id": 266507,
       "edition": "ClankLegacy AcquisitionsIncorporated ORIGINAL UNMODIFIED printed single-game scoring only. No unlockedR22-R24 sticker/scenario/campaignfinal evaluation.",
       "path": "sheets/266507/bgg-266507-top100.json",
+      "format": "open-score-sheet/0.1",
       "updated": "2026-12-11",
+      "badge": "checked",
       "reviewed": false
     },
     {
@@ -350,7 +448,9 @@
       "bgg_id": 266810,
       "edition": "English 2019 base Paladins of the West Kingdom, 2-4 players, no solo or expansion",
       "path": "sheets/266810/bgg-266810-top100.json",
+      "format": "open-score-sheet/0.1",
       "updated": "2026-12-11",
+      "badge": "checked",
       "reviewed": false
     },
     {
@@ -359,7 +459,9 @@
       "bgg_id": 276025,
       "edition": "English original Maracaibo, standard base final scoring; campaign effects resolved externally",
       "path": "sheets/276025/bgg-276025-top100.json",
+      "format": "open-score-sheet/0.1",
       "updated": "2026-12-11",
+      "badge": "checked",
       "reviewed": false
     },
     {
@@ -368,7 +470,9 @@
       "bgg_id": 28143,
       "edition": "English Race for the Galaxy second-edition base game, standard 2-4 player game",
       "path": "sheets/28143/bgg-28143-top100.json",
+      "format": "open-score-sheet/0.1",
       "updated": "2026-12-11",
+      "badge": "checked",
       "reviewed": false
     },
     {
@@ -377,7 +481,9 @@
       "bgg_id": 284378,
       "edition": "Kanban EV English2020 base multiplayer2-4, mirrored24page rulebook; no solo/variants",
       "path": "sheets/284378/bgg-284378-top100.json",
+      "format": "open-score-sheet/0.1",
       "updated": "2026-12-11",
+      "badge": "checked",
       "reviewed": false
     },
     {
@@ -386,7 +492,9 @@
       "bgg_id": 28720,
       "edition": "2018 Roxley Lancashire base full game, not introductory variant",
       "path": "sheets/28720/bgg-28720-top100.json",
+      "format": "open-score-sheet/0.1",
       "updated": "2026-12-11",
+      "badge": "checked",
       "reviewed": false
     },
     {
@@ -395,7 +503,20 @@
       "bgg_id": 295947,
       "edition": "Standard English base Cascadia, 2-4 players; resolved Wildlife Card and majority scoring",
       "path": "sheets/295947/bgg-295947-top100.json",
+      "format": "open-score-sheet/0.1",
       "updated": "2026-12-11",
+      "badge": "checked",
+      "reviewed": false
+    },
+    {
+      "id": "bgg-30549-base",
+      "name": "Pandemic",
+      "bgg_id": 30549,
+      "edition": "base game",
+      "path": "sheets/30549/bgg-30549-base.json",
+      "format": "open-score-sheet/0.2",
+      "updated": "2026-12-11",
+      "badge": "checked",
       "reviewed": false
     },
     {
@@ -404,7 +525,9 @@
       "bgg_id": 3076,
       "edition": "Puerto Rico classic English2002 base3-5 players; original RioGrande/Ravensburger rulebook mirrored atdesktopgames; no1897/SpecialEdition/expansion/two-player",
       "path": "sheets/3076/bgg-3076-top100.json",
+      "format": "open-score-sheet/0.1",
       "updated": "2026-12-11",
+      "badge": "checked",
       "reviewed": false
     },
     {
@@ -413,7 +536,9 @@
       "bgg_id": 312484,
       "edition": "English CGE base game, bird temple board, multiplayer only",
       "path": "sheets/312484/bgg-312484-top100.json",
+      "format": "open-score-sheet/0.1",
       "updated": "2026-12-11",
+      "badge": "checked",
       "reviewed": false
     },
     {
@@ -422,7 +547,9 @@
       "bgg_id": 31260,
       "edition": "Original Agricola English full multiplayer base rules, not Revised Edition",
       "path": "sheets/31260/bgg-31260-top100.json",
+      "format": "open-score-sheet/0.1",
       "updated": "2026-12-11",
+      "badge": "checked",
       "reviewed": false
     },
     {
@@ -431,7 +558,9 @@
       "bgg_id": 316554,
       "edition": "Dune: Imperium 2020 base 3-4 player competitive rules; solo/two-player supplement and expansions excluded",
       "path": "sheets/316554/bgg-316554-top100.json",
+      "format": "open-score-sheet/0.1",
       "updated": "2026-12-11",
+      "badge": "checked",
       "reviewed": false
     },
     {
@@ -440,7 +569,9 @@
       "bgg_id": 321608,
       "edition": "Hegemony English base v1.2 standard4-player round5 final scoring, no variants/expansion agendas.",
       "path": "sheets/321608/bgg-321608-top100.json",
+      "format": "open-score-sheet/0.1",
       "updated": "2026-12-11",
+      "badge": "checked",
       "reviewed": false
     },
     {
@@ -449,7 +580,9 @@
       "bgg_id": 322289,
       "edition": "Darwins Journey English base2-4 players, no Fireland or solo",
       "path": "sheets/322289/bgg-322289-top100.json",
+      "format": "open-score-sheet/0.1",
       "updated": "2026-12-11",
+      "badge": "checked",
       "reviewed": false
     },
     {
@@ -458,7 +591,9 @@
       "bgg_id": 332772,
       "edition": "English base Revive, standard 2-4 players; full resolved end-game categories",
       "path": "sheets/332772/bgg-332772-top100.json",
+      "format": "open-score-sheet/0.1",
       "updated": "2026-12-11",
+      "badge": "checked",
       "reviewed": false
     },
     {
@@ -467,7 +602,9 @@
       "bgg_id": 337627,
       "edition": "Voidfall standard COMPETITIVE2-4player only after Cycle3 Evaluation. No tutorial, cooperative/solo or alternate scenario scoring.",
       "path": "sheets/337627/bgg-337627-top100.json",
+      "format": "open-score-sheet/0.1",
       "updated": "2026-12-11",
+      "badge": "checked",
       "reviewed": false
     },
     {
@@ -476,7 +613,9 @@
       "bgg_id": 341169,
       "edition": "2021 Second Edition English base game, no Simmental variant",
       "path": "sheets/341169/bgg-341169-top100.json",
+      "format": "open-score-sheet/0.1",
       "updated": "2026-12-11",
+      "badge": "checked",
       "reviewed": false
     },
     {
@@ -485,7 +624,9 @@
       "bgg_id": 342942,
       "edition": "English revised V2 rulebook, additive 100-baseline scoring; not older difference-of-tracks convention",
       "path": "sheets/342942/bgg-342942-top100.json",
+      "format": "open-score-sheet/0.1",
       "updated": "2026-12-11",
+      "badge": "checked",
       "reviewed": false
     },
     {
@@ -494,7 +635,9 @@
       "bgg_id": 35677,
       "edition": "Le Havre 2016 English base standard multiplayer, final wealth",
       "path": "sheets/35677/bgg-35677-top100.json",
+      "format": "open-score-sheet/0.1",
       "updated": "2026-12-11",
+      "badge": "checked",
       "reviewed": false
     },
     {
@@ -503,7 +646,9 @@
       "bgg_id": 365717,
       "edition": "Clank Catacombs English base2-4 players, official18page manual; no Acquisitions Incorporated, Party or expansion rules",
       "path": "sheets/365717/bgg-365717-top100.json",
+      "format": "open-score-sheet/0.1",
       "updated": "2026-12-11",
+      "badge": "checked",
       "reviewed": false
     },
     {
@@ -512,7 +657,9 @@
       "bgg_id": 366013,
       "edition": "English base Heat Pedal to the Metal, single race, 2-6 human cars; Garage, Legends and championship points excluded",
       "path": "sheets/366013/bgg-366013-top100.json",
+      "format": "open-score-sheet/0.1",
       "updated": "2026-12-11",
+      "badge": "checked",
       "reviewed": false
     },
     {
@@ -521,7 +668,9 @@
       "bgg_id": 366161,
       "edition": "Wingspan Asia standalone 2-player DUET mode, English rulebook library scan. No solo, Automa, Flock, Oceania, or other expansions.",
       "path": "sheets/366161/bgg-366161-top100.json",
+      "format": "open-score-sheet/0.1",
       "updated": "2026-12-11",
+      "badge": "checked",
       "reviewed": false
     },
     {
@@ -530,7 +679,9 @@
       "bgg_id": 367966,
       "edition": "Endeavor Deep Sea competitive base2-4 players, publisher16page manual; no co-op/solo/UnchartedWaters/scenario scoring overrides",
       "path": "sheets/367966/bgg-367966-top100.json",
+      "format": "open-score-sheet/0.1",
       "updated": "2026-12-11",
+      "badge": "checked",
       "reviewed": false
     },
     {
@@ -539,7 +690,9 @@
       "bgg_id": 371942,
       "edition": "The White Castle base multiplayer2-4; publisher French rulebookp14-15 cross-checked English Yucata licensed rules; no Matcha/solo",
       "path": "sheets/371942/bgg-371942-top100.json",
+      "format": "open-score-sheet/0.1",
       "updated": "2026-12-11",
+      "badge": "checked",
       "reviewed": false
     },
     {
@@ -548,7 +701,9 @@
       "bgg_id": 380607,
       "edition": "Great Western Trail New Zealand English base multiplayer2-4,20page manual mirror; no solo/variants/expansions",
       "path": "sheets/380607/bgg-380607-top100.json",
+      "format": "open-score-sheet/0.1",
       "updated": "2026-12-11",
+      "badge": "checked",
       "reviewed": false
     },
     {
@@ -557,7 +712,9 @@
       "bgg_id": 383179,
       "edition": "English base Age of Innovation v1.1, standard multiplayer",
       "path": "sheets/383179/bgg-383179-top100.json",
+      "format": "open-score-sheet/0.1",
       "updated": "2026-12-11",
+      "badge": "checked",
       "reviewed": false
     },
     {
@@ -566,7 +723,9 @@
       "bgg_id": 390092,
       "edition": "Ticket to Ride Legacy UNMODIFIED PRINTED SINGLE-GAME bank slip only. No unlocked scoring stickers/postcards or campaign final vault/missed-game compensation.",
       "path": "sheets/390092/bgg-390092-top100.json",
+      "format": "open-score-sheet/0.1",
       "updated": "2026-12-11",
+      "badge": "checked",
       "reviewed": false
     },
     {
@@ -575,7 +734,9 @@
       "bgg_id": 391137,
       "edition": "Galactic Cruise base competitive 2-4 players, official Training Manual v1.2.5. No Rachel solo or expansions.",
       "path": "sheets/391137/bgg-391137-top100.json",
+      "format": "open-score-sheet/0.1",
       "updated": "2026-12-11",
+      "badge": "checked",
       "reviewed": false
     },
     {
@@ -584,7 +745,9 @@
       "bgg_id": 397598,
       "edition": "Uprising 3-4 player base rules, main rulebook 2023-10-12; solo/2-player supplements, CHOAM, modules and 6-player excluded",
       "path": "sheets/397598/bgg-397598-top100.json",
+      "format": "open-score-sheet/0.1",
       "updated": "2026-12-11",
+      "badge": "checked",
       "reviewed": false
     },
     {
@@ -593,7 +756,9 @@
       "bgg_id": 414317,
       "edition": "English Libellud base multiplayer, either personal-board side; no Nature Spirits",
       "path": "sheets/414317/bgg-414317-top100.json",
+      "format": "open-score-sheet/0.1",
       "updated": "2026-12-11",
+      "badge": "checked",
       "reviewed": false
     },
     {
@@ -602,7 +767,9 @@
       "bgg_id": 418059,
       "edition": "English CGE base game, multiplayer only; five rounds",
       "path": "sheets/418059/bgg-418059-top100.json",
+      "format": "open-score-sheet/0.1",
       "updated": "2026-12-11",
+      "badge": "checked",
       "reviewed": false
     },
     {
@@ -611,7 +778,20 @@
       "bgg_id": 521,
       "edition": "World Crokinole official tournament rules, ONE ROUND disc-score sheet, two players/teams; not 100-point casual variant",
       "path": "sheets/521/bgg-521-top100.json",
+      "format": "open-score-sheet/0.1",
       "updated": "2026-12-11",
+      "badge": "checked",
+      "reviewed": false
+    },
+    {
+      "id": "bgg-70323-base",
+      "name": "King of Tokyo",
+      "bgg_id": 70323,
+      "edition": "base game",
+      "path": "sheets/70323/bgg-70323-base.json",
+      "format": "open-score-sheet/0.2",
+      "updated": "2026-12-11",
+      "badge": "checked",
       "reviewed": false
     },
     {
@@ -620,7 +800,9 @@
       "bgg_id": 84876,
       "edition": "Original alea/Ravensburger English base edition, not2019orSpecialEdition",
       "path": "sheets/84876/bgg-84876-top100.json",
+      "format": "open-score-sheet/0.1",
       "updated": "2026-12-11",
+      "badge": "checked",
       "reviewed": false
     },
     {
@@ -629,7 +811,9 @@
       "bgg_id": 9209,
       "edition": "base game (USA map)",
       "path": "sheets/9209/bgg-9209-base.json",
+      "format": "open-score-sheet/0.1",
       "updated": "2026-12-11",
+      "badge": "checked",
       "reviewed": false
     },
     {
@@ -638,7 +822,20 @@
       "bgg_id": 96848,
       "edition": "Base Full Conquest competitive scenario, rules as compiled in2018UltimateRulebook; no expansion modules",
       "path": "sheets/96848/bgg-96848-top100.json",
+      "format": "open-score-sheet/0.1",
       "updated": "2026-12-11",
+      "badge": "checked",
+      "reviewed": false
+    },
+    {
+      "id": "bgg-98778-base",
+      "name": "Hanabi",
+      "bgg_id": 98778,
+      "edition": "base game",
+      "path": "sheets/98778/bgg-98778-base.json",
+      "format": "open-score-sheet/0.2",
+      "updated": "2026-12-11",
+      "badge": "checked",
       "reviewed": false
     }
   ]

@@ -1,0 +1,86 @@
+{
+  "$schema": "https://raw.githubusercontent.com/graberc/open-score-sheets/main/schema/open-score-sheet-0.2.json",
+  "format": "open-score-sheet/0.2",
+  "id": "bgg-215-base",
+  "game": {
+    "name": "Tichu",
+    "bgg_id": 215,
+    "edition": "base game"
+  },
+  "players": {
+    "min": 4,
+    "max": 4,
+    "scoring": "per_team",
+    "teams": {
+      "count": 2,
+      "size": 2
+    }
+  },
+  "win": [
+    {
+      "type": "target",
+      "target": 1000,
+      "label": "First team to 1,000"
+    }
+  ],
+  "blocks": [
+    {
+      "id": "cards",
+      "label": "Card points this hand",
+      "type": "points",
+      "min": -25,
+      "max": 125
+    },
+    {
+      "id": "tichu",
+      "label": "Tichu call",
+      "type": "check",
+      "value": 100,
+      "missed": -100
+    },
+    {
+      "id": "grand",
+      "label": "Grand Tichu call",
+      "type": "check",
+      "value": 200,
+      "missed": -200
+    },
+    {
+      "id": "double",
+      "label": "Double victory (replaces card points)",
+      "type": "check",
+      "value": 200
+    }
+  ],
+  "tests": [
+    {
+      "values": {
+        "cards": 70,
+        "tichu": true
+      },
+      "total": 170
+    },
+    {
+      "values": {
+        "cards": 30,
+        "tichu": false
+      },
+      "total": -70
+    },
+    {
+      "values": {
+        "cards": 0,
+        "double": true,
+        "grand": true
+      },
+      "total": 400
+    }
+  ],
+  "meta": {
+    "author": "Chris Graber",
+    "made_with": "hand (example for format 0.2)",
+    "license": "CC0-1.0",
+    "updated": "2026-12-11",
+    "reviewed": false
+  }
+}

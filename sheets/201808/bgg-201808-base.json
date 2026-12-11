@@ -1,0 +1,128 @@
+{
+  "$schema": "https://raw.githubusercontent.com/graberc/open-score-sheets/main/schema/open-score-sheet-0.2.json",
+  "format": "open-score-sheet/0.2",
+  "id": "bgg-201808-base",
+  "game": {
+    "name": "Clank!: A Deck-Building Adventure",
+    "bgg_id": 201808,
+    "edition": "base game"
+  },
+  "players": {
+    "min": 2,
+    "max": 4,
+    "scoring": "per_player"
+  },
+  "win": "highest",
+  "knockout": {
+    "label": "Knocked out in the depths",
+    "scores_zero": true
+  },
+  "sections": [
+    {
+      "id": "treasure",
+      "title": "Treasure",
+      "blocks": [
+        "escaped",
+        "artifact",
+        "gold"
+      ],
+      "subtotal": true
+    },
+    {
+      "id": "cards",
+      "title": "Cards and tokens",
+      "blocks": [
+        "card_vp",
+        "tokens"
+      ],
+      "subtotal": true
+    }
+  ],
+  "blocks": [
+    {
+      "id": "escaped",
+      "label": "Mastery token (escaped with an artifact)",
+      "type": "check",
+      "value": 20,
+      "icon": "lorc/run"
+    },
+    {
+      "id": "artifact",
+      "label": "Artifact",
+      "type": "points",
+      "min": 0,
+      "chips": [
+        5,
+        7,
+        10,
+        15,
+        20,
+        25,
+        30
+      ],
+      "icon": "lorc/cut-diamond"
+    },
+    {
+      "id": "gold",
+      "label": "Gold",
+      "type": "count",
+      "value": 1,
+      "min": 0,
+      "default": 0,
+      "icon": "delapouite/two-coins"
+    },
+    {
+      "id": "card_vp",
+      "label": "Points on cards in your deck",
+      "type": "points",
+      "min": 0
+    },
+    {
+      "id": "tokens",
+      "label": "Other tokens and market items",
+      "type": "points",
+      "min": 0
+    }
+  ],
+  "tiebreakers": [
+    {
+      "block": "artifact",
+      "order": "most"
+    },
+    {
+      "outcome": "shared"
+    }
+  ],
+  "tests": [
+    {
+      "values": {
+        "escaped": true,
+        "artifact": 25,
+        "gold": 12,
+        "card_vp": 9,
+        "tokens": 10
+      },
+      "total": 76,
+      "subtotals": {
+        "treasure": 57,
+        "cards": 19
+      }
+    },
+    {
+      "values": {
+        "artifact": 30,
+        "gold": 20,
+        "card_vp": 5
+      },
+      "out": true,
+      "total": 0
+    }
+  ],
+  "meta": {
+    "author": "Chris Graber",
+    "made_with": "hand (example for format 0.2)",
+    "license": "CC0-1.0",
+    "updated": "2026-12-11",
+    "reviewed": false
+  }
+}

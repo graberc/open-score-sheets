@@ -1,0 +1,88 @@
+{
+  "$schema": "https://raw.githubusercontent.com/graberc/open-score-sheets/main/schema/open-score-sheet-0.2.json",
+  "format": "open-score-sheet/0.2",
+  "id": "bgg-70323-base",
+  "game": {
+    "name": "King of Tokyo",
+    "bgg_id": 70323,
+    "edition": "base game"
+  },
+  "players": {
+    "min": 2,
+    "max": 6,
+    "scoring": "per_player"
+  },
+  "win": [
+    {
+      "type": "target",
+      "target": 20,
+      "label": "Reached 20 points"
+    },
+    {
+      "type": "last_standing",
+      "label": "Last monster standing"
+    }
+  ],
+  "knockout": {
+    "label": "Out of life"
+  },
+  "outcome": {
+    "results": [
+      "won",
+      "no_winner"
+    ]
+  },
+  "blocks": [
+    {
+      "id": "vp",
+      "label": "Victory points",
+      "type": "points",
+      "min": 0,
+      "max": 20,
+      "icon": "lorc/laurel-crown"
+    },
+    {
+      "id": "life",
+      "label": "Life left",
+      "type": "reference",
+      "min": 0,
+      "max": 12,
+      "default": 10,
+      "icon": "lorc/heart-organ"
+    }
+  ],
+  "tests": [
+    {
+      "values": {
+        "vp": 20,
+        "life": 3
+      },
+      "total": 20,
+      "result": "won"
+    },
+    {
+      "values": {
+        "vp": 14,
+        "life": 0
+      },
+      "out": true,
+      "total": 14
+    },
+    {
+      "values": {
+        "vp": 9,
+        "life": 0
+      },
+      "out": true,
+      "total": 9,
+      "result": "no_winner"
+    }
+  ],
+  "meta": {
+    "author": "Chris Graber",
+    "made_with": "hand (example for format 0.2)",
+    "license": "CC0-1.0",
+    "updated": "2026-12-11",
+    "reviewed": false
+  }
+}

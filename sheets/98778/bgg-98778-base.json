@@ -1,0 +1,128 @@
+{
+  "$schema": "https://raw.githubusercontent.com/graberc/open-score-sheets/main/schema/open-score-sheet-0.2.json",
+  "format": "open-score-sheet/0.2",
+  "id": "bgg-98778-base",
+  "game": {
+    "name": "Hanabi",
+    "bgg_id": 98778,
+    "edition": "base game"
+  },
+  "players": {
+    "min": 2,
+    "max": 5,
+    "scoring": "shared"
+  },
+  "win": "cooperative",
+  "outcome": {
+    "bands": [
+      {
+        "min": 0,
+        "max": 5,
+        "label": "Rough night"
+      },
+      {
+        "min": 6,
+        "max": 10,
+        "label": "Getting there"
+      },
+      {
+        "min": 11,
+        "max": 15,
+        "label": "Good"
+      },
+      {
+        "min": 16,
+        "max": 20,
+        "label": "Great"
+      },
+      {
+        "min": 21,
+        "max": 24,
+        "label": "Amazing"
+      },
+      {
+        "min": 25,
+        "max": 25,
+        "label": "Perfect"
+      }
+    ]
+  },
+  "blocks": [
+    {
+      "id": "red",
+      "label": "Red firework (highest card)",
+      "type": "points",
+      "min": 0,
+      "max": 5,
+      "default": 0,
+      "icon": "lorc/fire-bomb"
+    },
+    {
+      "id": "yellow",
+      "label": "Yellow firework (highest card)",
+      "type": "points",
+      "min": 0,
+      "max": 5,
+      "default": 0,
+      "icon": "lorc/fire-bomb"
+    },
+    {
+      "id": "green",
+      "label": "Green firework (highest card)",
+      "type": "points",
+      "min": 0,
+      "max": 5,
+      "default": 0,
+      "icon": "lorc/fire-bomb"
+    },
+    {
+      "id": "blue",
+      "label": "Blue firework (highest card)",
+      "type": "points",
+      "min": 0,
+      "max": 5,
+      "default": 0,
+      "icon": "lorc/fire-bomb"
+    },
+    {
+      "id": "white",
+      "label": "White firework (highest card)",
+      "type": "points",
+      "min": 0,
+      "max": 5,
+      "default": 0,
+      "icon": "lorc/fire-bomb"
+    }
+  ],
+  "tests": [
+    {
+      "values": {
+        "red": 5,
+        "yellow": 4,
+        "green": 5,
+        "blue": 3,
+        "white": 4
+      },
+      "total": 21,
+      "band": "Amazing"
+    },
+    {
+      "values": {
+        "red": 5,
+        "yellow": 5,
+        "green": 5,
+        "blue": 5,
+        "white": 5
+      },
+      "total": 25,
+      "band": "Perfect"
+    }
+  ],
+  "meta": {
+    "author": "Chris Graber",
+    "made_with": "hand (example for format 0.2)",
+    "license": "CC0-1.0",
+    "updated": "2026-12-11",
+    "reviewed": false
+  }
+}
