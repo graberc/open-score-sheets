@@ -1,0 +1,125 @@
+{
+  "$schema": "https://raw.githubusercontent.com/graberc/open-score-sheets/main/schema/open-score-sheet-0.1.json",
+  "format": "open-score-sheet/0.1",
+  "id": "bgg-216132-top100",
+  "game": {
+    "name": "Clans of Caledonia",
+    "bgg_id": 216132,
+    "edition": "English base Clans of Caledonia, 2-4 players; standard variable-import scoring"
+  },
+  "players": {
+    "min": 2,
+    "max": 4,
+    "scoring": "per_player"
+  },
+  "win": "highest",
+  "blocks": [
+    {
+      "id": "glory",
+      "label": "Glory track points",
+      "type": "points",
+      "min": 0
+    },
+    {
+      "id": "basic",
+      "label": "Basic goods remaining",
+      "type": "points",
+      "min": 0
+    },
+    {
+      "id": "processed",
+      "label": "Processed goods remaining",
+      "type": "count",
+      "value": 2,
+      "min": 0
+    },
+    {
+      "id": "money",
+      "label": "Money remaining (pounds)",
+      "type": "points",
+      "min": 0,
+      "counts_toward_total": false
+    },
+    {
+      "id": "hops",
+      "label": "Hops imported",
+      "type": "points",
+      "min": 0
+    },
+    {
+      "id": "imports",
+      "label": "Resolved cotton/tobacco/sugar points",
+      "type": "points",
+      "min": 0
+    },
+    {
+      "id": "export_award",
+      "label": "Export contract ranking award",
+      "type": "points",
+      "min": 0
+    },
+    {
+      "id": "settlement_award",
+      "label": "Shipping-reach settlement award",
+      "type": "points",
+      "min": 0
+    },
+    {
+      "id": "calc",
+      "label": "Points from Money remaining (pounds)",
+      "type": "formula",
+      "expr": "floor(money / 10)"
+    }
+  ],
+  "sections": [
+    {
+      "title": "Final scoring",
+      "blocks": [
+        "glory",
+        "basic",
+        "processed",
+        "money",
+        "hops",
+        "imports",
+        "export_award",
+        "settlement_award"
+      ]
+    },
+    {
+      "title": "Calculated",
+      "blocks": [
+        "calc"
+      ]
+    }
+  ],
+  "tiebreakers": [
+    {
+      "block": "money",
+      "order": "most"
+    }
+  ],
+  "tests": [
+    {
+      "values": {
+        "glory": 74,
+        "basic": 3,
+        "processed": 4,
+        "money": 27,
+        "hops": 6,
+        "imports": 41,
+        "export_award": 9,
+        "settlement_award": 12
+      },
+      "total": 155
+    }
+  ],
+  "meta": {
+    "author": "Chris Graber",
+    "made_with": "AI (BGG Top 100 scoring pilot, score-sheet v0.53)",
+    "license": "CC0-1.0",
+    "updated": "2026-12-11",
+    "reviewed": false,
+    "notes": "Not checked at a real table yet. Made with AI from the rulebook; its worked examples add up.",
+    "source_url": "https://karma-games.com/wp-content/uploads/2019/08/Caledonia_Rules_EN_v63_3mmBleed-min.pdf"
+  }
+}

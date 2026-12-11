@@ -1,0 +1,191 @@
+{
+  "$schema": "https://raw.githubusercontent.com/graberc/open-score-sheets/main/schema/open-score-sheet-0.1.json",
+  "format": "open-score-sheet/0.1",
+  "id": "bgg-266810-top100",
+  "game": {
+    "name": "Paladins of the West Kingdom",
+    "bgg_id": 266810,
+    "edition": "English 2019 base Paladins of the West Kingdom, 2-4 players, no solo or expansion"
+  },
+  "players": {
+    "min": 2,
+    "max": 4,
+    "scoring": "per_player"
+  },
+  "win": "highest",
+  "blocks": [
+    {
+      "id": "orders",
+      "label": "King's Orders points",
+      "type": "points",
+      "min": 0
+    },
+    {
+      "id": "strength",
+      "label": "Strength track points",
+      "type": "points",
+      "min": 0
+    },
+    {
+      "id": "influence",
+      "label": "Influence track points",
+      "type": "points",
+      "min": 0
+    },
+    {
+      "id": "faith",
+      "label": "Faith track points",
+      "type": "points",
+      "min": 0
+    },
+    {
+      "id": "develop",
+      "label": "Develop points",
+      "type": "points",
+      "min": 0
+    },
+    {
+      "id": "commission",
+      "label": "Commission points",
+      "type": "points",
+      "min": 0
+    },
+    {
+      "id": "fortify",
+      "label": "Fortify points including Walls",
+      "type": "points",
+      "min": 0
+    },
+    {
+      "id": "garrison",
+      "label": "Garrison points",
+      "type": "points",
+      "min": 0
+    },
+    {
+      "id": "absolve",
+      "label": "Absolve points",
+      "type": "points",
+      "min": 0
+    },
+    {
+      "id": "convert",
+      "label": "Convert points",
+      "type": "points",
+      "min": 0
+    },
+    {
+      "id": "paid_debts",
+      "label": "Paid Debts",
+      "type": "points",
+      "min": 0
+    },
+    {
+      "id": "unpaid_debts",
+      "label": "Unpaid Debts",
+      "type": "count",
+      "value": -3,
+      "min": 0
+    },
+    {
+      "id": "silver",
+      "label": "Remaining Silver",
+      "type": "points",
+      "min": 0,
+      "counts_toward_total": false
+    },
+    {
+      "id": "provisions",
+      "label": "Remaining Provisions",
+      "type": "points",
+      "min": 0,
+      "counts_toward_total": false
+    },
+    {
+      "id": "suspicion",
+      "label": "Suspicion cards (tie)",
+      "type": "points",
+      "min": 0,
+      "counts_toward_total": false
+    },
+    {
+      "id": "calc",
+      "label": "Points from Remaining Silver, Remaining Provisions",
+      "type": "formula",
+      "expr": "floor((silver + provisions) / 3)"
+    }
+  ],
+  "sections": [
+    {
+      "title": "Final scoring",
+      "blocks": [
+        "orders",
+        "strength",
+        "influence",
+        "faith",
+        "develop",
+        "commission",
+        "fortify",
+        "garrison",
+        "absolve",
+        "convert",
+        "paid_debts",
+        "unpaid_debts",
+        "silver",
+        "provisions",
+        "suspicion"
+      ]
+    },
+    {
+      "title": "Calculated",
+      "blocks": [
+        "calc"
+      ]
+    }
+  ],
+  "tiebreakers": [
+    {
+      "block": "orders",
+      "order": "most"
+    },
+    {
+      "block": "suspicion",
+      "order": "least"
+    },
+    {
+      "outcome": "shared"
+    }
+  ],
+  "tests": [
+    {
+      "values": {
+        "orders": 12,
+        "strength": 16,
+        "influence": 13,
+        "faith": 6,
+        "develop": 0,
+        "commission": 5,
+        "fortify": 6,
+        "garrison": 0,
+        "absolve": 0,
+        "convert": 8,
+        "paid_debts": 2,
+        "unpaid_debts": 1,
+        "silver": 2,
+        "provisions": 1,
+        "suspicion": 1
+      },
+      "total": 66
+    }
+  ],
+  "meta": {
+    "author": "Chris Graber",
+    "made_with": "AI (BGG Top 100 scoring pilot, score-sheet v0.53)",
+    "license": "CC0-1.0",
+    "updated": "2026-12-11",
+    "reviewed": false,
+    "notes": "Not checked at a real table yet. Made with AI from the rulebook; its worked examples add up.",
+    "source_page": "PDF page 24, End-game and scoring p24; printed scoring example p25, actual PDF pixels read",
+    "source_url": "https://www.garphill.com/cdn/shop/files/PaladinsRulebook.pdf?v=12376641406797324139"
+  }
+}

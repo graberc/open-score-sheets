@@ -1,0 +1,143 @@
+{
+  "$schema": "https://raw.githubusercontent.com/graberc/open-score-sheets/main/schema/open-score-sheet-0.1.json",
+  "format": "open-score-sheet/0.1",
+  "id": "bgg-231733-top100",
+  "game": {
+    "name": "Obsession",
+    "bgg_id": 231733,
+    "edition": "Obsession English2018 base manual mirrored atUniversity of Waterloo, multiplayer2-4 standard or extended; no solo/expansions"
+  },
+  "players": {
+    "min": 2,
+    "max": 4,
+    "scoring": "per_player"
+  },
+  "win": "highest",
+  "blocks": [
+    {
+      "id": "tile_vp",
+      "label": "Improvement tile VP (include monuments)",
+      "type": "points",
+      "min": 0
+    },
+    {
+      "id": "gentry_vp",
+      "label": "All Gentry card VP (signed)",
+      "type": "points"
+    },
+    {
+      "id": "objective_vp",
+      "label": "Completed objective VP",
+      "type": "points",
+      "min": 0
+    },
+    {
+      "id": "reputation_vp",
+      "label": "Reputation VP from standard/extended chart",
+      "type": "points",
+      "min": 0
+    },
+    {
+      "id": "servants",
+      "label": "Servants on player board (all types)",
+      "type": "count",
+      "value": 2,
+      "min": 0
+    },
+    {
+      "id": "pounds",
+      "label": "Remaining wealth in pounds (not coin count)",
+      "type": "points",
+      "min": 0,
+      "counts_toward_total": false
+    },
+    {
+      "id": "courtship_vp",
+      "label": "Unspent Courtship/VP card points",
+      "type": "points",
+      "min": 0
+    },
+    {
+      "id": "fairchild",
+      "label": "Fairchild card in deck (1 yes; 0 no)",
+      "type": "points",
+      "min": 0,
+      "max": 1,
+      "counts_toward_total": false
+    },
+    {
+      "id": "reputation_position",
+      "label": "Player Board reputation position (tie)",
+      "type": "points",
+      "min": 0,
+      "counts_toward_total": false
+    },
+    {
+      "id": "calc",
+      "label": "Points from Remaining wealth in pounds (not coin count)",
+      "type": "formula",
+      "expr": "floor(pounds / 200)"
+    }
+  ],
+  "sections": [
+    {
+      "title": "Seven endgame categories",
+      "blocks": [
+        "tile_vp",
+        "gentry_vp",
+        "objective_vp",
+        "reputation_vp",
+        "servants",
+        "pounds",
+        "courtship_vp",
+        "fairchild",
+        "reputation_position"
+      ]
+    },
+    {
+      "title": "Calculated",
+      "blocks": [
+        "calc"
+      ]
+    }
+  ],
+  "tiebreakers": [
+    {
+      "block": "fairchild",
+      "order": "most"
+    },
+    {
+      "block": "reputation_position",
+      "order": "most"
+    },
+    {
+      "outcome": "shared"
+    }
+  ],
+  "tests": [
+    {
+      "values": {
+        "tile_vp": 22,
+        "gentry_vp": 13,
+        "objective_vp": 19,
+        "reputation_vp": 28,
+        "servants": 7,
+        "pounds": 550,
+        "courtship_vp": 12,
+        "fairchild": 1,
+        "reputation_position": 7
+      },
+      "total": 110
+    }
+  ],
+  "meta": {
+    "author": "Chris Graber",
+    "made_with": "AI (BGG Top 100 scoring pilot, score-sheet v0.53)",
+    "license": "CC0-1.0",
+    "updated": "2026-12-11",
+    "reviewed": false,
+    "notes": "Not checked at a real table yet. Made with AI from the rulebook; its worked examples add up.",
+    "source_page": "PDF page 12, End Game Scoring seven categories and tiebreaks",
+    "source_url": "https://cs.uwaterloo.ca/~dtompkin/archive/dtlib/base/Obsession.pdf"
+  }
+}

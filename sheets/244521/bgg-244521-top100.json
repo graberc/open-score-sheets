@@ -1,0 +1,104 @@
+{
+  "$schema": "https://raw.githubusercontent.com/graberc/open-score-sheets/main/schema/open-score-sheet-0.1.json",
+  "format": "open-score-sheet/0.1",
+  "id": "bgg-244521-top100",
+  "game": {
+    "name": "Quacks",
+    "bgg_id": 244521,
+    "edition": "English Quacks 2024 Schmidt base rules, front-side pots, 2-4 players"
+  },
+  "players": {
+    "min": 2,
+    "max": 4,
+    "scoring": "per_player"
+  },
+  "win": "highest",
+  "blocks": [
+    {
+      "id": "running",
+      "label": "Score after final evaluation, before extra purchases",
+      "type": "points",
+      "min": 0
+    },
+    {
+      "id": "eligible_coins",
+      "label": "Coins legally available for final VP purchases",
+      "type": "points",
+      "min": 0,
+      "counts_toward_total": false
+    },
+    {
+      "id": "rubies",
+      "label": "Rubies available for final VP purchases",
+      "type": "points",
+      "min": 0,
+      "counts_toward_total": false
+    },
+    {
+      "id": "pot_position",
+      "label": "Final pot fill position (tie)",
+      "type": "points",
+      "min": 0,
+      "counts_toward_total": false
+    },
+    {
+      "id": "calc_1",
+      "label": "Points from Coins legally available for final VP purchases",
+      "type": "formula",
+      "expr": "floor(eligible_coins / 5)"
+    },
+    {
+      "id": "calc_2",
+      "label": "Points from Rubies available for final VP purchases",
+      "type": "formula",
+      "expr": "floor(rubies / 2)"
+    }
+  ],
+  "sections": [
+    {
+      "title": "Final scoring",
+      "blocks": [
+        "running",
+        "eligible_coins",
+        "rubies",
+        "pot_position"
+      ]
+    },
+    {
+      "title": "Calculated",
+      "blocks": [
+        "calc_1",
+        "calc_2"
+      ]
+    }
+  ],
+  "tiebreakers": [
+    {
+      "block": "pot_position",
+      "order": "most"
+    },
+    {
+      "outcome": "shared"
+    }
+  ],
+  "tests": [
+    {
+      "values": {
+        "running": 54,
+        "eligible_coins": 23,
+        "rubies": 5,
+        "pot_position": 25
+      },
+      "total": 60
+    }
+  ],
+  "meta": {
+    "author": "Chris Graber",
+    "made_with": "AI (BGG Top 100 scoring pilot, score-sheet v0.53)",
+    "license": "CC0-1.0",
+    "updated": "2026-12-11",
+    "reviewed": false,
+    "notes": "Not checked at a real table yet. Made with AI from the rulebook; its worked examples add up.",
+    "source_url": "https://www.schmidtspiele.de/files/Retail/72dpi_PNG/88220_Quack_rules_english_2024.pdf"
+  }
+}

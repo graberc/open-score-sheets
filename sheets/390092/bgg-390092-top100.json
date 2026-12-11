@@ -1,0 +1,153 @@
+{
+  "$schema": "https://raw.githubusercontent.com/graberc/open-score-sheets/main/schema/open-score-sheet-0.1.json",
+  "format": "open-score-sheet/0.1",
+  "id": "bgg-390092-top100",
+  "game": {
+    "name": "Ticket to Ride Legacy: Legends of the West",
+    "bgg_id": 390092,
+    "edition": "Ticket to Ride Legacy UNMODIFIED PRINTED SINGLE-GAME bank slip only. No unlocked scoring stickers/postcards or campaign final vault/missed-game compensation."
+  },
+  "players": {
+    "min": 2,
+    "max": 5,
+    "scoring": "per_player"
+  },
+  "win": "highest",
+  "blocks": [
+    {
+      "id": "printed_scoring",
+      "label": "Unmodified printed scoring; final turn complete",
+      "type": "check",
+      "value": 1,
+      "counts_toward_total": false
+    },
+    {
+      "id": "coins",
+      "label": "Coins in hand",
+      "type": "points",
+      "min": 0,
+      "counts_toward_total": false
+    },
+    {
+      "id": "trains_left",
+      "label": "Trains remaining (enter 11 for 11 or more)",
+      "type": "points",
+      "min": 0,
+      "max": 11,
+      "counts_toward_total": false
+    },
+    {
+      "id": "tickets_net",
+      "label": "NET completed minus failed ticket dollars",
+      "type": "points",
+      "min": -1000,
+      "counts_toward_total": false
+    },
+    {
+      "id": "completed_tickets",
+      "label": "Number of completed tickets",
+      "type": "points",
+      "min": 0,
+      "counts_toward_total": false
+    },
+    {
+      "id": "turn_order",
+      "label": "Turn order position (later = larger)",
+      "type": "points",
+      "min": 1,
+      "max": 5,
+      "counts_toward_total": false
+    },
+    {
+      "id": "calc",
+      "label": "Score",
+      "type": "formula",
+      "expr": "max(0, (coins + tickets_net + when(trains_left == 0, 16, when(trains_left == 1, 12, when(trains_left == 2, 9, when(trains_left == 3, 7, when(trains_left == 4, 6, when(trains_left == 5, 4, when(trains_left == 6, 4, when(trains_left == 7, 4, when(trains_left == 8, 2, when(trains_left == 9, 2, when(trains_left == 10, 2, when(trains_left == 11, 0, 0))))))))))))))"
+    }
+  ],
+  "sections": [
+    {
+      "title": "Printed bank slip",
+      "blocks": [
+        "printed_scoring",
+        "coins",
+        "trains_left",
+        "tickets_net",
+        "completed_tickets",
+        "turn_order"
+      ]
+    },
+    {
+      "title": "Calculated",
+      "blocks": [
+        "calc"
+      ]
+    }
+  ],
+  "tiebreakers": [
+    {
+      "block": "completed_tickets",
+      "order": "most"
+    },
+    {
+      "block": "turn_order",
+      "order": "most"
+    }
+  ],
+  "tests": [
+    {
+      "values": {
+        "printed_scoring": true,
+        "coins": 5,
+        "trains_left": 0,
+        "tickets_net": 20,
+        "completed_tickets": 2,
+        "turn_order": 1
+      },
+      "total": 41
+    },
+    {
+      "values": {
+        "printed_scoring": true,
+        "coins": 0,
+        "trains_left": 0,
+        "tickets_net": -30,
+        "completed_tickets": 2,
+        "turn_order": 1
+      },
+      "total": 0
+    },
+    {
+      "values": {
+        "printed_scoring": true,
+        "coins": 5,
+        "trains_left": 7,
+        "tickets_net": 20,
+        "completed_tickets": 2,
+        "turn_order": 1
+      },
+      "total": 29
+    },
+    {
+      "values": {
+        "printed_scoring": true,
+        "coins": 5,
+        "trains_left": 11,
+        "tickets_net": 20,
+        "completed_tickets": 2,
+        "turn_order": 1
+      },
+      "total": 25
+    }
+  ],
+  "meta": {
+    "author": "Chris Graber",
+    "made_with": "AI (BGG Top 100 scoring pilot, score-sheet v0.53)",
+    "license": "CC0-1.0",
+    "updated": "2026-12-11",
+    "reviewed": false,
+    "notes": "Not checked at a real table yet. Made with AI from the rulebook; its worked examples add up.",
+    "source_page": "PDF page 12, Determine winner; remaining trains bonus; bank slips and ties",
+    "source_url": "https://cdn.svc.asmodee.net/production-asmodeeca/uploads/2023/07/720036-T2RL-Rules-210x285-EN.pdf"
+  }
+}

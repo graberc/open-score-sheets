@@ -1,0 +1,137 @@
+{
+  "$schema": "https://raw.githubusercontent.com/graberc/open-score-sheets/main/schema/open-score-sheet-0.1.json",
+  "format": "open-score-sheet/0.1",
+  "id": "bgg-177736-top100",
+  "game": {
+    "name": "A Feast for Odin",
+    "bgg_id": 177736,
+    "edition": "English second-printing base A Feast for Odin, multiplayer long or short game; no Norwegians"
+  },
+  "players": {
+    "min": 2,
+    "max": 4,
+    "scoring": "per_player"
+  },
+  "win": "highest",
+  "blocks": [
+    {
+      "id": "ships_vp",
+      "label": "Ships VP",
+      "type": "points",
+      "min": 0
+    },
+    {
+      "id": "emigrations_vp",
+      "label": "Emigration VP",
+      "type": "points",
+      "min": 0
+    },
+    {
+      "id": "exploration_vp",
+      "label": "Exploration board VP",
+      "type": "points",
+      "min": 0
+    },
+    {
+      "id": "buildings_vp",
+      "label": "Sheds and houses VP",
+      "type": "points",
+      "min": 0
+    },
+    {
+      "id": "animals_vp",
+      "label": "Sheep and cattle VP",
+      "type": "points",
+      "min": 0
+    },
+    {
+      "id": "occupations_vp",
+      "label": "Played occupations VP",
+      "type": "points",
+      "min": 0
+    },
+    {
+      "id": "silver_supply",
+      "label": "Silver in supply",
+      "type": "points",
+      "min": 0
+    },
+    {
+      "id": "final_income",
+      "label": "Final income (not already in silver)",
+      "type": "points",
+      "min": 0
+    },
+    {
+      "id": "crown_vp",
+      "label": "English Crown VP (0 or 2)",
+      "type": "points",
+      "min": 0
+    },
+    {
+      "id": "uncovered_penalty",
+      "label": "Uncovered negative board/building points",
+      "type": "count",
+      "value": -1,
+      "min": 0
+    },
+    {
+      "id": "thing_penalties",
+      "label": "Thing penalty tiles",
+      "type": "count",
+      "value": -3,
+      "min": 0
+    }
+  ],
+  "sections": [
+    {
+      "title": "Final scoring",
+      "blocks": [
+        "ships_vp",
+        "emigrations_vp",
+        "exploration_vp",
+        "buildings_vp",
+        "animals_vp",
+        "occupations_vp",
+        "silver_supply",
+        "final_income",
+        "crown_vp",
+        "uncovered_penalty",
+        "thing_penalties"
+      ]
+    }
+  ],
+  "tiebreakers": [
+    {
+      "outcome": "shared"
+    }
+  ],
+  "tests": [
+    {
+      "values": {
+        "ships_vp": 16,
+        "emigrations_vp": 39,
+        "exploration_vp": 18,
+        "buildings_vp": 27,
+        "animals_vp": 9,
+        "occupations_vp": 7,
+        "silver_supply": 12,
+        "final_income": 14,
+        "crown_vp": 2,
+        "uncovered_penalty": 30,
+        "thing_penalties": 2
+      },
+      "total": 108
+    }
+  ],
+  "meta": {
+    "author": "Chris Graber",
+    "made_with": "AI (BGG Top 100 scoring pilot, score-sheet v0.53)",
+    "license": "CC0-1.0",
+    "updated": "2026-12-11",
+    "reviewed": false,
+    "notes": "Not checked at a real table yet. Made with AI from the rulebook; its worked examples add up.",
+    "source_page": "PDF page 22, End of game",
+    "source_url": "https://www.feuerland-spiele.de/fileadmin/game/Ein_Fest_fuer_Odin/ODIN_EN_rules_2nd_Web.pdf"
+  }
+}

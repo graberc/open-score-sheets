@@ -199,6 +199,14 @@
         },
         "reviewed": {
           "type": "boolean"
+        },
+        "notes": {
+          "description": "Short plain-language note for players, e.g. 'Not checked at a real table yet.'",
+          "type": "string"
+        },
+        "source_url": {
+          "description": "Link to the official rulebook the scoring comes from.",
+          "type": "string"
         }
       }
     }
@@ -281,7 +289,7 @@
           "type": "integer"
         },
         "expr": {
-          "description": "formula: arithmetic using block ids, + - * / ( ), floor(), max(), min(). Example: floor((coins + gems) / 3)",
+          "description": "formula: arithmetic using block ids (a check counts as 1 or 0): + - * / ( ), comparisons == != < <= > >=, floor(), ceil(), max(), min(), and when(condition, then, otherwise). Example: when(knocked_out == 1, 0, floor((coins + gems) / 3))",
           "type": "string"
         },
         "counts_toward_total": {

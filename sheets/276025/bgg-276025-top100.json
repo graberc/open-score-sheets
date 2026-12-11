@@ -1,0 +1,118 @@
+{
+  "$schema": "https://raw.githubusercontent.com/graberc/open-score-sheets/main/schema/open-score-sheet-0.1.json",
+  "format": "open-score-sheet/0.1",
+  "id": "bgg-276025-top100",
+  "game": {
+    "name": "Maracaibo",
+    "bgg_id": 276025,
+    "edition": "English original Maracaibo, standard base final scoring; campaign effects resolved externally"
+  },
+  "players": {
+    "min": 2,
+    "max": 4,
+    "scoring": "per_player"
+  },
+  "win": "highest",
+  "blocks": [
+    {
+      "id": "running",
+      "label": "Points before final scoring",
+      "type": "points",
+      "min": 0
+    },
+    {
+      "id": "final_choice",
+      "label": "Final purchase/2VP choice and career effects",
+      "type": "points",
+      "min": 0
+    },
+    {
+      "id": "vp_income",
+      "label": "Victory-point income track award",
+      "type": "points",
+      "min": 0
+    },
+    {
+      "id": "coin_income",
+      "label": "Doubloon income track VP award",
+      "type": "points",
+      "min": 0
+    },
+    {
+      "id": "cards",
+      "label": "Built project cards and prestige investments",
+      "type": "points",
+      "min": 0
+    },
+    {
+      "id": "influence_majority",
+      "label": "Nation influence majority points",
+      "type": "points",
+      "min": 0
+    },
+    {
+      "id": "france",
+      "label": "France noble-rank points",
+      "type": "points",
+      "min": 0
+    },
+    {
+      "id": "spain",
+      "label": "Spain noble-rank points",
+      "type": "points",
+      "min": 0
+    },
+    {
+      "id": "england",
+      "label": "England noble-rank points",
+      "type": "points",
+      "min": 0
+    }
+  ],
+  "sections": [
+    {
+      "title": "Final scoring",
+      "blocks": [
+        "running",
+        "final_choice",
+        "vp_income",
+        "coin_income",
+        "cards",
+        "influence_majority",
+        "france",
+        "spain",
+        "england"
+      ]
+    }
+  ],
+  "tiebreakers": [
+    {
+      "outcome": "shared"
+    }
+  ],
+  "tests": [
+    {
+      "values": {
+        "running": 93,
+        "final_choice": 2,
+        "vp_income": 9,
+        "coin_income": 4,
+        "cards": 34,
+        "influence_majority": 3,
+        "france": 12,
+        "spain": 15,
+        "england": 2
+      },
+      "total": 174
+    }
+  ],
+  "meta": {
+    "author": "Chris Graber",
+    "made_with": "AI (BGG Top 100 scoring pilot, score-sheet v0.53)",
+    "license": "CC0-1.0",
+    "updated": "2026-12-11",
+    "reviewed": false,
+    "notes": "Not checked at a real table yet. Made with AI from the rulebook; its worked examples add up.",
+    "source_url": "https://cdn.1j1ju.com/medias/d7/d7/d9-maracaibo-rulebook.pdf"
+  }
+}

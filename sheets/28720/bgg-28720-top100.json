@@ -1,0 +1,126 @@
+{
+  "$schema": "https://raw.githubusercontent.com/graberc/open-score-sheets/main/schema/open-score-sheet-0.1.json",
+  "format": "open-score-sheet/0.1",
+  "id": "bgg-28720-top100",
+  "game": {
+    "name": "Brass: Lancashire",
+    "bgg_id": 28720,
+    "edition": "2018 Roxley Lancashire base full game, not introductory variant"
+  },
+  "players": {
+    "min": 2,
+    "max": 4,
+    "scoring": "per_player"
+  },
+  "win": "highest",
+  "blocks": [
+    {
+      "id": "canal_link_vp",
+      "label": "Canal era link VP",
+      "type": "points",
+      "min": 0
+    },
+    {
+      "id": "canal_industry_vp",
+      "label": "Canal flipped industry VP",
+      "type": "points",
+      "min": 0
+    },
+    {
+      "id": "rail_link_vp",
+      "label": "Rail era link VP",
+      "type": "points",
+      "min": 0
+    },
+    {
+      "id": "rail_industry_vp",
+      "label": "Rail flipped industry VP",
+      "type": "points",
+      "min": 0
+    },
+    {
+      "id": "vp_loss_penalty",
+      "label": "VP lost to unpaid income (negative or 0)",
+      "type": "points",
+      "min": -1000,
+      "max": 0
+    },
+    {
+      "id": "cash",
+      "label": "Cash remaining",
+      "type": "points",
+      "min": 0,
+      "counts_toward_total": false
+    },
+    {
+      "id": "final_income",
+      "label": "Final income level",
+      "type": "points",
+      "min": -10,
+      "counts_toward_total": false
+    },
+    {
+      "id": "calc",
+      "label": "Points from Cash remaining",
+      "type": "formula",
+      "expr": "floor(cash / 10)"
+    }
+  ],
+  "sections": [
+    {
+      "title": "Final scoring",
+      "blocks": [
+        "canal_link_vp",
+        "canal_industry_vp",
+        "rail_link_vp",
+        "rail_industry_vp",
+        "vp_loss_penalty",
+        "cash",
+        "final_income"
+      ]
+    },
+    {
+      "title": "Calculated",
+      "blocks": [
+        "calc"
+      ]
+    }
+  ],
+  "tiebreakers": [
+    {
+      "block": "final_income",
+      "order": "most"
+    },
+    {
+      "block": "cash",
+      "order": "most"
+    },
+    {
+      "outcome": "shared"
+    }
+  ],
+  "tests": [
+    {
+      "values": {
+        "canal_link_vp": 12,
+        "canal_industry_vp": 20,
+        "rail_link_vp": 25,
+        "rail_industry_vp": 40,
+        "cash": 29,
+        "final_income": 5,
+        "vp_loss_penalty": 0
+      },
+      "total": 99
+    }
+  ],
+  "meta": {
+    "author": "Chris Graber",
+    "made_with": "AI (BGG Top 100 scoring pilot, score-sheet v0.53)",
+    "license": "CC0-1.0",
+    "updated": "2026-12-11",
+    "reviewed": false,
+    "notes": "Not checked at a real table yet. Made with AI from the rulebook; its worked examples add up.",
+    "source_page": "PDF page 7, End of game",
+    "source_url": "http://files.roxley.com/Brass-Lancashire-Rulebook-2018.11.20-highlights.pdf"
+  }
+}

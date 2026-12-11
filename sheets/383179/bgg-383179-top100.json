@@ -1,0 +1,116 @@
+{
+  "$schema": "https://raw.githubusercontent.com/graberc/open-score-sheets/main/schema/open-score-sheet-0.1.json",
+  "format": "open-score-sheet/0.1",
+  "id": "bgg-383179-top100",
+  "game": {
+    "name": "Age of Innovation",
+    "bgg_id": 383179,
+    "edition": "English base Age of Innovation v1.1, standard multiplayer"
+  },
+  "players": {
+    "min": 2,
+    "max": 5,
+    "scoring": "per_player"
+  },
+  "win": "highest",
+  "blocks": [
+    {
+      "id": "points_before_final",
+      "label": "Points before final scoring",
+      "type": "points",
+      "min": 0
+    },
+    {
+      "id": "area_points",
+      "label": "Largest reachable building group award",
+      "type": "points",
+      "min": 0
+    },
+    {
+      "id": "banking_points",
+      "label": "Banking discipline award",
+      "type": "points",
+      "min": 0
+    },
+    {
+      "id": "law_points",
+      "label": "Law discipline award",
+      "type": "points",
+      "min": 0
+    },
+    {
+      "id": "engineering_points",
+      "label": "Engineering discipline award",
+      "type": "points",
+      "min": 0
+    },
+    {
+      "id": "medicine_points",
+      "label": "Medicine discipline award",
+      "type": "points",
+      "min": 0
+    },
+    {
+      "id": "coins_after_conversion",
+      "label": "Coins after legal conversions",
+      "type": "points",
+      "min": 0,
+      "counts_toward_total": false
+    },
+    {
+      "id": "calc",
+      "label": "Points from Coins after legal conversions",
+      "type": "formula",
+      "expr": "floor(coins_after_conversion / 5)"
+    }
+  ],
+  "sections": [
+    {
+      "title": "Final scoring",
+      "blocks": [
+        "points_before_final",
+        "area_points",
+        "banking_points",
+        "law_points",
+        "engineering_points",
+        "medicine_points",
+        "coins_after_conversion"
+      ]
+    },
+    {
+      "title": "Calculated",
+      "blocks": [
+        "calc"
+      ]
+    }
+  ],
+  "tiebreakers": [
+    {
+      "outcome": "shared"
+    }
+  ],
+  "tests": [
+    {
+      "values": {
+        "points_before_final": 91,
+        "area_points": 12,
+        "banking_points": 8,
+        "law_points": 3,
+        "engineering_points": 2,
+        "medicine_points": 0,
+        "coins_after_conversion": 14
+      },
+      "total": 118
+    }
+  ],
+  "meta": {
+    "author": "Chris Graber",
+    "made_with": "AI (BGG Top 100 scoring pilot, score-sheet v0.53)",
+    "license": "CC0-1.0",
+    "updated": "2026-12-11",
+    "reviewed": false,
+    "notes": "Not checked at a real table yet. Made with AI from the rulebook; its worked examples add up.",
+    "source_page": "PDF page 18, EndofGameandFinalScoring; resourceconversionsp16; visualPDFreview",
+    "source_url": "https://www.feuerland-spiele.de/fileadmin/game/Age_of_Innovation/Age_of_Innovation_rules_EN_V1-1_low.pdf"
+  }
+}

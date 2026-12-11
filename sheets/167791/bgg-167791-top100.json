@@ -1,0 +1,118 @@
+{
+  "$schema": "https://raw.githubusercontent.com/graberc/open-score-sheets/main/schema/open-score-sheet-0.1.json",
+  "format": "open-score-sheet/0.1",
+  "id": "bgg-167791-top100",
+  "game": {
+    "name": "Terraforming Mars",
+    "bgg_id": 167791,
+    "edition": "2016 base multiplayer game and Corporate Era; no expansion/solo rules"
+  },
+  "players": {
+    "min": 2,
+    "max": 5,
+    "scoring": "per_player"
+  },
+  "win": "highest",
+  "blocks": [
+    {
+      "id": "terraform_rating",
+      "label": "Final Terraform Rating",
+      "type": "points",
+      "min": 0
+    },
+    {
+      "id": "award_vp",
+      "label": "Award VP, resolved including ties",
+      "type": "points",
+      "min": 0
+    },
+    {
+      "id": "claimed_milestones",
+      "label": "Number of claimed milestones",
+      "type": "count",
+      "value": 5,
+      "min": 0
+    },
+    {
+      "id": "greenery_tiles",
+      "label": "Owned greenery tiles",
+      "type": "points",
+      "min": 0
+    },
+    {
+      "id": "city_adjacent_greenery_vp",
+      "label": "Sum of all greenery adjacent to each owned city",
+      "type": "points",
+      "min": 0
+    },
+    {
+      "id": "resource_card_vp",
+      "label": "VP from resource-collecting cards",
+      "type": "points",
+      "min": 0
+    },
+    {
+      "id": "other_card_vp",
+      "label": "Other card VP including negative events",
+      "type": "points"
+    },
+    {
+      "id": "remaining_megacredits",
+      "label": "Remaining M€",
+      "type": "points",
+      "min": 0,
+      "counts_toward_total": false
+    }
+  ],
+  "sections": [
+    {
+      "title": "Scoring",
+      "blocks": [
+        "terraform_rating",
+        "award_vp",
+        "claimed_milestones",
+        "greenery_tiles",
+        "city_adjacent_greenery_vp",
+        "resource_card_vp",
+        "other_card_vp"
+      ]
+    },
+    {
+      "title": "Tie-breaks",
+      "blocks": [
+        "remaining_megacredits"
+      ]
+    }
+  ],
+  "tiebreakers": [
+    {
+      "block": "remaining_megacredits",
+      "order": "most"
+    }
+  ],
+  "tests": [
+    {
+      "values": {
+        "terraform_rating": 38,
+        "award_vp": 5,
+        "claimed_milestones": 1,
+        "greenery_tiles": 3,
+        "city_adjacent_greenery_vp": 5,
+        "resource_card_vp": 3,
+        "other_card_vp": 5,
+        "remaining_megacredits": 0
+      },
+      "total": 64
+    }
+  ],
+  "meta": {
+    "author": "Chris Graber",
+    "made_with": "AI (BGG Top 100 scoring pilot, score-sheet v0.53)",
+    "license": "CC0-1.0",
+    "updated": "2026-12-11",
+    "reviewed": false,
+    "notes": "Not checked at a real table yet. Made with AI from the rulebook; its worked examples add up.",
+    "source_page": "PDF page 12, Game End; Final scoring; Stanley example",
+    "source_url": "https://fryxgames.se/wp-content/uploads/2023/04/TMRULESFINAL.pdf"
+  }
+}

@@ -1,0 +1,132 @@
+{
+  "$schema": "https://raw.githubusercontent.com/graberc/open-score-sheets/main/schema/open-score-sheet-0.1.json",
+  "format": "open-score-sheet/0.1",
+  "id": "bgg-312484-top100",
+  "game": {
+    "name": "Lost Ruins of Arnak",
+    "bgg_id": 312484,
+    "edition": "English CGE base game, bird temple board, multiplayer only"
+  },
+  "players": {
+    "min": 2,
+    "max": 4,
+    "scoring": "per_player"
+  },
+  "win": "highest",
+  "blocks": [
+    {
+      "id": "research_vp",
+      "label": "Research token VP",
+      "type": "points",
+      "min": 0
+    },
+    {
+      "id": "temple_tile_vp",
+      "label": "Temple tile VP",
+      "type": "points",
+      "min": 0
+    },
+    {
+      "id": "idols",
+      "label": "Idols held (including in slots)",
+      "type": "count",
+      "value": 3,
+      "min": 0
+    },
+    {
+      "id": "empty_slot_vp",
+      "label": "Empty idol slot VP",
+      "type": "points",
+      "min": 0
+    },
+    {
+      "id": "guardians",
+      "label": "Guardians overcome",
+      "type": "count",
+      "value": 5,
+      "min": 0
+    },
+    {
+      "id": "card_vp",
+      "label": "Item and artifact card VP",
+      "type": "points",
+      "min": 0
+    },
+    {
+      "id": "fear_cards",
+      "label": "Fear cards",
+      "type": "count",
+      "value": -1,
+      "min": 0
+    },
+    {
+      "id": "fear_tiles",
+      "label": "Fear tiles",
+      "type": "count",
+      "value": -2,
+      "min": 0
+    },
+    {
+      "id": "temple_priority",
+      "label": "Temple tie priority (0 not reached; higher earlier)",
+      "type": "points",
+      "min": 0,
+      "counts_toward_total": false
+    }
+  ],
+  "sections": [
+    {
+      "title": "Final scoring",
+      "blocks": [
+        "research_vp",
+        "temple_tile_vp",
+        "idols",
+        "empty_slot_vp",
+        "guardians",
+        "card_vp",
+        "fear_cards",
+        "fear_tiles",
+        "temple_priority"
+      ]
+    }
+  ],
+  "tiebreakers": [
+    {
+      "block": "temple_priority",
+      "order": "most"
+    },
+    {
+      "block": "research_vp",
+      "order": "most"
+    },
+    {
+      "outcome": "shared"
+    }
+  ],
+  "tests": [
+    {
+      "values": {
+        "research_vp": 25,
+        "temple_tile_vp": 11,
+        "idols": 3,
+        "empty_slot_vp": 6,
+        "guardians": 2,
+        "card_vp": 14,
+        "fear_cards": 3,
+        "fear_tiles": 1,
+        "temple_priority": 0
+      },
+      "total": 70
+    }
+  ],
+  "meta": {
+    "author": "Chris Graber",
+    "made_with": "AI (BGG Top 100 scoring pilot, score-sheet v0.53)",
+    "license": "CC0-1.0",
+    "updated": "2026-12-11",
+    "reviewed": false,
+    "notes": "Not checked at a real table yet. Made with AI from the rulebook; its worked examples add up.",
+    "source_page": "PDF page 18, End of game",
+    "source_url": "https://filemanager.czechgames.com/storage/files/lost-ruins-of-arnak/rules/lost-ruins-of-arnak-rules-en.pdf"
+  }
+}

@@ -1,0 +1,71 @@
+{
+  "$schema": "https://raw.githubusercontent.com/graberc/open-score-sheets/main/schema/open-score-sheet-0.1.json",
+  "format": "open-score-sheet/0.1",
+  "id": "bgg-182028-top100",
+  "game": {
+    "name": "Through the Ages: A New Story of Civilization",
+    "bgg_id": 182028,
+    "edition": "English CGE new-story base game, full game through Age IV; no expansions"
+  },
+  "players": {
+    "min": 2,
+    "max": 4,
+    "scoring": "per_player"
+  },
+  "win": "highest",
+  "blocks": [
+    {
+      "id": "culture_before_final",
+      "label": "Culture before final scoring",
+      "type": "points",
+      "min": 0
+    },
+    {
+      "id": "remaining_age_three_events",
+      "label": "Culture from remaining Age III events",
+      "type": "points",
+      "min": 0
+    },
+    {
+      "id": "end_game_bonus",
+      "label": "End-game card bonus culture",
+      "type": "points",
+      "min": 0
+    }
+  ],
+  "sections": [
+    {
+      "title": "Final scoring",
+      "blocks": [
+        "culture_before_final",
+        "remaining_age_three_events",
+        "end_game_bonus"
+      ]
+    }
+  ],
+  "tiebreakers": [
+    {
+      "outcome": "shared"
+    }
+  ],
+  "tests": [
+    {
+      "values": {
+        "culture_before_final": 145,
+        "remaining_age_three_events": 22,
+        "end_game_bonus": 6
+      },
+      "total": 173
+    }
+  ],
+  "meta": {
+    "author": "Chris Graber",
+    "made_with": "AI (BGG Top 100 scoring pilot, score-sheet v0.53)",
+    "license": "CC0-1.0",
+    "updated": "2026-12-11",
+    "reviewed": false,
+    "notes": "Not checked at a real table yet. Made with AI from the rulebook; its worked examples add up.",
+    "source_page": "PDF page 1, End of game",
+    "source_url": "https://filemanager.czechgames.com/storage/files/through-the-ages-a-new-story-of-civilization/rules/through-the-ages-new-story-rules-en.pdf"
+  }
+}

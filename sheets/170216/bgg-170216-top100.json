@@ -1,0 +1,76 @@
+{
+  "$schema": "https://raw.githubusercontent.com/graberc/open-score-sheets/main/schema/open-score-sheet-0.1.json",
+  "format": "open-score-sheet/0.1",
+  "id": "bgg-170216-top100",
+  "game": {
+    "name": "Blood Rage",
+    "bgg_id": 170216,
+    "edition": "English base Blood Rage 2-4 players, end after Third Age Release Valhalla"
+  },
+  "players": {
+    "min": 2,
+    "max": 4,
+    "scoring": "per_player"
+  },
+  "win": "highest",
+  "blocks": [
+    {
+      "id": "glory",
+      "label": "Glory before final clan-stat bonuses",
+      "type": "points",
+      "min": 0
+    },
+    {
+      "id": "rage_bonus",
+      "label": "Rage legendary-level bonus",
+      "type": "points",
+      "min": 0,
+      "max": 20
+    },
+    {
+      "id": "axes_bonus",
+      "label": "Axes legendary-level bonus",
+      "type": "points",
+      "min": 0,
+      "max": 20
+    },
+    {
+      "id": "horns_bonus",
+      "label": "Horns legendary-level bonus",
+      "type": "points",
+      "min": 0,
+      "max": 20
+    }
+  ],
+  "sections": [
+    {
+      "title": "Final scoring",
+      "blocks": [
+        "glory",
+        "rage_bonus",
+        "axes_bonus",
+        "horns_bonus"
+      ]
+    }
+  ],
+  "tests": [
+    {
+      "values": {
+        "glory": 118,
+        "rage_bonus": 20,
+        "axes_bonus": 10,
+        "horns_bonus": 0
+      },
+      "total": 148
+    }
+  ],
+  "meta": {
+    "author": "Chris Graber",
+    "made_with": "AI (BGG Top 100 scoring pilot, score-sheet v0.53)",
+    "license": "CC0-1.0",
+    "updated": "2026-12-11",
+    "reviewed": false,
+    "notes": "Not checked at a real table yet. Made with AI from the rulebook; its worked examples add up.",
+    "source_url": "https://www.cmon.com/wp-content/uploads/2023/06/BLR001-Rulebook.pdf"
+  }
+}

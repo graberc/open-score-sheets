@@ -1,0 +1,202 @@
+{
+  "$schema": "https://raw.githubusercontent.com/graberc/open-score-sheets/main/schema/open-score-sheet-0.1.json",
+  "format": "open-score-sheet/0.1",
+  "id": "bgg-391137-top100",
+  "game": {
+    "name": "Galactic Cruise",
+    "bgg_id": 391137,
+    "edition": "Galactic Cruise base competitive 2-4 players, official Training Manual v1.2.5. No Rachel solo or expansions."
+  },
+  "players": {
+    "min": 2,
+    "max": 4,
+    "scoring": "per_player"
+  },
+  "win": "highest",
+  "blocks": [
+    {
+      "id": "track_vp",
+      "label": "VP already earned during play (include 100/200 laps)",
+      "type": "points",
+      "min": 0
+    },
+    {
+      "id": "supplies",
+      "label": "All leftover supplies combined",
+      "type": "points",
+      "min": 0,
+      "counts_toward_total": false
+    },
+    {
+      "id": "section_three_cubes",
+      "label": "Your cubes in Section 3 PLUS overflow",
+      "type": "points",
+      "min": 0,
+      "counts_toward_total": false
+    },
+    {
+      "id": "reputation_leader",
+      "label": "Tied for highest reputation? 1=yes, 0=no",
+      "type": "points",
+      "min": 0,
+      "counts_toward_total": false
+    },
+    {
+      "id": "wings",
+      "label": "Revealed Wings multiplier",
+      "type": "points",
+      "min": 1,
+      "max": 4,
+      "counts_toward_total": false
+    },
+    {
+      "id": "reputation_vp",
+      "label": "Reputation VP: highest reached printed threshold",
+      "type": "points",
+      "min": 0
+    },
+    {
+      "id": "segment_vp",
+      "label": "Blue VP on all built ship segments",
+      "type": "points",
+      "min": 0
+    },
+    {
+      "id": "development_vp",
+      "label": "VP of rightmost EMPTY development column",
+      "type": "points",
+      "min": 0
+    },
+    {
+      "id": "progress_all",
+      "label": "Your actual cubes on ENTIRE progress track (tie)",
+      "type": "points",
+      "min": 0,
+      "counts_toward_total": false
+    },
+    {
+      "id": "reputation",
+      "label": "Final reputation (tie)",
+      "type": "points",
+      "min": 0,
+      "max": 18,
+      "counts_toward_total": false
+    },
+    {
+      "id": "turn_order",
+      "label": "Final turn-order position: 1=first (tie)",
+      "type": "points",
+      "min": 1,
+      "max": 4,
+      "counts_toward_total": false
+    },
+    {
+      "id": "cockpit_net",
+      "label": "NET cockpit VP: criteria total MINUS 5 per unlaunched ship",
+      "type": "points",
+      "min": -1000
+    },
+    {
+      "id": "calc_1",
+      "label": "Points from All leftover supplies combined",
+      "type": "formula",
+      "expr": "floor(supplies / 3)"
+    },
+    {
+      "id": "calc_2",
+      "label": "Points from Your cubes in Section 3 PLUS overflow, Tied for highest reputatio...",
+      "type": "formula",
+      "expr": "((section_three_cubes + reputation_leader) * wings)"
+    }
+  ],
+  "sections": [
+    {
+      "title": "Final AGM C",
+      "blocks": [
+        "track_vp",
+        "supplies",
+        "section_three_cubes",
+        "reputation_leader",
+        "wings",
+        "reputation_vp",
+        "segment_vp",
+        "development_vp",
+        "progress_all",
+        "reputation",
+        "turn_order",
+        "cockpit_net"
+      ]
+    },
+    {
+      "title": "Calculated",
+      "blocks": [
+        "calc_1",
+        "calc_2"
+      ]
+    }
+  ],
+  "tiebreakers": [
+    {
+      "block": "progress_all",
+      "order": "most"
+    },
+    {
+      "block": "reputation",
+      "order": "most"
+    },
+    {
+      "block": "cockpit_net",
+      "order": "most"
+    },
+    {
+      "block": "turn_order",
+      "order": "most"
+    }
+  ],
+  "tests": [
+    {
+      "values": {
+        "track_vp": 115,
+        "supplies": 11,
+        "section_three_cubes": 2,
+        "reputation_leader": 1,
+        "wings": 3,
+        "reputation_vp": 15,
+        "segment_vp": 16,
+        "development_vp": 5,
+        "progress_all": 8,
+        "reputation": 16,
+        "turn_order": 3,
+        "cockpit_net": 20
+      },
+      "total": 183
+    },
+    {
+      "values": {
+        "track_vp": 10,
+        "supplies": 5,
+        "section_three_cubes": 2,
+        "reputation_leader": 0,
+        "wings": 2,
+        "reputation_vp": 0,
+        "segment_vp": 0,
+        "development_vp": 0,
+        "progress_all": 2,
+        "reputation": 0,
+        "turn_order": 1,
+        "cockpit_net": -10
+      },
+      "total": 5
+    }
+  ],
+  "meta": {
+    "author": "Chris Graber",
+    "made_with": "AI (BGG Top 100 scoring pilot, score-sheet v0.53)",
+    "license": "CC0-1.0",
+    "updated": "2026-12-11",
+    "reviewed": false,
+    "notes": "Not checked at a real table yet. Made with AI from the rulebook; its worked examples add up.",
+    "source_page": "PDF page 17, Official v1.2.5 printedpp31-33: final turn, progress, AGM C, ties. PDF spreads16-17. Linked from https://www.galactic-cruise.com/",
+    "source_url": "https://kinsonkeygames.squarespace.com/s/Training-Manual-v25.pdf"
+  }
+}

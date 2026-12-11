@@ -1,0 +1,148 @@
+{
+  "$schema": "https://raw.githubusercontent.com/graberc/open-score-sheets/main/schema/open-score-sheet-0.1.json",
+  "format": "open-score-sheet/0.1",
+  "id": "bgg-284378-top100",
+  "game": {
+    "name": "Kanban EV",
+    "bgg_id": 284378,
+    "edition": "Kanban EV English2020 base multiplayer2-4, mirrored24page rulebook; no solo/variants"
+  },
+  "players": {
+    "min": 2,
+    "max": 4,
+    "scoring": "per_player"
+  },
+  "win": "highest",
+  "blocks": [
+    {
+      "id": "track_pp",
+      "label": "PP track after final day (before final scoring)",
+      "type": "points"
+    },
+    {
+      "id": "final_goal_pp",
+      "label": "Final Goal PP (after spending Speech tokens)",
+      "type": "points",
+      "min": 0
+    },
+    {
+      "id": "banked_shifts",
+      "label": "Banked Shifts remaining",
+      "type": "points",
+      "min": 0
+    },
+    {
+      "id": "speech_left",
+      "label": "Speech tokens left ON board (colored + generic)",
+      "type": "points",
+      "min": 0
+    },
+    {
+      "id": "books",
+      "label": "Books left on player board",
+      "type": "points",
+      "min": 0
+    },
+    {
+      "id": "vouchers",
+      "label": "Parts Vouchers left on player board",
+      "type": "points",
+      "min": 0
+    },
+    {
+      "id": "car_pp",
+      "label": "Garage car PP (City2 SUV3 Truck4 Sports5 Concept6)",
+      "type": "points",
+      "min": 0
+    },
+    {
+      "id": "training_pp",
+      "label": "Training track award PP (resolve marker-stack order)",
+      "type": "points",
+      "min": 0
+    },
+    {
+      "id": "tested_design_pp",
+      "label": "Tested Design PP (actual part values)",
+      "type": "points",
+      "min": 0
+    },
+    {
+      "id": "cars",
+      "label": "Cars in garages (tie)",
+      "type": "points",
+      "min": 0,
+      "counts_toward_total": false
+    },
+    {
+      "id": "tested_designs",
+      "label": "Tested Designs (tie)",
+      "type": "points",
+      "min": 0,
+      "counts_toward_total": false
+    }
+  ],
+  "sections": [
+    {
+      "title": "Final scoring after final day",
+      "blocks": [
+        "track_pp",
+        "final_goal_pp",
+        "banked_shifts",
+        "speech_left",
+        "books",
+        "vouchers",
+        "car_pp",
+        "training_pp",
+        "tested_design_pp",
+        "cars",
+        "tested_designs"
+      ]
+    }
+  ],
+  "tiebreakers": [
+    {
+      "block": "cars",
+      "order": "most"
+    },
+    {
+      "block": "tested_designs",
+      "order": "most"
+    },
+    {
+      "block": "banked_shifts",
+      "order": "most"
+    },
+    {
+      "outcome": "shared"
+    }
+  ],
+  "tests": [
+    {
+      "values": {
+        "track_pp": 80,
+        "final_goal_pp": 15,
+        "banked_shifts": 2,
+        "speech_left": 1,
+        "books": 2,
+        "vouchers": 1,
+        "car_pp": 13,
+        "training_pp": 8,
+        "tested_design_pp": 15,
+        "cars": 4,
+        "tested_designs": 3
+      },
+      "total": 137
+    }
+  ],
+  "meta": {
+    "author": "Chris Graber",
+    "made_with": "AI (BGG Top 100 scoring pilot, score-sheet v0.53)",
+    "license": "CC0-1.0",
+    "updated": "2026-12-11",
+    "reviewed": false,
+    "notes": "Not checked at a real table yet. Made with AI from the rulebook; its worked examples add up.",
+    "source_page": "PDF page 24, Final Scoring six steps and tiebreaks",
+    "source_url": "https://board-game-rules.com/wp-content/uploads/2025/01/kanban-ev_Official-Rules.pdf"
+  }
+}

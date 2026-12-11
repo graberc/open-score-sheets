@@ -1,0 +1,117 @@
+{
+  "$schema": "https://raw.githubusercontent.com/graberc/open-score-sheets/main/schema/open-score-sheet-0.1.json",
+  "format": "open-score-sheet/0.1",
+  "id": "bgg-124361-top100",
+  "game": {
+    "name": "Concordia",
+    "bgg_id": 124361,
+    "edition": "Original English base Concordia, Imperium/Italia; no Salsa/Venus"
+  },
+  "players": {
+    "min": 2,
+    "max": 5,
+    "scoring": "per_player"
+  },
+  "win": "highest",
+  "blocks": [
+    {
+      "id": "vesta_vp",
+      "label": "Vesta VP (all relevant cards)",
+      "type": "points",
+      "min": 0
+    },
+    {
+      "id": "jupiter_vp",
+      "label": "Jupiter VP (all relevant cards)",
+      "type": "points",
+      "min": 0
+    },
+    {
+      "id": "saturnus_vp",
+      "label": "Saturnus VP (all relevant cards)",
+      "type": "points",
+      "min": 0
+    },
+    {
+      "id": "mercurius_vp",
+      "label": "Mercurius VP (all relevant cards)",
+      "type": "points",
+      "min": 0
+    },
+    {
+      "id": "mars_vp",
+      "label": "Mars VP (all relevant cards)",
+      "type": "points",
+      "min": 0
+    },
+    {
+      "id": "minerva_vp",
+      "label": "Minerva VP (all specialists)",
+      "type": "points",
+      "min": 0
+    },
+    {
+      "id": "concordia_bonus",
+      "label": "Concordia card bonus (0 or 7)",
+      "type": "points",
+      "min": 0
+    },
+    {
+      "id": "praefectus_priority",
+      "label": "Praefectus Magnus tie priority (higher first)",
+      "type": "points",
+      "min": 0,
+      "counts_toward_total": false
+    }
+  ],
+  "sections": [
+    {
+      "title": "Final scoring",
+      "blocks": [
+        "vesta_vp",
+        "jupiter_vp",
+        "saturnus_vp",
+        "mercurius_vp",
+        "mars_vp",
+        "minerva_vp",
+        "concordia_bonus"
+      ]
+    },
+    {
+      "title": "Tie-break",
+      "blocks": [
+        "praefectus_priority"
+      ]
+    }
+  ],
+  "tiebreakers": [
+    {
+      "block": "praefectus_priority",
+      "order": "most"
+    }
+  ],
+  "tests": [
+    {
+      "values": {
+        "vesta_vp": 3,
+        "jupiter_vp": 18,
+        "saturnus_vp": 28,
+        "mercurius_vp": 16,
+        "mars_vp": 30,
+        "minerva_vp": 12,
+        "concordia_bonus": 7,
+        "praefectus_priority": 1
+      },
+      "total": 114
+    }
+  ],
+  "meta": {
+    "author": "Chris Graber",
+    "made_with": "AI (BGG Top 100 scoring pilot, score-sheet v0.53)",
+    "license": "CC0-1.0",
+    "updated": "2026-12-11",
+    "reviewed": false,
+    "notes": "Not checked at a real table yet. Made with AI from the rulebook; its worked examples add up.",
+    "source_url": "https://www.riograndegames.com/wp-content/uploads/2013/10/Concordia_rules_eng_1_1.pdf"
+  }
+}

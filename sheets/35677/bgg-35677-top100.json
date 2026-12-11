@@ -1,0 +1,87 @@
+{
+  "$schema": "https://raw.githubusercontent.com/graberc/open-score-sheets/main/schema/open-score-sheet-0.1.json",
+  "format": "open-score-sheet/0.1",
+  "id": "bgg-35677-top100",
+  "game": {
+    "name": "Le Havre",
+    "bgg_id": 35677,
+    "edition": "Le Havre 2016 English base standard multiplayer, final wealth"
+  },
+  "players": {
+    "min": 2,
+    "max": 5,
+    "scoring": "per_player"
+  },
+  "win": "highest",
+  "blocks": [
+    {
+      "id": "building_values",
+      "label": "Printed building values",
+      "type": "points",
+      "min": 0
+    },
+    {
+      "id": "ship_values",
+      "label": "Printed ship values",
+      "type": "points",
+      "min": 0
+    },
+    {
+      "id": "plus_values",
+      "label": "Additional plus-symbol building values",
+      "type": "points",
+      "min": 0
+    },
+    {
+      "id": "cash",
+      "label": "Cash in hand",
+      "type": "points",
+      "min": 0
+    },
+    {
+      "id": "loans",
+      "label": "Unrepaid loans",
+      "type": "count",
+      "value": -7,
+      "min": 0
+    }
+  ],
+  "sections": [
+    {
+      "title": "Final scoring",
+      "blocks": [
+        "building_values",
+        "ship_values",
+        "plus_values",
+        "cash",
+        "loans"
+      ]
+    }
+  ],
+  "tiebreakers": [
+    {
+      "outcome": "shared"
+    }
+  ],
+  "tests": [
+    {
+      "values": {
+        "building_values": 68,
+        "ship_values": 36,
+        "plus_values": 17,
+        "cash": 21,
+        "loans": 2
+      },
+      "total": 128
+    }
+  ],
+  "meta": {
+    "author": "Chris Graber",
+    "made_with": "AI (BGG Top 100 scoring pilot, score-sheet v0.53)",
+    "license": "CC0-1.0",
+    "updated": "2026-12-11",
+    "reviewed": false,
+    "notes": "Not checked at a real table yet. Made with AI from the rulebook; its worked examples add up.",
+    "source_url": "https://www.lookout-spiele.de/upload/en_lehavre.html_Rules_LeHavre-2016_EN.pdf"
+  }
+}

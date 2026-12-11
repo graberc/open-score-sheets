@@ -1,0 +1,89 @@
+{
+  "$schema": "https://raw.githubusercontent.com/graberc/open-score-sheets/main/schema/open-score-sheet-0.1.json",
+  "format": "open-score-sheet/0.1",
+  "id": "bgg-230802-top100",
+  "game": {
+    "name": "Azul",
+    "bgg_id": 230802,
+    "edition": "English base colored-wall scoring, Next Move official rulebook"
+  },
+  "players": {
+    "min": 2,
+    "max": 4,
+    "scoring": "per_player"
+  },
+  "win": "highest",
+  "blocks": [
+    {
+      "id": "track_points",
+      "label": "Score after final wall-tiling and floor penalties",
+      "type": "points",
+      "min": 0
+    },
+    {
+      "id": "rows",
+      "label": "Complete horizontal rows",
+      "type": "count",
+      "value": 2,
+      "min": 0,
+      "max": 5
+    },
+    {
+      "id": "columns",
+      "label": "Complete vertical columns",
+      "type": "count",
+      "value": 7,
+      "min": 0,
+      "max": 5
+    },
+    {
+      "id": "colors",
+      "label": "Complete sets of five of a color",
+      "type": "count",
+      "value": 10,
+      "min": 0,
+      "max": 5
+    }
+  ],
+  "sections": [
+    {
+      "title": "Final scoring",
+      "blocks": [
+        "track_points",
+        "rows",
+        "columns",
+        "colors"
+      ]
+    }
+  ],
+  "tiebreakers": [
+    {
+      "block": "rows",
+      "order": "most"
+    },
+    {
+      "outcome": "shared"
+    }
+  ],
+  "tests": [
+    {
+      "values": {
+        "track_points": 52,
+        "rows": 2,
+        "columns": 1,
+        "colors": 1
+      },
+      "total": 73
+    }
+  ],
+  "meta": {
+    "author": "Chris Graber",
+    "made_with": "AI (BGG Top 100 scoring pilot, score-sheet v0.53)",
+    "license": "CC0-1.0",
+    "updated": "2026-12-11",
+    "reviewed": false,
+    "notes": "Not checked at a real table yet. Made with AI from the rulebook; its worked examples add up.",
+    "source_page": "PDF page 6, End of the game; floor penalty minimum p5",
+    "source_url": "https://cdn.svc.asmodee.net/production-nextmove/uploads/sites/4/2024/06/EN-Azul-Rules-Next-Move-web.pdf"
+  }
+}

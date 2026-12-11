@@ -1,0 +1,183 @@
+{
+  "$schema": "https://raw.githubusercontent.com/graberc/open-score-sheets/main/schema/open-score-sheet-0.1.json",
+  "format": "open-score-sheet/0.1",
+  "id": "bgg-295947-top100",
+  "game": {
+    "name": "Cascadia",
+    "bgg_id": 295947,
+    "edition": "Standard English base Cascadia, 2-4 players; resolved Wildlife Card and majority scoring"
+  },
+  "players": {
+    "min": 2,
+    "max": 4,
+    "scoring": "per_player"
+  },
+  "win": "highest",
+  "blocks": [
+    {
+      "id": "bears",
+      "label": "Bears card points",
+      "type": "points",
+      "min": 0
+    },
+    {
+      "id": "elk",
+      "label": "Elk card points",
+      "type": "points",
+      "min": 0
+    },
+    {
+      "id": "salmon",
+      "label": "Salmon card points",
+      "type": "points",
+      "min": 0
+    },
+    {
+      "id": "hawks",
+      "label": "Hawks card points",
+      "type": "points",
+      "min": 0
+    },
+    {
+      "id": "foxes",
+      "label": "Foxes card points",
+      "type": "points",
+      "min": 0
+    },
+    {
+      "id": "mountains",
+      "label": "Mountains largest corridor size",
+      "type": "points",
+      "min": 0
+    },
+    {
+      "id": "forests",
+      "label": "Forests largest corridor size",
+      "type": "points",
+      "min": 0
+    },
+    {
+      "id": "prairies",
+      "label": "Prairies largest corridor size",
+      "type": "points",
+      "min": 0
+    },
+    {
+      "id": "wetlands",
+      "label": "Wetlands largest corridor size",
+      "type": "points",
+      "min": 0
+    },
+    {
+      "id": "rivers",
+      "label": "Rivers largest corridor size",
+      "type": "points",
+      "min": 0
+    },
+    {
+      "id": "mountains_bonus",
+      "label": "Mountains majority bonus",
+      "type": "points",
+      "min": 0,
+      "max": 3
+    },
+    {
+      "id": "forests_bonus",
+      "label": "Forests majority bonus",
+      "type": "points",
+      "min": 0,
+      "max": 3
+    },
+    {
+      "id": "prairies_bonus",
+      "label": "Prairies majority bonus",
+      "type": "points",
+      "min": 0,
+      "max": 3
+    },
+    {
+      "id": "wetlands_bonus",
+      "label": "Wetlands majority bonus",
+      "type": "points",
+      "min": 0,
+      "max": 3
+    },
+    {
+      "id": "rivers_bonus",
+      "label": "Rivers majority bonus",
+      "type": "points",
+      "min": 0,
+      "max": 3
+    },
+    {
+      "id": "nature",
+      "label": "Unused Nature Tokens",
+      "type": "points",
+      "min": 0
+    }
+  ],
+  "sections": [
+    {
+      "title": "Final scoring",
+      "blocks": [
+        "bears",
+        "elk",
+        "salmon",
+        "hawks",
+        "foxes",
+        "mountains",
+        "forests",
+        "prairies",
+        "wetlands",
+        "rivers",
+        "mountains_bonus",
+        "forests_bonus",
+        "prairies_bonus",
+        "wetlands_bonus",
+        "rivers_bonus",
+        "nature"
+      ]
+    }
+  ],
+  "tiebreakers": [
+    {
+      "block": "nature",
+      "order": "most"
+    },
+    {
+      "outcome": "shared"
+    }
+  ],
+  "tests": [
+    {
+      "values": {
+        "bears": 11,
+        "elk": 14,
+        "salmon": 12,
+        "hawks": 11,
+        "foxes": 11,
+        "mountains": 6,
+        "forests": 4,
+        "prairies": 7,
+        "wetlands": 8,
+        "rivers": 5,
+        "mountains_bonus": 2,
+        "forests_bonus": 1,
+        "prairies_bonus": 1,
+        "wetlands_bonus": 3,
+        "rivers_bonus": 0,
+        "nature": 2
+      },
+      "total": 98
+    }
+  ],
+  "meta": {
+    "author": "Chris Graber",
+    "made_with": "AI (BGG Top 100 scoring pilot, score-sheet v0.53)",
+    "license": "CC0-1.0",
+    "updated": "2026-12-11",
+    "reviewed": false,
+    "notes": "Not checked at a real table yet. Made with AI from the rulebook; its worked examples add up.",
+    "source_url": "https://www.alderac.com/wp-content/uploads/2025/02/Cascadia-Rulebook.pdf"
+  }
+}

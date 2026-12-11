@@ -1,0 +1,158 @@
+{
+  "$schema": "https://raw.githubusercontent.com/graberc/open-score-sheets/main/schema/open-score-sheet-0.1.json",
+  "format": "open-score-sheet/0.1",
+  "id": "bgg-332772-top100",
+  "game": {
+    "name": "Revive",
+    "bgg_id": 332772,
+    "edition": "English base Revive, standard 2-4 players; full resolved end-game categories"
+  },
+  "players": {
+    "min": 2,
+    "max": 4,
+    "scoring": "per_player"
+  },
+  "win": "highest",
+  "blocks": [
+    {
+      "id": "running",
+      "label": "Points before purple end-game scoring",
+      "type": "points",
+      "min": 0
+    },
+    {
+      "id": "progress",
+      "label": "Lowest visible progress-track points",
+      "type": "points",
+      "min": 0
+    },
+    {
+      "id": "technology",
+      "label": "Unlocked technology points",
+      "type": "points",
+      "min": 0
+    },
+    {
+      "id": "locations",
+      "label": "Large populated location points",
+      "type": "points",
+      "min": 0
+    },
+    {
+      "id": "card_bonus",
+      "label": "Unlocked end-game card bonuses",
+      "type": "points",
+      "min": 0
+    },
+    {
+      "id": "end_tile",
+      "label": "End-game tile points (0 or 4)",
+      "type": "points",
+      "min": 0
+    },
+    {
+      "id": "minor_artifacts",
+      "label": "Minor artifacts",
+      "type": "count",
+      "value": 2,
+      "min": 0
+    },
+    {
+      "id": "resources",
+      "label": "Total remaining resources before conversion",
+      "type": "points",
+      "min": 0,
+      "counts_toward_total": false
+    },
+    {
+      "id": "artifact_categories",
+      "label": "Resolved artifact card and major-artifact points",
+      "type": "points",
+      "min": 0
+    },
+    {
+      "id": "unscored_resources",
+      "label": "Unscored remaining resources (tie)",
+      "type": "points",
+      "min": 0,
+      "counts_toward_total": false
+    },
+    {
+      "id": "machine_positions",
+      "label": "Combined three machine-track progress (tie)",
+      "type": "points",
+      "min": 0,
+      "counts_toward_total": false
+    },
+    {
+      "id": "calc",
+      "label": "Points from Total remaining resources before conversion",
+      "type": "formula",
+      "expr": "floor(resources / 5)"
+    }
+  ],
+  "sections": [
+    {
+      "title": "Final scoring",
+      "blocks": [
+        "running",
+        "progress",
+        "technology",
+        "locations",
+        "card_bonus",
+        "end_tile",
+        "minor_artifacts",
+        "resources",
+        "artifact_categories",
+        "unscored_resources",
+        "machine_positions"
+      ]
+    },
+    {
+      "title": "Calculated",
+      "blocks": [
+        "calc"
+      ]
+    }
+  ],
+  "tiebreakers": [
+    {
+      "block": "unscored_resources",
+      "order": "most"
+    },
+    {
+      "block": "machine_positions",
+      "order": "most"
+    },
+    {
+      "outcome": "shared"
+    }
+  ],
+  "tests": [
+    {
+      "values": {
+        "running": 61,
+        "progress": 12,
+        "technology": 8,
+        "locations": 17,
+        "card_bonus": 4,
+        "end_tile": 4,
+        "minor_artifacts": 1,
+        "resources": 13,
+        "artifact_categories": 28,
+        "unscored_resources": 3,
+        "machine_positions": 21
+      },
+      "total": 138
+    }
+  ],
+  "meta": {
+    "author": "Chris Graber",
+    "made_with": "AI (BGG Top 100 scoring pilot, score-sheet v0.53)",
+    "license": "CC0-1.0",
+    "updated": "2026-12-11",
+    "reviewed": false,
+    "notes": "Not checked at a real table yet. Made with AI from the rulebook; its worked examples add up.",
+    "source_url": "https://media.lavkaigr.ru/uploads/REVIVE_RULES_ENG_compressed.pdf"
+  }
+}

@@ -1,0 +1,151 @@
+{
+  "$schema": "https://raw.githubusercontent.com/graberc/open-score-sheets/main/schema/open-score-sheet-0.1.json",
+  "format": "open-score-sheet/0.1",
+  "id": "bgg-322289-top100",
+  "game": {
+    "name": "Darwin's Journey",
+    "bgg_id": 322289,
+    "edition": "Darwins Journey English base2-4 players, no Fireland or solo"
+  },
+  "players": {
+    "min": 2,
+    "max": 4,
+    "scoring": "per_player"
+  },
+  "win": "highest",
+  "blocks": [
+    {
+      "id": "track_vp",
+      "label": "Track VP after fifth round (before endgame)",
+      "type": "points",
+      "min": 0
+    },
+    {
+      "id": "objective_vp",
+      "label": "Personal board objective VP (include last-column 4 bonus)",
+      "type": "points",
+      "min": 0
+    },
+    {
+      "id": "wax_vp",
+      "label": "Wax Seal VP (5 seals: 3; 6 seals: 10)",
+      "type": "points",
+      "min": 0
+    },
+    {
+      "id": "all_tents_bonus",
+      "label": "All 5 Tents bonus (0 or 5)",
+      "type": "points",
+      "min": 0
+    },
+    {
+      "id": "completed_museum_rows",
+      "label": "Completed Museum rows (all 4 tiles)",
+      "type": "points",
+      "min": 0,
+      "max": 4,
+      "counts_toward_total": false
+    },
+    {
+      "id": "book_multiplier",
+      "label": "Books reached/passed PLUS objective bonus book",
+      "type": "points",
+      "min": 0,
+      "counts_toward_total": false
+    },
+    {
+      "id": "coins",
+      "label": "Leftover Coins",
+      "type": "points",
+      "min": 0,
+      "counts_toward_total": false
+    },
+    {
+      "id": "knowledge",
+      "label": "Leftover Temporary Knowledge tokens",
+      "type": "points",
+      "min": 0
+    },
+    {
+      "id": "evolution_position",
+      "label": "Evolution track position (tie; not book count)",
+      "type": "points",
+      "min": 0,
+      "counts_toward_total": false
+    },
+    {
+      "id": "calc_1",
+      "label": "Points from Completed Museum rows (all 4 tiles), Books reached/passed PLUS ob...",
+      "type": "formula",
+      "expr": "((2 + completed_museum_rows) * book_multiplier)"
+    },
+    {
+      "id": "calc_2",
+      "label": "Points from Leftover Coins",
+      "type": "formula",
+      "expr": "floor(coins / 5)"
+    }
+  ],
+  "sections": [
+    {
+      "title": "Final scoring after fifth round",
+      "blocks": [
+        "track_vp",
+        "objective_vp",
+        "wax_vp",
+        "all_tents_bonus",
+        "completed_museum_rows",
+        "book_multiplier",
+        "coins",
+        "knowledge",
+        "evolution_position"
+      ]
+    },
+    {
+      "title": "Calculated",
+      "blocks": [
+        "calc_1",
+        "calc_2"
+      ]
+    }
+  ],
+  "tiebreakers": [
+    {
+      "block": "evolution_position",
+      "order": "most"
+    },
+    {
+      "block": "coins",
+      "order": "most"
+    },
+    {
+      "outcome": "shared"
+    }
+  ],
+  "tests": [
+    {
+      "values": {
+        "track_vp": 70,
+        "objective_vp": 25,
+        "wax_vp": 13,
+        "all_tents_bonus": 5,
+        "completed_museum_rows": 2,
+        "book_multiplier": 9,
+        "coins": 14,
+        "knowledge": 3,
+        "evolution_position": 20
+      },
+      "total": 154
+    }
+  ],
+  "meta": {
+    "author": "Chris Graber",
+    "made_with": "AI (BGG Top 100 scoring pilot, score-sheet v0.53)",
+    "license": "CC0-1.0",
+    "updated": "2026-12-11",
+    "reviewed": false,
+    "notes": "Not checked at a real table yet. Made with AI from the rulebook; its worked examples add up.",
+    "source_page": "PDF page 25, Final Scoring",
+    "source_url": "https://thundergryph.com/wp-content/uploads/2023/02/darwins_journey_rulebook_Guido-NV-15-9.pdf"
+  }
+}

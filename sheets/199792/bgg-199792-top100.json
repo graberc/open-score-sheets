@@ -1,0 +1,110 @@
+{
+  "$schema": "https://raw.githubusercontent.com/graberc/open-score-sheets/main/schema/open-score-sheet-0.1.json",
+  "format": "open-score-sheet/0.1",
+  "id": "bgg-199792-top100",
+  "game": {
+    "name": "Everdell",
+    "bgg_id": 199792,
+    "edition": "Original English base Everdell, 2-4 players; no expansion or solo Rugwort scoring"
+  },
+  "players": {
+    "min": 2,
+    "max": 4,
+    "scoring": "per_player"
+  },
+  "win": "highest",
+  "blocks": [
+    {
+      "id": "card_base",
+      "label": "Base points of city cards",
+      "type": "points",
+      "min": 0
+    },
+    {
+      "id": "point_tokens",
+      "label": "Point tokens",
+      "type": "points",
+      "min": 0
+    },
+    {
+      "id": "prosperity",
+      "label": "Prosperity card bonus points",
+      "type": "points",
+      "min": 0
+    },
+    {
+      "id": "journey",
+      "label": "Journey points",
+      "type": "points",
+      "min": 0
+    },
+    {
+      "id": "event_points",
+      "label": "Achieved Event points",
+      "type": "points",
+      "min": 0
+    },
+    {
+      "id": "event_count",
+      "label": "Number of achieved Events (tie)",
+      "type": "points",
+      "min": 0,
+      "counts_toward_total": false
+    },
+    {
+      "id": "resources",
+      "label": "Leftover resources (tie)",
+      "type": "points",
+      "min": 0,
+      "counts_toward_total": false
+    }
+  ],
+  "sections": [
+    {
+      "title": "Final scoring",
+      "blocks": [
+        "card_base",
+        "point_tokens",
+        "prosperity",
+        "journey",
+        "event_points",
+        "event_count",
+        "resources"
+      ]
+    }
+  ],
+  "tiebreakers": [
+    {
+      "block": "event_count",
+      "order": "most"
+    },
+    {
+      "block": "resources",
+      "order": "most"
+    }
+  ],
+  "tests": [
+    {
+      "values": {
+        "card_base": 22,
+        "point_tokens": 14,
+        "prosperity": 10,
+        "journey": 4,
+        "event_points": 12,
+        "event_count": 3,
+        "resources": 2
+      },
+      "total": 62
+    }
+  ],
+  "meta": {
+    "author": "Chris Graber",
+    "made_with": "AI (BGG Top 100 scoring pilot, score-sheet v0.53)",
+    "license": "CC0-1.0",
+    "updated": "2026-12-11",
+    "reviewed": false,
+    "notes": "Not checked at a real table yet. Made with AI from the rulebook; its worked examples add up.",
+    "source_page": "PDF page 13, End Game p13; printed scoring example p14; card index pp16-19",
+    "source_url": "https://c.tabletopia.com/games/everdell-pearlbrook/rules/everdell-rulebook/en"
+  }
+}

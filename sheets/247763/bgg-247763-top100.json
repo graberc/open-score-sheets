@@ -1,0 +1,175 @@
+{
+  "$schema": "https://raw.githubusercontent.com/graberc/open-score-sheets/main/schema/open-score-sheet-0.1.json",
+  "format": "open-score-sheet/0.1",
+  "id": "bgg-247763-top100",
+  "game": {
+    "name": "Underwater Cities",
+    "bgg_id": 247763,
+    "edition": "Underwater Cities English base multiplayer2-4; official DeliciousGames20page manual, no solo/expansions"
+  },
+  "players": {
+    "min": 2,
+    "max": 4,
+    "scoring": "per_player"
+  },
+  "win": "highest",
+  "blocks": [
+    {
+      "id": "track_vp",
+      "label": "VP track AFTER final Production and feeding",
+      "type": "points",
+      "min": 0
+    },
+    {
+      "id": "metropolis_vp",
+      "label": "Connected final-scoring metropolis VP",
+      "type": "points",
+      "min": 0
+    },
+    {
+      "id": "card_vp",
+      "label": "End-scoring card VP (after resource spending)",
+      "type": "points",
+      "min": 0
+    },
+    {
+      "id": "city_zero",
+      "label": "Connected cities with ZERO building types",
+      "type": "count",
+      "value": 2,
+      "min": 0
+    },
+    {
+      "id": "city_one",
+      "label": "Connected cities with ONE building type",
+      "type": "count",
+      "value": 3,
+      "min": 0
+    },
+    {
+      "id": "city_two",
+      "label": "Connected cities with TWO building types",
+      "type": "count",
+      "value": 4,
+      "min": 0
+    },
+    {
+      "id": "city_three",
+      "label": "Connected cities with ALL THREE building types",
+      "type": "count",
+      "value": 6,
+      "min": 0
+    },
+    {
+      "id": "credits",
+      "label": "Credits LEFT after card spending",
+      "type": "points",
+      "min": 0,
+      "counts_toward_total": false
+    },
+    {
+      "id": "kelp",
+      "label": "Kelp LEFT after card spending",
+      "type": "points",
+      "min": 0,
+      "counts_toward_total": false
+    },
+    {
+      "id": "science",
+      "label": "Science LEFT after card spending",
+      "type": "points",
+      "min": 0,
+      "counts_toward_total": false
+    },
+    {
+      "id": "steelplast",
+      "label": "Steelplast LEFT after card spending",
+      "type": "points",
+      "min": 0,
+      "counts_toward_total": false
+    },
+    {
+      "id": "biomatter",
+      "label": "Biomatter LEFT after card spending",
+      "type": "points",
+      "min": 0,
+      "counts_toward_total": false
+    },
+    {
+      "id": "turn_order",
+      "label": "Final tie-breaking play order (1 first)",
+      "type": "points",
+      "min": 1,
+      "max": 4,
+      "counts_toward_total": false
+    },
+    {
+      "id": "calc",
+      "label": "Points from Credits LEFT after card spending, Kelp LEFT after card spending, ...",
+      "type": "formula",
+      "expr": "floor((credits + kelp + science + steelplast + (2 * biomatter)) / 4)"
+    }
+  ],
+  "sections": [
+    {
+      "title": "Final score after feeding",
+      "blocks": [
+        "track_vp",
+        "metropolis_vp",
+        "card_vp",
+        "city_zero",
+        "city_one",
+        "city_two",
+        "city_three",
+        "credits",
+        "kelp",
+        "science",
+        "steelplast",
+        "biomatter",
+        "turn_order"
+      ]
+    },
+    {
+      "title": "Calculated",
+      "blocks": [
+        "calc"
+      ]
+    }
+  ],
+  "tiebreakers": [
+    {
+      "block": "turn_order",
+      "order": "least"
+    }
+  ],
+  "tests": [
+    {
+      "values": {
+        "track_vp": 50,
+        "metropolis_vp": 8,
+        "card_vp": 11,
+        "city_zero": 1,
+        "city_one": 1,
+        "city_two": 1,
+        "city_three": 2,
+        "credits": 16,
+        "kelp": 0,
+        "science": 1,
+        "steelplast": 2,
+        "biomatter": 3,
+        "turn_order": 1
+      },
+      "total": 96
+    }
+  ],
+  "meta": {
+    "author": "Chris Graber",
+    "made_with": "AI (BGG Top 100 scoring pilot, score-sheet v0.53)",
+    "license": "CC0-1.0",
+    "updated": "2026-12-11",
+    "reviewed": false,
+    "notes": "Not checked at a real table yet. Made with AI from the rulebook; its worked examples add up.",
+    "source_page": "PDF page 17, Final Scoring; final feedingp16; final tie order",
+    "source_url": "https://assets.deliciousgames.org/rules/UnderwaterCities-rules-ENG-web.pdf"
+  }
+}

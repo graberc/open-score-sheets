@@ -1,0 +1,162 @@
+{
+  "$schema": "https://raw.githubusercontent.com/graberc/open-score-sheets/main/schema/open-score-sheet-0.1.json",
+  "format": "open-score-sheet/0.1",
+  "id": "bgg-169786-top100",
+  "game": {
+    "name": "Scythe",
+    "bgg_id": 169786,
+    "edition": "Base Scythe scoring, standard sixth-star end; no expansions or modular end rules"
+  },
+  "players": {
+    "min": 2,
+    "max": 5,
+    "scoring": "per_player"
+  },
+  "win": "highest",
+  "blocks": [
+    {
+      "id": "coins_before_final",
+      "label": "Coins held before final scoring",
+      "type": "points",
+      "min": 0
+    },
+    {
+      "id": "star_coin_vp",
+      "label": "Coins from stars",
+      "type": "points",
+      "min": 0
+    },
+    {
+      "id": "territory_coin_vp",
+      "label": "Coins from territories",
+      "type": "points",
+      "min": 0
+    },
+    {
+      "id": "resource_coin_vp",
+      "label": "Coins from resource pairs",
+      "type": "points",
+      "min": 0
+    },
+    {
+      "id": "structure_bonus",
+      "label": "Structure bonus coins",
+      "type": "points",
+      "min": 0
+    },
+    {
+      "id": "unit_structure_count",
+      "label": "Workers + mechs + structures count",
+      "type": "points",
+      "min": 0,
+      "counts_toward_total": false
+    },
+    {
+      "id": "power",
+      "label": "Power",
+      "type": "points",
+      "min": 0,
+      "counts_toward_total": false
+    },
+    {
+      "id": "popularity",
+      "label": "Popularity",
+      "type": "points",
+      "min": 0,
+      "counts_toward_total": false
+    },
+    {
+      "id": "resource_tokens",
+      "label": "Resource tokens controlled",
+      "type": "points",
+      "min": 0,
+      "counts_toward_total": false
+    },
+    {
+      "id": "territories",
+      "label": "Territories controlled (Factory counts 3)",
+      "type": "points",
+      "min": 0,
+      "counts_toward_total": false
+    },
+    {
+      "id": "stars",
+      "label": "Star tokens placed",
+      "type": "points",
+      "min": 0,
+      "counts_toward_total": false
+    }
+  ],
+  "sections": [
+    {
+      "title": "Final scoring",
+      "blocks": [
+        "coins_before_final",
+        "star_coin_vp",
+        "territory_coin_vp",
+        "resource_coin_vp",
+        "structure_bonus",
+        "unit_structure_count",
+        "power",
+        "popularity",
+        "resource_tokens",
+        "territories",
+        "stars"
+      ]
+    }
+  ],
+  "tiebreakers": [
+    {
+      "block": "unit_structure_count",
+      "order": "most"
+    },
+    {
+      "block": "power",
+      "order": "most"
+    },
+    {
+      "block": "popularity",
+      "order": "most"
+    },
+    {
+      "block": "resource_tokens",
+      "order": "most"
+    },
+    {
+      "block": "territories",
+      "order": "most"
+    },
+    {
+      "block": "stars",
+      "order": "most"
+    }
+  ],
+  "tests": [
+    {
+      "values": {
+        "coins_before_final": 16,
+        "star_coin_vp": 20,
+        "territory_coin_vp": 18,
+        "resource_coin_vp": 8,
+        "structure_bonus": 6,
+        "unit_structure_count": 10,
+        "power": 8,
+        "popularity": 10,
+        "resource_tokens": 8,
+        "territories": 6,
+        "stars": 5
+      },
+      "total": 68
+    }
+  ],
+  "meta": {
+    "author": "Chris Graber",
+    "made_with": "AI (BGG Top 100 scoring pilot, score-sheet v0.53)",
+    "license": "CC0-1.0",
+    "updated": "2026-12-11",
+    "reviewed": false,
+    "notes": "Not checked at a real table yet. Made with AI from the rulebook; its worked examples add up.",
+    "source_page": "PDF page 46, End of game",
+    "source_url": "https://gamers-hq.de/media/pdf/bd/8a/7b/ScytheRulesCombined_V2_CS_r13-BW.pdf"
+  }
+}

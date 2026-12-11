@@ -1,0 +1,147 @@
+{
+  "$schema": "https://raw.githubusercontent.com/graberc/open-score-sheets/main/schema/open-score-sheet-0.1.json",
+  "format": "open-score-sheet/0.1",
+  "id": "bgg-365717-top100",
+  "game": {
+    "name": "Clank!: Catacombs",
+    "bgg_id": 365717,
+    "edition": "Clank Catacombs English base2-4 players, official18page manual; no Acquisitions Incorporated, Party or expansion rules"
+  },
+  "players": {
+    "min": 2,
+    "max": 4,
+    "scoring": "per_player"
+  },
+  "win": "highest",
+  "blocks": [
+    {
+      "id": "terminal_state",
+      "label": "End state: 0 safe KO + Artifact; 1 escaped + Artifact; 2 depths KO; 3 no Artifact",
+      "type": "points",
+      "min": 0,
+      "counts_toward_total": false
+    },
+    {
+      "id": "artifact_vp",
+      "label": "Total Artifact value",
+      "type": "points",
+      "min": 0,
+      "counts_toward_total": false
+    },
+    {
+      "id": "other_token_vp",
+      "label": "Other token VP (EXCLUDE 20-point Mastery)",
+      "type": "points",
+      "min": 0,
+      "counts_toward_total": false
+    },
+    {
+      "id": "gold",
+      "label": "Gold remaining",
+      "type": "points",
+      "min": 0,
+      "counts_toward_total": false
+    },
+    {
+      "id": "deck_vp",
+      "label": "All deck-card VP (include hand and discard)",
+      "type": "points",
+      "min": 0,
+      "counts_toward_total": false
+    },
+    {
+      "id": "best_artifact",
+      "label": "Most valuable single Artifact (tie)",
+      "type": "points",
+      "min": 0,
+      "counts_toward_total": false
+    },
+    {
+      "id": "calc",
+      "label": "Score",
+      "type": "formula",
+      "expr": "when(terminal_state == 2, 0, when(terminal_state == 3, 0, (artifact_vp + other_token_vp + gold + deck_vp + when(terminal_state == 1, 20, 0))))"
+    }
+  ],
+  "sections": [
+    {
+      "title": "Terminal state and final score",
+      "blocks": [
+        "terminal_state",
+        "artifact_vp",
+        "other_token_vp",
+        "gold",
+        "deck_vp",
+        "best_artifact"
+      ]
+    },
+    {
+      "title": "Calculated",
+      "blocks": [
+        "calc"
+      ]
+    }
+  ],
+  "tiebreakers": [
+    {
+      "block": "best_artifact",
+      "order": "most"
+    }
+  ],
+  "tests": [
+    {
+      "values": {
+        "terminal_state": 1,
+        "artifact_vp": 25,
+        "other_token_vp": 8,
+        "gold": 17,
+        "deck_vp": 14,
+        "best_artifact": 25
+      },
+      "total": 84
+    },
+    {
+      "values": {
+        "terminal_state": 0,
+        "artifact_vp": 25,
+        "other_token_vp": 8,
+        "gold": 17,
+        "deck_vp": 14,
+        "best_artifact": 25
+      },
+      "total": 64
+    },
+    {
+      "values": {
+        "terminal_state": 2,
+        "artifact_vp": 25,
+        "other_token_vp": 8,
+        "gold": 17,
+        "deck_vp": 14,
+        "best_artifact": 25
+      },
+      "total": 0
+    },
+    {
+      "values": {
+        "terminal_state": 3,
+        "artifact_vp": 25,
+        "other_token_vp": 8,
+        "gold": 17,
+        "deck_vp": 14,
+        "best_artifact": 25
+      },
+      "total": 0
+    }
+  ],
+  "meta": {
+    "author": "Chris Graber",
+    "made_with": "AI (BGG Top 100 scoring pilot, score-sheet v0.53)",
+    "license": "CC0-1.0",
+    "updated": "2026-12-11",
+    "reviewed": false,
+    "notes": "Not checked at a real table yet. Made with AI from the rulebook; its worked examples add up.",
+    "source_page": "PDF page 14, Game End and Scoring, Depths, Mastery, Artifact tiebreak",
+    "source_url": "https://d19y2ttatozxjp.cloudfront.net/pdfs/CLANK_CATACOMBS_Rulebook_and_Token_Reference_Guide.pdf"
+  }
+}

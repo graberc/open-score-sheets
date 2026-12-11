@@ -1,0 +1,118 @@
+{
+  "$schema": "https://raw.githubusercontent.com/graberc/open-score-sheets/main/schema/open-score-sheet-0.1.json",
+  "format": "open-score-sheet/0.1",
+  "id": "bgg-224517-top100",
+  "game": {
+    "name": "Brass: Birmingham",
+    "bgg_id": 224517,
+    "edition": "English base game, 2018-11-20 rulebook; no variants"
+  },
+  "players": {
+    "min": 2,
+    "max": 4,
+    "scoring": "per_player"
+  },
+  "win": "highest",
+  "blocks": [
+    {
+      "id": "canal_link_vp",
+      "label": "Canal era link VP",
+      "type": "points",
+      "min": 0
+    },
+    {
+      "id": "canal_industry_vp",
+      "label": "Canal era flipped-industry VP",
+      "type": "points",
+      "min": 0
+    },
+    {
+      "id": "rail_link_vp",
+      "label": "Rail era link VP",
+      "type": "points",
+      "min": 0
+    },
+    {
+      "id": "rail_industry_vp",
+      "label": "Rail era flipped-industry VP",
+      "type": "points",
+      "min": 0
+    },
+    {
+      "id": "vp_loss_penalty",
+      "label": "VP lost to unpaid income (negative or 0)",
+      "type": "points",
+      "min": -1000,
+      "max": 0
+    },
+    {
+      "id": "final_income",
+      "label": "Final income, not income-track position",
+      "type": "points",
+      "counts_toward_total": false
+    },
+    {
+      "id": "remaining_money",
+      "label": "Remaining money",
+      "type": "points",
+      "min": 0,
+      "counts_toward_total": false
+    }
+  ],
+  "sections": [
+    {
+      "title": "Scoring",
+      "blocks": [
+        "canal_link_vp",
+        "canal_industry_vp",
+        "rail_link_vp",
+        "rail_industry_vp",
+        "vp_loss_penalty"
+      ]
+    },
+    {
+      "title": "Tie-breaks",
+      "blocks": [
+        "final_income",
+        "remaining_money"
+      ]
+    }
+  ],
+  "tiebreakers": [
+    {
+      "block": "final_income",
+      "order": "most"
+    },
+    {
+      "block": "remaining_money",
+      "order": "most"
+    },
+    {
+      "outcome": "shared"
+    }
+  ],
+  "tests": [
+    {
+      "values": {
+        "canal_link_vp": 12,
+        "canal_industry_vp": 20,
+        "rail_link_vp": 25,
+        "rail_industry_vp": 40,
+        "final_income": 5,
+        "remaining_money": 9,
+        "vp_loss_penalty": 0
+      },
+      "total": 97
+    }
+  ],
+  "meta": {
+    "author": "Chris Graber",
+    "made_with": "AI (BGG Top 100 scoring pilot, score-sheet v0.53)",
+    "license": "CC0-1.0",
+    "updated": "2026-12-11",
+    "reviewed": false,
+    "notes": "Not checked at a real table yet. Made with AI from the rulebook; its worked examples add up.",
+    "source_page": "PDF page 7, End of Canal & Rail Era; Winning the Game",
+    "source_url": "http://files.roxley.com/Brass-Birmingham-Rulebook-2018.11.20-highlights.pdf"
+  }
+}

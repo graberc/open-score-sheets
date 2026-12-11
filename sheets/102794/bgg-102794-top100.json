@@ -1,0 +1,161 @@
+{
+  "$schema": "https://raw.githubusercontent.com/graberc/open-score-sheets/main/schema/open-score-sheet-0.1.json",
+  "format": "open-score-sheet/0.1",
+  "id": "bgg-102794-top100",
+  "game": {
+    "name": "Caverna: The Cave Farmers",
+    "bgg_id": 102794,
+    "edition": "English Caverna base multiplayer, no Forgotten Folk or other expansions"
+  },
+  "players": {
+    "min": 2,
+    "max": 7,
+    "scoring": "per_player"
+  },
+  "win": "highest",
+  "blocks": [
+    {
+      "id": "animals_dogs",
+      "label": "Farm animals + dogs",
+      "type": "points",
+      "min": 0
+    },
+    {
+      "id": "missing_animal_types",
+      "label": "Missing farm animal types (0-4)",
+      "type": "count",
+      "value": -2,
+      "min": 0,
+      "max": 4
+    },
+    {
+      "id": "grain",
+      "label": "Grain tokens (all supply and fields)",
+      "type": "points",
+      "min": 0,
+      "counts_toward_total": false
+    },
+    {
+      "id": "vegetables",
+      "label": "Vegetable tokens (all supply and fields)",
+      "type": "points",
+      "min": 0
+    },
+    {
+      "id": "rubies",
+      "label": "Rubies",
+      "type": "points",
+      "min": 0
+    },
+    {
+      "id": "dwarfs",
+      "label": "Dwarfs",
+      "type": "points",
+      "min": 0
+    },
+    {
+      "id": "unused_spaces",
+      "label": "Unused spaces",
+      "type": "count",
+      "value": -1,
+      "min": 0
+    },
+    {
+      "id": "tiles_vp",
+      "label": "Furnishings, pastures and mines printed VP",
+      "type": "points",
+      "min": 0
+    },
+    {
+      "id": "bonus_vp",
+      "label": "Parlor/storage/chamber bonus VP",
+      "type": "points",
+      "min": 0
+    },
+    {
+      "id": "gold_coins",
+      "label": "Gold coin value after legal exchanges",
+      "type": "points",
+      "min": 0
+    },
+    {
+      "id": "begging",
+      "label": "Begging markers",
+      "type": "count",
+      "value": -3,
+      "min": 0
+    },
+    {
+      "id": "writing_adjustment",
+      "label": "Writing chamber prevented penalties (0-7)",
+      "type": "points",
+      "min": 0,
+      "max": 7
+    },
+    {
+      "id": "calc",
+      "label": "Points from Grain tokens (all supply and fields)",
+      "type": "formula",
+      "expr": "floor((grain + 1) / 2)"
+    }
+  ],
+  "sections": [
+    {
+      "title": "Final scoring",
+      "blocks": [
+        "animals_dogs",
+        "missing_animal_types",
+        "grain",
+        "vegetables",
+        "rubies",
+        "dwarfs",
+        "unused_spaces",
+        "tiles_vp",
+        "bonus_vp",
+        "gold_coins",
+        "begging",
+        "writing_adjustment"
+      ]
+    },
+    {
+      "title": "Calculated",
+      "blocks": [
+        "calc"
+      ]
+    }
+  ],
+  "tiebreakers": [
+    {
+      "outcome": "shared"
+    }
+  ],
+  "tests": [
+    {
+      "values": {
+        "animals_dogs": 13,
+        "missing_animal_types": 1,
+        "grain": 7,
+        "vegetables": 3,
+        "rubies": 2,
+        "dwarfs": 5,
+        "unused_spaces": 3,
+        "tiles_vp": 30,
+        "bonus_vp": 12,
+        "gold_coins": 9,
+        "begging": 1,
+        "writing_adjustment": 5
+      },
+      "total": 75
+    }
+  ],
+  "meta": {
+    "author": "Chris Graber",
+    "made_with": "AI (BGG Top 100 scoring pilot, score-sheet v0.53)",
+    "license": "CC0-1.0",
+    "updated": "2026-12-11",
+    "reviewed": false,
+    "notes": "Not checked at a real table yet. Made with AI from the rulebook; its worked examples add up.",
+    "source_page": "PDF page 23, End of game",
+    "source_url": "https://www.lookout-spiele.de/upload/en_caverna.html_Rules_Caverna_EN.pdf"
+  }
+}

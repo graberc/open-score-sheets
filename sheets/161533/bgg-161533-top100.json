@@ -1,0 +1,178 @@
+{
+  "$schema": "https://raw.githubusercontent.com/graberc/open-score-sheets/main/schema/open-score-sheet-0.1.json",
+  "format": "open-score-sheet/0.1",
+  "id": "bgg-161533-top100",
+  "game": {
+    "name": "Lisboa",
+    "bgg_id": 161533,
+    "edition": "Lisboa English base multiplayer2-4; mirroredv3 manualp23 cross-checked Tabletopiafinal; manual store-majority awards due conflicting print tables; no solo/expansions"
+  },
+  "players": {
+    "min": 2,
+    "max": 4,
+    "scoring": "per_player"
+  },
+  "win": "highest",
+  "blocks": [
+    {
+      "id": "track_wigs",
+      "label": "Wigs track BEFORE final scoring",
+      "type": "points",
+      "min": 0
+    },
+    {
+      "id": "ship_hulls",
+      "label": "Sum hull sizes of Ships in Portfolio",
+      "type": "points",
+      "min": 0
+    },
+    {
+      "id": "rubble_sets",
+      "label": "Completed Rubble sets",
+      "type": "count",
+      "value": 3,
+      "min": 0
+    },
+    {
+      "id": "stores_wigs",
+      "label": "Store majority Wigs (resolve YOUR board values)",
+      "type": "points",
+      "min": 0
+    },
+    {
+      "id": "cash_reis",
+      "label": "Cash in hand (reais)",
+      "type": "points",
+      "min": 0,
+      "counts_toward_total": false
+    },
+    {
+      "id": "influence_reis",
+      "label": "Influence cash-out reais value (do not move marker)",
+      "type": "points",
+      "min": 0,
+      "counts_toward_total": false
+    },
+    {
+      "id": "decree_wigs",
+      "label": "Your fulfilled Decree card Wigs",
+      "type": "points",
+      "min": 0
+    },
+    {
+      "id": "officials_wigs",
+      "label": "State Official majority Wigs (resolved award)",
+      "type": "points",
+      "min": 0
+    },
+    {
+      "id": "royal_favors",
+      "label": "Royal Favor tiles still ON your board",
+      "type": "count",
+      "value": 2,
+      "min": 0
+    },
+    {
+      "id": "stores",
+      "label": "Total stores (tie)",
+      "type": "points",
+      "min": 0,
+      "counts_toward_total": false
+    },
+    {
+      "id": "plans",
+      "label": "Completed Plans (tie)",
+      "type": "points",
+      "min": 0,
+      "counts_toward_total": false
+    },
+    {
+      "id": "money_total",
+      "label": "Cash PLUS Influence cash-out (money tie total)",
+      "type": "points",
+      "min": 0,
+      "counts_toward_total": false
+    },
+    {
+      "id": "calc",
+      "label": "Points from Cash in hand (reais), Influence cash-out reais value (do not move...",
+      "type": "formula",
+      "expr": "floor((cash_reis + influence_reis) / 5)"
+    }
+  ],
+  "sections": [
+    {
+      "title": "Final Wigs - manual store awards",
+      "blocks": [
+        "track_wigs",
+        "ship_hulls",
+        "rubble_sets",
+        "stores_wigs",
+        "cash_reis",
+        "influence_reis",
+        "decree_wigs",
+        "officials_wigs",
+        "royal_favors",
+        "stores",
+        "plans",
+        "money_total"
+      ]
+    },
+    {
+      "title": "Calculated",
+      "blocks": [
+        "calc"
+      ]
+    }
+  ],
+  "tiebreakers": [
+    {
+      "block": "rubble_sets",
+      "order": "most"
+    },
+    {
+      "block": "stores",
+      "order": "most"
+    },
+    {
+      "block": "plans",
+      "order": "most"
+    },
+    {
+      "block": "money_total",
+      "order": "most"
+    },
+    {
+      "outcome": "shared"
+    }
+  ],
+  "tests": [
+    {
+      "values": {
+        "track_wigs": 40,
+        "ship_hulls": 8,
+        "rubble_sets": 3,
+        "stores_wigs": 12,
+        "cash_reis": 13,
+        "influence_reis": 4,
+        "decree_wigs": 8,
+        "officials_wigs": 7,
+        "royal_favors": 2,
+        "stores": 4,
+        "plans": 2,
+        "money_total": 17
+      },
+      "total": 91
+    }
+  ],
+  "meta": {
+    "author": "Chris Graber",
+    "made_with": "AI (BGG Top 100 scoring pilot, score-sheet v0.53)",
+    "license": "CC0-1.0",
+    "updated": "2026-12-11",
+    "reviewed": false,
+    "notes": "Not checked at a real table yet. Made with AI from the rulebook; its worked examples add up.",
+    "source_page": "PDF page 23, Endgame seven categories; inconsistent Book/Tool table",
+    "source_url": "https://www.tlamagames.com/user/documents/upload/Lisboa/Lisboa%20rulebook%20v3.pdf"
+  }
+}

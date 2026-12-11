@@ -1,0 +1,103 @@
+{
+  "$schema": "https://raw.githubusercontent.com/graberc/open-score-sheets/main/schema/open-score-sheet-0.1.json",
+  "format": "open-score-sheet/0.1",
+  "id": "bgg-126163-top100",
+  "game": {
+    "name": "Tzolk'in: The Mayan Calendar",
+    "bgg_id": 126163,
+    "edition": "Tzolkin The Mayan Calendar English base2013,2-4 players, no Tribes and Prophecies"
+  },
+  "players": {
+    "min": 2,
+    "max": 4,
+    "scoring": "per_player"
+  },
+  "win": "highest",
+  "blocks": [
+    {
+      "id": "track_vp",
+      "label": "Track VP after fourth Food Day",
+      "type": "points"
+    },
+    {
+      "id": "corn_after_exchange",
+      "label": "Corn after converting all resources at market rate",
+      "type": "count",
+      "value": 0.25,
+      "min": 0
+    },
+    {
+      "id": "skulls",
+      "label": "Unspent crystal skulls",
+      "type": "count",
+      "value": 3,
+      "min": 0
+    },
+    {
+      "id": "monument_vp",
+      "label": "Resolved monument VP",
+      "type": "points",
+      "min": 0
+    },
+    {
+      "id": "workers_on_gears",
+      "label": "Workers on gears after final advance (tie)",
+      "type": "points",
+      "min": 0,
+      "counts_toward_total": false
+    }
+  ],
+  "sections": [
+    {
+      "title": "Base game final scoring",
+      "blocks": [
+        "track_vp",
+        "corn_after_exchange",
+        "skulls",
+        "monument_vp",
+        "workers_on_gears"
+      ]
+    }
+  ],
+  "tiebreakers": [
+    {
+      "block": "workers_on_gears",
+      "order": "most"
+    },
+    {
+      "outcome": "shared"
+    }
+  ],
+  "tests": [
+    {
+      "values": {
+        "track_vp": 65,
+        "corn_after_exchange": 7,
+        "skulls": 2,
+        "monument_vp": 12,
+        "workers_on_gears": 3
+      },
+      "total": 84.75
+    },
+    {
+      "values": {
+        "track_vp": -2,
+        "corn_after_exchange": 1,
+        "skulls": 0,
+        "monument_vp": 0,
+        "workers_on_gears": 0
+      },
+      "total": -1.75
+    }
+  ],
+  "meta": {
+    "author": "Chris Graber",
+    "made_with": "AI (BGG Top 100 scoring pilot, score-sheet v0.53)",
+    "license": "CC0-1.0",
+    "updated": "2026-12-11",
+    "reviewed": false,
+    "notes": "Not checked at a real table yet. Made with AI from the rulebook; its worked examples add up.",
+    "source_page": "PDF page 14, End of the Game; Final Scoring",
+    "source_url": "https://filemanager.czechgames.com/storage/files/tzolkin-the-mayan-calendar/rules/TZ_rules_EN_13.pdf"
+  }
+}

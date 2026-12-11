@@ -1,0 +1,130 @@
+{
+  "$schema": "https://raw.githubusercontent.com/graberc/open-score-sheets/main/schema/open-score-sheet-0.1.json",
+  "format": "open-score-sheet/0.1",
+  "id": "bgg-3076-top100",
+  "game": {
+    "name": "Puerto Rico",
+    "bgg_id": 3076,
+    "edition": "Puerto Rico classic English2002 base3-5 players; original RioGrande/Ravensburger rulebook mirrored atdesktopgames; no1897/SpecialEdition/expansion/two-player"
+  },
+  "players": {
+    "min": 3,
+    "max": 5,
+    "scoring": "per_player"
+  },
+  "win": "highest",
+  "blocks": [
+    {
+      "id": "shipping_vp",
+      "label": "Shipping VP chips + overflow recorded on paper",
+      "type": "points",
+      "min": 0
+    },
+    {
+      "id": "building_vp",
+      "label": "Printed VP of ALL buildings (occupied OR empty)",
+      "type": "points",
+      "min": 0
+    },
+    {
+      "id": "guild_vp",
+      "label": "Occupied Guild Hall bonus VP",
+      "type": "points",
+      "min": 0
+    },
+    {
+      "id": "residence_vp",
+      "label": "Occupied Residence bonus VP",
+      "type": "points",
+      "min": 0
+    },
+    {
+      "id": "fortress_vp",
+      "label": "Occupied Fortress bonus VP",
+      "type": "points",
+      "min": 0
+    },
+    {
+      "id": "customs_vp",
+      "label": "Occupied Customs House bonus VP",
+      "type": "points",
+      "min": 0
+    },
+    {
+      "id": "cityhall_vp",
+      "label": "Occupied City Hall bonus VP",
+      "type": "points",
+      "min": 0
+    },
+    {
+      "id": "doubloons",
+      "label": "Doubloons remaining (tie)",
+      "type": "points",
+      "min": 0,
+      "counts_toward_total": false
+    },
+    {
+      "id": "goods",
+      "label": "Goods barrels remaining (tie)",
+      "type": "points",
+      "min": 0,
+      "counts_toward_total": false
+    },
+    {
+      "id": "money_goods_total",
+      "label": "Doubloons PLUS Goods (combined tie total)",
+      "type": "points",
+      "min": 0,
+      "counts_toward_total": false
+    }
+  ],
+  "sections": [
+    {
+      "title": "Classic base final score",
+      "blocks": [
+        "shipping_vp",
+        "building_vp",
+        "guild_vp",
+        "residence_vp",
+        "fortress_vp",
+        "customs_vp",
+        "cityhall_vp",
+        "doubloons",
+        "goods",
+        "money_goods_total"
+      ]
+    }
+  ],
+  "tiebreakers": [
+    {
+      "block": "money_goods_total",
+      "order": "most"
+    }
+  ],
+  "tests": [
+    {
+      "values": {
+        "shipping_vp": 23,
+        "building_vp": 17,
+        "guild_vp": 6,
+        "residence_vp": 5,
+        "fortress_vp": 6,
+        "customs_vp": 5,
+        "cityhall_vp": 7,
+        "doubloons": 3,
+        "goods": 2,
+        "money_goods_total": 5
+      },
+      "total": 69
+    }
+  ],
+  "meta": {
+    "author": "Chris Graber",
+    "made_with": "AI (BGG Top 100 scoring pilot, score-sheet v0.53)",
+    "license": "CC0-1.0",
+    "updated": "2026-12-11",
+    "reviewed": false,
+    "notes": "Not checked at a real table yet. Made with AI from the rulebook; its worked examples add up.",
+    "source_url": "https://desktopgames.com.ua/games/1058/puerto-rico-rules-en.pdf"
+  }
+}

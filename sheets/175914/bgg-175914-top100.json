@@ -1,0 +1,65 @@
+{
+  "$schema": "https://raw.githubusercontent.com/graberc/open-score-sheets/main/schema/open-score-sheet-0.1.json",
+  "format": "open-score-sheet/0.1",
+  "id": "bgg-175914-top100",
+  "game": {
+    "name": "Food Chain Magnate",
+    "bgg_id": 175914,
+    "edition": "Original Food Chain Magnate full base game, no ketchup expansion or introductory variant"
+  },
+  "players": {
+    "min": 2,
+    "max": 5,
+    "scoring": "per_player"
+  },
+  "win": "highest",
+  "blocks": [
+    {
+      "id": "final_cash",
+      "label": "Cash after final Dinnertime (including bank IOUs)",
+      "type": "points",
+      "min": 0
+    },
+    {
+      "id": "turn_order",
+      "label": "Current turn order (1 first)",
+      "type": "points",
+      "min": 1,
+      "max": 5,
+      "counts_toward_total": false
+    }
+  ],
+  "sections": [
+    {
+      "title": "Final cash",
+      "blocks": [
+        "final_cash",
+        "turn_order"
+      ]
+    }
+  ],
+  "tiebreakers": [
+    {
+      "block": "turn_order",
+      "order": "least"
+    }
+  ],
+  "tests": [
+    {
+      "values": {
+        "final_cash": 317,
+        "turn_order": 2
+      },
+      "total": 317
+    }
+  ],
+  "meta": {
+    "author": "Chris Graber",
+    "made_with": "AI (BGG Top 100 scoring pilot, score-sheet v0.53)",
+    "license": "CC0-1.0",
+    "updated": "2026-12-11",
+    "reviewed": false,
+    "notes": "Not checked at a real table yet. Made with AI from the rulebook; its worked examples add up.",
+    "source_url": "https://www.goblins.net/files/downloads/FCM_Rules_English.pdf"
+  }
+}

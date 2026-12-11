@@ -1,0 +1,79 @@
+{
+  "$schema": "https://raw.githubusercontent.com/graberc/open-score-sheets/main/schema/open-score-sheet-0.1.json",
+  "format": "open-score-sheet/0.1",
+  "id": "bgg-418059-top100",
+  "game": {
+    "name": "SETI: Search for Extraterrestrial Intelligence",
+    "bgg_id": 418059,
+    "edition": "English CGE base game, multiplayer only; five rounds"
+  },
+  "players": {
+    "min": 2,
+    "max": 4,
+    "scoring": "per_player"
+  },
+  "win": "highest",
+  "blocks": [
+    {
+      "id": "vp_before_final",
+      "label": "VP before final scoring",
+      "type": "points",
+      "min": 0
+    },
+    {
+      "id": "end_game_card_vp",
+      "label": "End-of-game scoring cards VP",
+      "type": "points",
+      "min": 0
+    },
+    {
+      "id": "gold_tile_vp",
+      "label": "Gold scoring tiles VP",
+      "type": "points",
+      "min": 0
+    },
+    {
+      "id": "alien_end_game_vp",
+      "label": "Alien species final scoring VP",
+      "type": "points",
+      "min": 0
+    }
+  ],
+  "sections": [
+    {
+      "title": "Final scoring",
+      "blocks": [
+        "vp_before_final",
+        "end_game_card_vp",
+        "gold_tile_vp",
+        "alien_end_game_vp"
+      ]
+    }
+  ],
+  "tiebreakers": [
+    {
+      "outcome": "shared"
+    }
+  ],
+  "tests": [
+    {
+      "values": {
+        "vp_before_final": 112,
+        "end_game_card_vp": 15,
+        "gold_tile_vp": 18,
+        "alien_end_game_vp": 8
+      },
+      "total": 153
+    }
+  ],
+  "meta": {
+    "author": "Chris Graber",
+    "made_with": "AI (BGG Top 100 scoring pilot, score-sheet v0.53)",
+    "license": "CC0-1.0",
+    "updated": "2026-12-11",
+    "reviewed": false,
+    "notes": "Not checked at a real table yet. Made with AI from the rulebook; its worked examples add up.",
+    "source_page": "PDF page 21, End of game",
+    "source_url": "https://filemanager.czechgames.com/storage/files/seti-search-for-extraterrestrial-intelligence/rules/seti-rules-en.pdf"
+  }
+}

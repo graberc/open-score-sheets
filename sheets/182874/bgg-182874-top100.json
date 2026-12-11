@@ -1,0 +1,117 @@
+{
+  "$schema": "https://raw.githubusercontent.com/graberc/open-score-sheets/main/schema/open-score-sheet-0.1.json",
+  "format": "open-score-sheet/0.1",
+  "id": "bgg-182874-top100",
+  "game": {
+    "name": "Grand Austria Hotel",
+    "bgg_id": 182874,
+    "edition": "Grand Austria Hotel English2022base rules, no Lets Waltz expansion"
+  },
+  "players": {
+    "min": 2,
+    "max": 4,
+    "scoring": "per_player"
+  },
+  "win": "highest",
+  "blocks": [
+    {
+      "id": "vp_before_final",
+      "label": "VP after round 7 Emperor scoring",
+      "type": "points",
+      "min": 0
+    },
+    {
+      "id": "end_staff_vp",
+      "label": "End-game staff card VP",
+      "type": "points",
+      "min": 0
+    },
+    {
+      "id": "floor_one",
+      "label": "Occupied first-floor rooms",
+      "type": "count",
+      "value": 1,
+      "min": 0
+    },
+    {
+      "id": "floor_two",
+      "label": "Occupied second-floor rooms",
+      "type": "count",
+      "value": 2,
+      "min": 0
+    },
+    {
+      "id": "floor_three",
+      "label": "Occupied third-floor rooms",
+      "type": "count",
+      "value": 3,
+      "min": 0
+    },
+    {
+      "id": "floor_four",
+      "label": "Occupied fourth-floor rooms",
+      "type": "count",
+      "value": 4,
+      "min": 0
+    },
+    {
+      "id": "leftover_items_money",
+      "label": "Kitchen dishes + drinks + money total",
+      "type": "points",
+      "min": 0
+    },
+    {
+      "id": "cafe_guests",
+      "label": "Guests still in cafe",
+      "type": "count",
+      "value": -5,
+      "min": 0
+    }
+  ],
+  "sections": [
+    {
+      "title": "Final scoring",
+      "blocks": [
+        "vp_before_final",
+        "end_staff_vp",
+        "floor_one",
+        "floor_two",
+        "floor_three",
+        "floor_four",
+        "leftover_items_money",
+        "cafe_guests"
+      ]
+    }
+  ],
+  "tiebreakers": [
+    {
+      "block": "leftover_items_money",
+      "order": "most"
+    }
+  ],
+  "tests": [
+    {
+      "values": {
+        "vp_before_final": 95,
+        "end_staff_vp": 15,
+        "floor_one": 3,
+        "floor_two": 2,
+        "floor_three": 4,
+        "floor_four": 1,
+        "leftover_items_money": 8,
+        "cafe_guests": 2
+      },
+      "total": 131
+    }
+  ],
+  "meta": {
+    "author": "Chris Graber",
+    "made_with": "AI (BGG Top 100 scoring pilot, score-sheet v0.53)",
+    "license": "CC0-1.0",
+    "updated": "2026-12-11",
+    "reviewed": false,
+    "notes": "Not checked at a real table yet. Made with AI from the rulebook; its worked examples add up.",
+    "source_page": "PDF page 12, End of game",
+    "source_url": "https://www.lookout-spiele.de/upload/en_grandaustriahotel.html_GAH_Retail21_Rules_152_EN_WEB.pdf"
+  }
+}

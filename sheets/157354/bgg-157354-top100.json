@@ -1,0 +1,110 @@
+{
+  "$schema": "https://raw.githubusercontent.com/graberc/open-score-sheets/main/schema/open-score-sheet-0.1.json",
+  "format": "open-score-sheet/0.1",
+  "id": "bgg-157354-top100",
+  "game": {
+    "name": "Five Tribes: The Djinns of Naqala",
+    "bgg_id": 157354,
+    "edition": "English 2014-2018 base Five Tribes with Fakirs, 2-4 players; resolved Djinn effects"
+  },
+  "players": {
+    "min": 2,
+    "max": 4,
+    "scoring": "per_player"
+  },
+  "win": "highest",
+  "blocks": [
+    {
+      "id": "coins",
+      "label": "Gold coins",
+      "type": "points",
+      "min": 0
+    },
+    {
+      "id": "vizier_points",
+      "label": "Resolved Vizier points including comparisons",
+      "type": "points",
+      "min": 0
+    },
+    {
+      "id": "elder_points",
+      "label": "Resolved Elder points",
+      "type": "points",
+      "min": 0
+    },
+    {
+      "id": "djinn_points",
+      "label": "Djinn card points",
+      "type": "points",
+      "min": 0
+    },
+    {
+      "id": "palm_points",
+      "label": "Resolved palm-tree points",
+      "type": "points",
+      "min": 0
+    },
+    {
+      "id": "palace_points",
+      "label": "Resolved palace points",
+      "type": "points",
+      "min": 0
+    },
+    {
+      "id": "tile_points",
+      "label": "Controlled tile points",
+      "type": "points",
+      "min": 0
+    },
+    {
+      "id": "merchandise",
+      "label": "Different-merchandise series points",
+      "type": "points",
+      "min": 0
+    }
+  ],
+  "sections": [
+    {
+      "title": "Final scoring",
+      "blocks": [
+        "coins",
+        "vizier_points",
+        "elder_points",
+        "djinn_points",
+        "palm_points",
+        "palace_points",
+        "tile_points",
+        "merchandise"
+      ]
+    }
+  ],
+  "tiebreakers": [
+    {
+      "outcome": "shared"
+    }
+  ],
+  "tests": [
+    {
+      "values": {
+        "coins": 38,
+        "vizier_points": 25,
+        "elder_points": 8,
+        "djinn_points": 12,
+        "palm_points": 9,
+        "palace_points": 10,
+        "tile_points": 33,
+        "merchandise": 21
+      },
+      "total": 156
+    }
+  ],
+  "meta": {
+    "author": "Chris Graber",
+    "made_with": "AI (BGG Top 100 scoring pilot, score-sheet v0.53)",
+    "license": "CC0-1.0",
+    "updated": "2026-12-11",
+    "reviewed": false,
+    "notes": "Not checked at a real table yet. Made with AI from the rulebook; its worked examples add up.",
+    "source_url": "https://cdn.svc.asmodee.net/production-daysofwonder/uploads/2024/07/8401-FT-Rules-EN.pdf"
+  }
+}

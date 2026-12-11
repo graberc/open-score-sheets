@@ -32,11 +32,15 @@ def lookup(table, n):
 
 _OPS = {ast.Add: operator.add, ast.Sub: operator.sub, ast.Mult: operator.mul,
         ast.Div: operator.truediv, ast.FloorDiv: operator.floordiv, ast.USub: operator.neg}
-_FUNCS = {"floor": math.floor, "ceil": math.ceil, "max": max, "min": min}
+_FUNCS = {"floor": math.floor, "ceil": math.ceil, "max": max, "min": min,
+          "when": lambda cond, yes, no: yes if cond else no}
+_CMP = {ast.Eq: operator.eq, ast.NotEq: operator.ne, ast.Lt: operator.lt,
+        ast.LtE: operator.le, ast.Gt: operator.gt, ast.GtE: operator.ge}
 
 
 def formula(expr, names):
-    """Safely work out a small formula: numbers, block ids, + - * / ( ), floor/ceil/max/min."""
+    """Safely work out a small formula: numbers, block ids, + - * / ( ), comparisons
+    (== != < <= > >=), floor/ceil/max/min, and when(condition, then, otherwise)."""
     def ev(node):
         if isinstance(node, ast.Expression):
             return ev(node.body)
@@ -50,6 +54,8 @@ def formula(expr, names):
             return _OPS[type(node.op)](ev(node.left), ev(node.right))
         if isinstance(node, ast.UnaryOp) and type(node.op) in _OPS:
             return _OPS[type(node.op)](ev(node.operand))
+        if isinstance(node, ast.Compare) and len(node.ops) == 1 and type(node.ops[0]) in _CMP:
+            return 1 if _CMP[type(node.ops[0])](ev(node.left), ev(node.comparators[0])) else 0
         if isinstance(node, ast.Call) and isinstance(node.func, ast.Name) and node.func.id in _FUNCS:
             return _FUNCS[node.func.id](*[ev(a) for a in node.args])
         raise ValueError(f"formula has something not allowed: {ast.dump(node)[:60]}")

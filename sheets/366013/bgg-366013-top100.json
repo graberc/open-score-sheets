@@ -1,0 +1,76 @@
+{
+  "$schema": "https://raw.githubusercontent.com/graberc/open-score-sheets/main/schema/open-score-sheet-0.1.json",
+  "format": "open-score-sheet/0.1",
+  "id": "bgg-366013-top100",
+  "game": {
+    "name": "Heat: Pedal to the Metal",
+    "bgg_id": 366013,
+    "edition": "English base Heat Pedal to the Metal, single race, 2-6 human cars; Garage, Legends and championship points excluded"
+  },
+  "players": {
+    "min": 2,
+    "max": 6,
+    "scoring": "per_player"
+  },
+  "win": "highest",
+  "blocks": [
+    {
+      "id": "finish_round",
+      "label": "Round in which car finished",
+      "type": "points",
+      "min": 1,
+      "counts_toward_total": false
+    },
+    {
+      "id": "spaces_past_finish",
+      "label": "Spaces beyond finish line at round end",
+      "type": "points",
+      "min": 0
+    },
+    {
+      "id": "race_line_priority",
+      "label": "Lane priority (1 nearest Race Line, 0 other)",
+      "type": "points",
+      "min": 0,
+      "counts_toward_total": false
+    },
+    {
+      "id": "race_finished",
+      "label": "Car completed required laps",
+      "type": "check",
+      "value": 1,
+      "counts_toward_total": false
+    }
+  ],
+  "sections": [
+    {
+      "title": "Completed single race only",
+      "blocks": [
+        "finish_round",
+        "spaces_past_finish",
+        "race_line_priority",
+        "race_finished"
+      ]
+    }
+  ],
+  "tests": [
+    {
+      "values": {
+        "finish_round": 12,
+        "spaces_past_finish": 4,
+        "race_line_priority": 1,
+        "race_finished": true
+      },
+      "total": 4
+    }
+  ],
+  "meta": {
+    "author": "Chris Graber",
+    "made_with": "AI (BGG Top 100 scoring pilot, score-sheet v0.53)",
+    "license": "CC0-1.0",
+    "updated": "2026-12-11",
+    "reviewed": false,
+    "notes": "Not checked at a real table yet. Made with AI from the rulebook; its worked examples add up.",
+    "source_url": "https://ncdn0.daysofwonder.com/heat/en/img/ht_rules_EN.pdf"
+  }
+}

@@ -1,0 +1,155 @@
+{
+  "$schema": "https://raw.githubusercontent.com/graberc/open-score-sheets/main/schema/open-score-sheet-0.1.json",
+  "format": "open-score-sheet/0.1",
+  "id": "bgg-185343-top100",
+  "game": {
+    "name": "Anachrony",
+    "bgg_id": 185343,
+    "edition": "Anachrony Essential Edition English2021 base multiplayer2-4; no Chronobot/expansions/variants"
+  },
+  "players": {
+    "min": 2,
+    "max": 4,
+    "scoring": "per_player"
+  },
+  "win": "highest",
+  "blocks": [
+    {
+      "id": "building_vp",
+      "label": "Building VP (resolved effects included)",
+      "type": "points",
+      "min": 0
+    },
+    {
+      "id": "anomaly_vp",
+      "label": "Anomaly VP (signed penalty)",
+      "type": "points"
+    },
+    {
+      "id": "superproject_vp",
+      "label": "Superproject VP (resolved modifiers included)",
+      "type": "points",
+      "min": 0
+    },
+    {
+      "id": "time_vp",
+      "label": "Time Travel track VP",
+      "type": "points",
+      "min": 0
+    },
+    {
+      "id": "morale_vp",
+      "label": "Morale track VP (signed)",
+      "type": "points"
+    },
+    {
+      "id": "token_vp",
+      "label": "VP tokens (include Evacuation awards)",
+      "type": "points",
+      "min": 0
+    },
+    {
+      "id": "unpaid_warps",
+      "label": "Warp tiles STILL unpaid after Untangling",
+      "type": "count",
+      "value": -2,
+      "min": 0
+    },
+    {
+      "id": "conditions",
+      "label": "Endgame Conditions met (ties count fully)",
+      "type": "count",
+      "value": 3,
+      "min": 0,
+      "max": 5
+    },
+    {
+      "id": "breakthroughs",
+      "label": "Individual Breakthrough tiles",
+      "type": "points",
+      "min": 0
+    },
+    {
+      "id": "shape_sets",
+      "label": "Complete NONOVERLAPPING sets of3 DIFFERENT shapes",
+      "type": "count",
+      "value": 2,
+      "min": 0
+    },
+    {
+      "id": "water",
+      "label": "Water AFTER Untangling (tie)",
+      "type": "points",
+      "min": 0,
+      "counts_toward_total": false
+    },
+    {
+      "id": "resources",
+      "label": "Total Resources AFTER Untangling (tie)",
+      "type": "points",
+      "min": 0,
+      "counts_toward_total": false
+    }
+  ],
+  "sections": [
+    {
+      "title": "Final scoring after Untangling",
+      "blocks": [
+        "building_vp",
+        "anomaly_vp",
+        "superproject_vp",
+        "time_vp",
+        "morale_vp",
+        "token_vp",
+        "unpaid_warps",
+        "conditions",
+        "breakthroughs",
+        "shape_sets",
+        "water",
+        "resources"
+      ]
+    }
+  ],
+  "tiebreakers": [
+    {
+      "block": "water",
+      "order": "most"
+    },
+    {
+      "block": "resources",
+      "order": "most"
+    },
+    {
+      "outcome": "shared"
+    }
+  ],
+  "tests": [
+    {
+      "values": {
+        "building_vp": 16,
+        "anomaly_vp": -3,
+        "superproject_vp": 12,
+        "time_vp": 8,
+        "morale_vp": -2,
+        "token_vp": 25,
+        "unpaid_warps": 2,
+        "conditions": 3,
+        "breakthroughs": 7,
+        "shape_sets": 2,
+        "water": 5,
+        "resources": 6
+      },
+      "total": 72
+    }
+  ],
+  "meta": {
+    "author": "Chris Graber",
+    "made_with": "AI (BGG Top 100 scoring pilot, score-sheet v0.53)",
+    "license": "CC0-1.0",
+    "updated": "2026-12-11",
+    "reviewed": false,
+    "notes": "Not checked at a real table yet. Made with AI from the rulebook; its worked examples add up.",
+    "source_page": "PDF page 19, Ending the Game; Untangle; conditions; final scoring/tiebreak",
+    "source_url": "https://mindclashgames.com/wp-content/uploads/2021/02/Anachrony-Essential-Edition-Rulebook-Single-Pages-websafe.pdf"
+  }
+}

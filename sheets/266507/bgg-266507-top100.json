@@ -1,0 +1,137 @@
+{
+  "$schema": "https://raw.githubusercontent.com/graberc/open-score-sheets/main/schema/open-score-sheet-0.1.json",
+  "format": "open-score-sheet/0.1",
+  "id": "bgg-266507-top100",
+  "game": {
+    "name": "Clank! Legacy: Acquisitions Incorporated",
+    "bgg_id": 266507,
+    "edition": "ClankLegacy AcquisitionsIncorporated ORIGINAL UNMODIFIED printed single-game scoring only. No unlockedR22-R24 sticker/scenario/campaignfinal evaluation."
+  },
+  "players": {
+    "min": 2,
+    "max": 4,
+    "scoring": "per_player"
+  },
+  "win": "highest",
+  "blocks": [
+    {
+      "id": "base_scoring_confirmed",
+      "label": "Game ended; only unmodified printed scoring applies",
+      "type": "check",
+      "value": 1,
+      "counts_toward_total": false
+    },
+    {
+      "id": "terminal_state",
+      "label": "State code: 0 no artifact or KO in Danger / 1 HQ escape / 2 KO outside Danger",
+      "type": "points",
+      "min": 0,
+      "max": 2,
+      "counts_toward_total": false
+    },
+    {
+      "id": "artifact_vp",
+      "label": "Artifact value (tie)",
+      "type": "points",
+      "min": 0,
+      "counts_toward_total": false
+    },
+    {
+      "id": "card_vp",
+      "label": "VP on cards in deck +hand +discard",
+      "type": "points",
+      "min": -1000,
+      "counts_toward_total": false
+    },
+    {
+      "id": "other_token_vp",
+      "label": "Other tokens INCLUDING20VP Mug if earned",
+      "type": "points",
+      "min": 0,
+      "counts_toward_total": false
+    },
+    {
+      "id": "gold",
+      "label": "Gold accumulated",
+      "type": "points",
+      "min": 0,
+      "counts_toward_total": false
+    },
+    {
+      "id": "calc",
+      "label": "Score",
+      "type": "formula",
+      "expr": "when(terminal_state == 0, 0, (artifact_vp + card_vp + other_token_vp + gold))"
+    }
+  ],
+  "sections": [
+    {
+      "title": "Scoped game end",
+      "blocks": [
+        "base_scoring_confirmed",
+        "terminal_state",
+        "artifact_vp",
+        "card_vp",
+        "other_token_vp",
+        "gold"
+      ]
+    },
+    {
+      "title": "Calculated",
+      "blocks": [
+        "calc"
+      ]
+    }
+  ],
+  "tiebreakers": [
+    {
+      "block": "artifact_vp",
+      "order": "most"
+    }
+  ],
+  "tests": [
+    {
+      "values": {
+        "base_scoring_confirmed": true,
+        "terminal_state": 1,
+        "artifact_vp": 20,
+        "card_vp": 30,
+        "other_token_vp": 27,
+        "gold": 12
+      },
+      "total": 89
+    },
+    {
+      "values": {
+        "base_scoring_confirmed": true,
+        "terminal_state": 0,
+        "artifact_vp": 20,
+        "card_vp": 30,
+        "other_token_vp": 7,
+        "gold": 12
+      },
+      "total": 0
+    },
+    {
+      "values": {
+        "base_scoring_confirmed": true,
+        "terminal_state": 2,
+        "artifact_vp": 20,
+        "card_vp": 30,
+        "other_token_vp": 7,
+        "gold": 12
+      },
+      "total": 69
+    }
+  ],
+  "meta": {
+    "author": "Chris Graber",
+    "made_with": "AI (BGG Top 100 scoring pilot, score-sheet v0.53)",
+    "license": "CC0-1.0",
+    "updated": "2026-12-11",
+    "reviewed": false,
+    "notes": "Not checked at a real table yet. Made with AI from the rulebook; its worked examples add up.",
+    "source_page": "PDF page 12, Game End and Scoring",
+    "source_url": "https://d19y2ttatozxjp.cloudfront.net/pdfs/EN_CLANK_Legacy_Acq_Inc_Rulebook.pdf"
+  }
+}

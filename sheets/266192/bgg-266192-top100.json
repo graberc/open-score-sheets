@@ -1,0 +1,108 @@
+{
+  "$schema": "https://raw.githubusercontent.com/graberc/open-score-sheets/main/schema/open-score-sheet-0.1.json",
+  "format": "open-score-sheet/0.1",
+  "id": "bgg-266192-top100",
+  "game": {
+    "name": "Wingspan",
+    "bgg_id": 266192,
+    "edition": "2019 English base Wingspan, no expansions"
+  },
+  "players": {
+    "min": 2,
+    "max": 4,
+    "scoring": "per_player"
+  },
+  "win": "highest",
+  "blocks": [
+    {
+      "id": "bird_vp",
+      "label": "Face-up bird card VP",
+      "type": "points",
+      "min": 0
+    },
+    {
+      "id": "bonus_vp",
+      "label": "Bonus card VP",
+      "type": "points",
+      "min": 0
+    },
+    {
+      "id": "round_goal_vp",
+      "label": "End-of-round goal VP",
+      "type": "points",
+      "min": 0
+    },
+    {
+      "id": "eggs",
+      "label": "Eggs on bird cards",
+      "type": "points",
+      "min": 0
+    },
+    {
+      "id": "cached_food",
+      "label": "Food tokens cached on birds",
+      "type": "points",
+      "min": 0
+    },
+    {
+      "id": "tucked_cards",
+      "label": "Cards tucked under birds",
+      "type": "points",
+      "min": 0
+    },
+    {
+      "id": "unused_food",
+      "label": "Unused food tokens (tie-break)",
+      "type": "points",
+      "min": 0,
+      "counts_toward_total": false
+    }
+  ],
+  "sections": [
+    {
+      "title": "Final scoring",
+      "blocks": [
+        "bird_vp",
+        "bonus_vp",
+        "round_goal_vp",
+        "eggs",
+        "cached_food",
+        "tucked_cards",
+        "unused_food"
+      ]
+    }
+  ],
+  "tiebreakers": [
+    {
+      "block": "unused_food",
+      "order": "most"
+    },
+    {
+      "outcome": "shared"
+    }
+  ],
+  "tests": [
+    {
+      "values": {
+        "bird_vp": 32,
+        "bonus_vp": 12,
+        "round_goal_vp": 15,
+        "eggs": 18,
+        "cached_food": 5,
+        "tucked_cards": 9,
+        "unused_food": 3
+      },
+      "total": 91
+    }
+  ],
+  "meta": {
+    "author": "Chris Graber",
+    "made_with": "AI (BGG Top 100 scoring pilot, score-sheet v0.53)",
+    "license": "CC0-1.0",
+    "updated": "2026-12-11",
+    "reviewed": false,
+    "notes": "Not checked at a real table yet. Made with AI from the rulebook; its worked examples add up.",
+    "source_page": "PDF page 5, End of game",
+    "source_url": "https://aadl.org/files/catalog_guides/WS_Rulebook_r18_LR.pdf"
+  }
+}

@@ -1,0 +1,120 @@
+{
+  "$schema": "https://raw.githubusercontent.com/graberc/open-score-sheets/main/schema/open-score-sheet-0.1.json",
+  "format": "open-score-sheet/0.1",
+  "id": "bgg-251247-top100",
+  "game": {
+    "name": "Barrage",
+    "bgg_id": 251247,
+    "edition": "English core base Barrage, no expansions or solo"
+  },
+  "players": {
+    "min": 2,
+    "max": 4,
+    "scoring": "per_player"
+  },
+  "win": "highest",
+  "blocks": [
+    {
+      "id": "vp_before_final",
+      "label": "VP before final scoring",
+      "type": "points",
+      "min": 0
+    },
+    {
+      "id": "objective_award",
+      "label": "Final objective award VP",
+      "type": "points",
+      "min": 0
+    },
+    {
+      "id": "excavators",
+      "label": "Excavators in personal supply",
+      "type": "points",
+      "min": 0,
+      "counts_toward_total": false
+    },
+    {
+      "id": "mixers",
+      "label": "Concrete mixers in personal supply",
+      "type": "points",
+      "min": 0,
+      "counts_toward_total": false
+    },
+    {
+      "id": "credits",
+      "label": "Credits in personal supply",
+      "type": "points",
+      "min": 0,
+      "counts_toward_total": false
+    },
+    {
+      "id": "water_drops",
+      "label": "Water drops held by personal dams",
+      "type": "points",
+      "min": 0
+    },
+    {
+      "id": "last_round_energy",
+      "label": "Energy produced in round 5 (tie-break)",
+      "type": "points",
+      "min": 0,
+      "counts_toward_total": false
+    },
+    {
+      "id": "calc",
+      "label": "Points from Excavators in personal supply, Concrete mixers in personal supply...",
+      "type": "formula",
+      "expr": "floor((excavators + mixers + credits) / 5)"
+    }
+  ],
+  "sections": [
+    {
+      "title": "Final scoring",
+      "blocks": [
+        "vp_before_final",
+        "objective_award",
+        "excavators",
+        "mixers",
+        "credits",
+        "water_drops",
+        "last_round_energy"
+      ]
+    },
+    {
+      "title": "Calculated",
+      "blocks": [
+        "calc"
+      ]
+    }
+  ],
+  "tiebreakers": [
+    {
+      "block": "last_round_energy",
+      "order": "most"
+    }
+  ],
+  "tests": [
+    {
+      "values": {
+        "vp_before_final": 100,
+        "objective_award": 13,
+        "excavators": 6,
+        "mixers": 4,
+        "credits": 8,
+        "water_drops": 2,
+        "last_round_energy": 20
+      },
+      "total": 118
+    }
+  ],
+  "meta": {
+    "author": "Chris Graber",
+    "made_with": "AI (BGG Top 100 scoring pilot, score-sheet v0.53)",
+    "license": "CC0-1.0",
+    "updated": "2026-12-11",
+    "reviewed": false,
+    "notes": "Not checked at a real table yet. Made with AI from the rulebook; its worked examples add up.",
+    "source_page": "PDF page 21, End of game",
+    "source_url": "https://gamers-hq.de/media/pdf/de/55/c4/Barrage_Core_Rulebook_ENG_Low.pdf"
+  }
+}

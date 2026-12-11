@@ -1,0 +1,85 @@
+{
+  "$schema": "https://raw.githubusercontent.com/graberc/open-score-sheets/main/schema/open-score-sheet-0.1.json",
+  "format": "open-score-sheet/0.1",
+  "id": "bgg-337627-top100",
+  "game": {
+    "name": "Voidfall",
+    "bgg_id": 337627,
+    "edition": "Voidfall standard COMPETITIVE2-4player only after Cycle3 Evaluation. No tutorial, cooperative/solo or alternate scenario scoring."
+  },
+  "players": {
+    "min": 2,
+    "max": 4,
+    "scoring": "per_player"
+  },
+  "win": "highest",
+  "blocks": [
+    {
+      "id": "competitive_finished",
+      "label": "Standard competitive Cycle3 Evaluation fully resolved",
+      "type": "check",
+      "value": 1,
+      "counts_toward_total": false
+    },
+    {
+      "id": "influence",
+      "label": "Final Influence dial AFTER all Cycle3 scoring",
+      "type": "points",
+      "min": 0
+    },
+    {
+      "id": "corruption",
+      "label": "Corruption tokens on House mat AND controlled sectors (tie)",
+      "type": "points",
+      "min": 0,
+      "counts_toward_total": false
+    }
+  ],
+  "sections": [
+    {
+      "title": "Scoped game end",
+      "blocks": [
+        "competitive_finished",
+        "influence",
+        "corruption"
+      ]
+    }
+  ],
+  "tiebreakers": [
+    {
+      "block": "corruption",
+      "order": "least"
+    },
+    {
+      "outcome": "shared"
+    }
+  ],
+  "tests": [
+    {
+      "values": {
+        "competitive_finished": true,
+        "influence": 150,
+        "corruption": 3
+      },
+      "total": 150
+    },
+    {
+      "values": {
+        "competitive_finished": true,
+        "influence": 0,
+        "corruption": 3
+      },
+      "total": 0
+    }
+  ],
+  "meta": {
+    "author": "Chris Graber",
+    "made_with": "AI (BGG Top 100 scoring pilot, score-sheet v0.53)",
+    "license": "CC0-1.0",
+    "updated": "2026-12-11",
+    "reviewed": false,
+    "notes": "Not checked at a real table yet. Made with AI from the rulebook; its worked examples add up.",
+    "source_page": "PDF page 16, Game End and Scoring",
+    "source_url": "https://mindclashgames.com/wp-content/uploads/2023/03/VOIDFALL-Rulebook-websafe.pdf"
+  }
+}

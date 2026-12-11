@@ -1,0 +1,143 @@
+{
+  "$schema": "https://raw.githubusercontent.com/graberc/open-score-sheets/main/schema/open-score-sheet-0.1.json",
+  "format": "open-score-sheet/0.1",
+  "id": "bgg-173346-top100",
+  "game": {
+    "name": "7 Wonders Duel",
+    "bgg_id": 173346,
+    "edition": "English base game only: civilian scoring after AgeIII, explicitly excludes military/science supremacy wins"
+  },
+  "players": {
+    "min": 2,
+    "max": 2,
+    "scoring": "per_player"
+  },
+  "win": "highest",
+  "blocks": [
+    {
+      "id": "civilian_scoring_applicable",
+      "label": "Age III ended with no supremacy winner",
+      "type": "check",
+      "value": 1,
+      "counts_toward_total": false
+    },
+    {
+      "id": "military_vp",
+      "label": "Military VP",
+      "type": "points",
+      "min": 0,
+      "max": 10
+    },
+    {
+      "id": "blue_vp",
+      "label": "Blue civilian building VP (also tie-break)",
+      "type": "points",
+      "min": 0
+    },
+    {
+      "id": "green_vp",
+      "label": "Green building VP",
+      "type": "points",
+      "min": 0
+    },
+    {
+      "id": "yellow_vp",
+      "label": "Yellow building VP",
+      "type": "points",
+      "min": 0
+    },
+    {
+      "id": "purple_vp",
+      "label": "Purple guild VP",
+      "type": "points",
+      "min": 0
+    },
+    {
+      "id": "wonder_vp",
+      "label": "Wonder VP",
+      "type": "points",
+      "min": 0
+    },
+    {
+      "id": "progress_vp",
+      "label": "Progress token VP",
+      "type": "points",
+      "min": 0
+    },
+    {
+      "id": "coins",
+      "label": "Remaining coins",
+      "type": "points",
+      "min": 0,
+      "counts_toward_total": false
+    },
+    {
+      "id": "calc",
+      "label": "Points from Remaining coins",
+      "type": "formula",
+      "expr": "floor(coins / 3)"
+    }
+  ],
+  "sections": [
+    {
+      "title": "Scoring eligibility",
+      "blocks": [
+        "civilian_scoring_applicable"
+      ]
+    },
+    {
+      "title": "Scoring",
+      "blocks": [
+        "military_vp",
+        "blue_vp",
+        "green_vp",
+        "yellow_vp",
+        "purple_vp",
+        "wonder_vp",
+        "progress_vp",
+        "coins"
+      ]
+    },
+    {
+      "title": "Calculated",
+      "blocks": [
+        "calc"
+      ]
+    }
+  ],
+  "tiebreakers": [
+    {
+      "block": "blue_vp",
+      "order": "most"
+    },
+    {
+      "outcome": "shared"
+    }
+  ],
+  "tests": [
+    {
+      "values": {
+        "military_vp": 5,
+        "blue_vp": 18,
+        "green_vp": 6,
+        "yellow_vp": 3,
+        "purple_vp": 8,
+        "wonder_vp": 12,
+        "progress_vp": 7,
+        "coins": 8,
+        "civilian_scoring_applicable": true
+      },
+      "total": 61
+    }
+  ],
+  "meta": {
+    "author": "Chris Graber",
+    "made_with": "AI (BGG Top 100 scoring pilot, score-sheet v0.53)",
+    "license": "CC0-1.0",
+    "updated": "2026-12-11",
+    "reviewed": false,
+    "notes": "Not checked at a real table yet. Made with AI from the rulebook; its worked examples add up.",
+    "source_page": "PDF page 13, Game end and scoring",
+    "source_url": "https://cdn.svc.asmodee.net/production-rprod/storage/downloads/games/7wonders-duel/en/7du-rules-us-15990558193s5I6.pdf"
+  }
+}

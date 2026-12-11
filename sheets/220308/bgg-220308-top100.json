@@ -1,0 +1,121 @@
+{
+  "$schema": "https://raw.githubusercontent.com/graberc/open-score-sheets/main/schema/open-score-sheet-0.1.json",
+  "format": "open-score-sheet/0.1",
+  "id": "bgg-220308-top100",
+  "game": {
+    "name": "Gaia Project",
+    "bgg_id": 220308,
+    "edition": "English base game, 2017 Feuerland rulebook; multiplayer only"
+  },
+  "players": {
+    "min": 2,
+    "max": 4,
+    "scoring": "per_player"
+  },
+  "win": "highest",
+  "blocks": [
+    {
+      "id": "vp_before_final",
+      "label": "VP before final scoring",
+      "type": "points",
+      "min": 0
+    },
+    {
+      "id": "end_tile_one_vp",
+      "label": "Final scoring tile 1 VP",
+      "type": "points",
+      "min": 0,
+      "max": 18
+    },
+    {
+      "id": "end_tile_two_vp",
+      "label": "Final scoring tile 2 VP",
+      "type": "points",
+      "min": 0,
+      "max": 18
+    },
+    {
+      "id": "research_vp",
+      "label": "Research scoring VP",
+      "type": "points",
+      "min": 0,
+      "max": 72
+    },
+    {
+      "id": "credits",
+      "label": "Remaining credits",
+      "type": "points",
+      "min": 0,
+      "counts_toward_total": false
+    },
+    {
+      "id": "knowledge",
+      "label": "Remaining knowledge",
+      "type": "points",
+      "min": 0,
+      "counts_toward_total": false
+    },
+    {
+      "id": "ore",
+      "label": "Remaining ore",
+      "type": "points",
+      "min": 0,
+      "counts_toward_total": false
+    },
+    {
+      "id": "calc",
+      "label": "Points from Remaining credits, Remaining knowledge, Remaining ore",
+      "type": "formula",
+      "expr": "floor((credits + knowledge + ore) / 3)"
+    }
+  ],
+  "sections": [
+    {
+      "title": "Scoring",
+      "blocks": [
+        "vp_before_final",
+        "end_tile_one_vp",
+        "end_tile_two_vp",
+        "research_vp",
+        "credits",
+        "knowledge",
+        "ore"
+      ]
+    },
+    {
+      "title": "Calculated",
+      "blocks": [
+        "calc"
+      ]
+    }
+  ],
+  "tiebreakers": [
+    {
+      "outcome": "shared"
+    }
+  ],
+  "tests": [
+    {
+      "values": {
+        "vp_before_final": 90,
+        "end_tile_one_vp": 15,
+        "end_tile_two_vp": 6,
+        "research_vp": 28,
+        "credits": 4,
+        "knowledge": 3,
+        "ore": 1
+      },
+      "total": 141
+    }
+  ],
+  "meta": {
+    "author": "Chris Graber",
+    "made_with": "AI (BGG Top 100 scoring pilot, score-sheet v0.53)",
+    "license": "CC0-1.0",
+    "updated": "2026-12-11",
+    "reviewed": false,
+    "notes": "Not checked at a real table yet. Made with AI from the rulebook; its worked examples add up.",
+    "source_page": "PDF page 18, Game end and scoring",
+    "source_url": "https://www.feuerland-spiele.de/fileadmin/game/Gaia_Project/GAIA_PROJECT_EN_rules_Web.pdf"
+  }
+}

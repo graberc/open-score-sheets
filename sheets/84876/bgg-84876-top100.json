@@ -1,0 +1,129 @@
+{
+  "$schema": "https://raw.githubusercontent.com/graberc/open-score-sheets/main/schema/open-score-sheet-0.1.json",
+  "format": "open-score-sheet/0.1",
+  "id": "bgg-84876-top100",
+  "game": {
+    "name": "The Castles of Burgundy",
+    "bgg_id": 84876,
+    "edition": "Original alea/Ravensburger English base edition, not2019orSpecialEdition"
+  },
+  "players": {
+    "min": 2,
+    "max": 4,
+    "scoring": "per_player"
+  },
+  "win": "highest",
+  "blocks": [
+    {
+      "id": "vp_before_final",
+      "label": "VP accumulated during game",
+      "type": "points",
+      "min": 0
+    },
+    {
+      "id": "unsold_goods",
+      "label": "Unsold goods tiles",
+      "type": "points",
+      "min": 0
+    },
+    {
+      "id": "silverlings",
+      "label": "Remaining Silverlings",
+      "type": "points",
+      "min": 0
+    },
+    {
+      "id": "workers",
+      "label": "Remaining worker tiles",
+      "type": "points",
+      "min": 0,
+      "counts_toward_total": false
+    },
+    {
+      "id": "yellow_tile_vp",
+      "label": "VP-bearing yellow tiles subtotal",
+      "type": "points",
+      "min": 0
+    },
+    {
+      "id": "empty_spaces",
+      "label": "Empty estate spaces",
+      "type": "points",
+      "min": 0,
+      "counts_toward_total": false
+    },
+    {
+      "id": "turn_order_position",
+      "label": "Final turn order position",
+      "type": "points",
+      "min": 1,
+      "max": 4,
+      "counts_toward_total": false
+    },
+    {
+      "id": "calc",
+      "label": "Points from Remaining worker tiles",
+      "type": "formula",
+      "expr": "floor(workers / 2)"
+    }
+  ],
+  "sections": [
+    {
+      "title": "Scoring",
+      "blocks": [
+        "vp_before_final",
+        "unsold_goods",
+        "silverlings",
+        "workers",
+        "yellow_tile_vp"
+      ]
+    },
+    {
+      "title": "Tie-breaks",
+      "blocks": [
+        "empty_spaces",
+        "turn_order_position"
+      ]
+    },
+    {
+      "title": "Calculated",
+      "blocks": [
+        "calc"
+      ]
+    }
+  ],
+  "tiebreakers": [
+    {
+      "block": "empty_spaces",
+      "order": "least"
+    },
+    {
+      "block": "turn_order_position",
+      "order": "most"
+    }
+  ],
+  "tests": [
+    {
+      "values": {
+        "vp_before_final": 172,
+        "unsold_goods": 3,
+        "silverlings": 4,
+        "workers": 5,
+        "yellow_tile_vp": 18,
+        "empty_spaces": 6,
+        "turn_order_position": 3
+      },
+      "total": 199
+    }
+  ],
+  "meta": {
+    "author": "Chris Graber",
+    "made_with": "AI (BGG Top 100 scoring pilot, score-sheet v0.53)",
+    "license": "CC0-1.0",
+    "updated": "2026-12-11",
+    "reviewed": false,
+    "notes": "Not checked at a real table yet. Made with AI from the rulebook; its worked examples add up.",
+    "source_page": "PDF page 9, Game end and scoring",
+    "source_url": "https://cdn.1j1ju.com/medias/04/f5/f9-the-castles-of-burgundy-rulebook.pdf"
+  }
+}

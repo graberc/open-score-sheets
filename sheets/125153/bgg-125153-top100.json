@@ -1,0 +1,150 @@
+{
+  "$schema": "https://raw.githubusercontent.com/graberc/open-score-sheets/main/schema/open-score-sheet-0.1.json",
+  "format": "open-score-sheet/0.1",
+  "id": "bgg-125153-top100",
+  "game": {
+    "name": "The Gallerist",
+    "bgg_id": 125153,
+    "edition": "The Gallerist English multiplayer base2-4, Tabletopia hosted20page manual, no solo or expansions"
+  },
+  "players": {
+    "min": 2,
+    "max": 4,
+    "scoring": "per_player"
+  },
+  "win": "highest",
+  "blocks": [
+    {
+      "id": "cash",
+      "label": "Money held before endgame",
+      "type": "points",
+      "min": 0
+    },
+    {
+      "id": "market_money",
+      "label": "International Market majority money",
+      "type": "points",
+      "min": 0
+    },
+    {
+      "id": "reputation_money",
+      "label": "Reputation tile money",
+      "type": "points",
+      "min": 0
+    },
+    {
+      "id": "exhibition_money",
+      "label": "Exhibition artwork sales value",
+      "type": "points",
+      "min": 0
+    },
+    {
+      "id": "auction_money",
+      "label": "Renowned auction artwork value",
+      "type": "points",
+      "min": 0
+    },
+    {
+      "id": "curator_money",
+      "label": "Curator collection money",
+      "type": "points",
+      "min": 0
+    },
+    {
+      "id": "dealer_money",
+      "label": "Art Dealer collection money",
+      "type": "points",
+      "min": 0
+    },
+    {
+      "id": "influence_money",
+      "label": "Final Influence-track money",
+      "type": "points",
+      "min": 0
+    },
+    {
+      "id": "art_acquired",
+      "label": "Art acquired: exhibited and sold (tie)",
+      "type": "points",
+      "min": 0,
+      "counts_toward_total": false
+    },
+    {
+      "id": "gallery_visitors",
+      "label": "Visitors in Gallery (tie; not Lobby)",
+      "type": "points",
+      "min": 0,
+      "counts_toward_total": false
+    },
+    {
+      "id": "assistants_in_play",
+      "label": "Assistants in play (tie)",
+      "type": "points",
+      "min": 0,
+      "counts_toward_total": false
+    }
+  ],
+  "sections": [
+    {
+      "title": "Endgame money awards",
+      "blocks": [
+        "cash",
+        "market_money",
+        "reputation_money",
+        "exhibition_money",
+        "auction_money",
+        "curator_money",
+        "dealer_money",
+        "influence_money",
+        "art_acquired",
+        "gallery_visitors",
+        "assistants_in_play"
+      ]
+    }
+  ],
+  "tiebreakers": [
+    {
+      "block": "art_acquired",
+      "order": "most"
+    },
+    {
+      "block": "gallery_visitors",
+      "order": "most"
+    },
+    {
+      "block": "assistants_in_play",
+      "order": "most"
+    },
+    {
+      "outcome": "shared"
+    }
+  ],
+  "tests": [
+    {
+      "values": {
+        "cash": 85,
+        "market_money": 12,
+        "reputation_money": 9,
+        "exhibition_money": 42,
+        "auction_money": 14,
+        "curator_money": 10,
+        "dealer_money": 15,
+        "influence_money": 12,
+        "art_acquired": 6,
+        "gallery_visitors": 4,
+        "assistants_in_play": 7
+      },
+      "total": 199
+    }
+  ],
+  "meta": {
+    "author": "Chris Graber",
+    "made_with": "AI (BGG Top 100 scoring pilot, score-sheet v0.53)",
+    "license": "CC0-1.0",
+    "updated": "2026-12-11",
+    "reviewed": false,
+    "notes": "Not checked at a real table yet. Made with AI from the rulebook; its worked examples add up.",
+    "source_page": "PDF page 15, Endgame Scoring pp15-16",
+    "source_url": "https://c.tabletopia.com/games/the-gallerist/rules/the-gallerist-rulebook-05-11/en"
+  }
+}

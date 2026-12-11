@@ -1,0 +1,183 @@
+{
+  "$schema": "https://raw.githubusercontent.com/graberc/open-score-sheets/main/schema/open-score-sheet-0.1.json",
+  "format": "open-score-sheet/0.1",
+  "id": "bgg-184267-top100",
+  "game": {
+    "name": "On Mars",
+    "bgg_id": 184267,
+    "edition": "On Mars English24page FINAL manual multiplayer2-4 base, mirrorGamersHQ; no solo/AlienInvasion/variants"
+  },
+  "players": {
+    "min": 2,
+    "max": 4,
+    "scoring": "per_player"
+  },
+  "win": "highest",
+  "blocks": [
+    {
+      "id": "track_op",
+      "label": "OP track before final scoring",
+      "type": "points",
+      "min": 0
+    },
+    {
+      "id": "progress",
+      "label": "Progress cubes IN Progress area (0-5)",
+      "type": "points",
+      "min": 0,
+      "max": 5,
+      "counts_toward_total": false
+    },
+    {
+      "id": "ships",
+      "label": "Ships in HANGAR",
+      "type": "count",
+      "value": 3,
+      "min": 0
+    },
+    {
+      "id": "colonist_op",
+      "label": "Living Quarters OP AFTER returning eligible Colonists",
+      "type": "points",
+      "min": 0
+    },
+    {
+      "id": "tech_op",
+      "label": "Tech tile column OP sum",
+      "type": "points",
+      "min": 0
+    },
+    {
+      "id": "built_one",
+      "label": "BUILT level1 Blueprints",
+      "type": "count",
+      "value": 3,
+      "min": 0
+    },
+    {
+      "id": "built_three",
+      "label": "BUILT level3 Blueprints",
+      "type": "count",
+      "value": 5,
+      "min": 0
+    },
+    {
+      "id": "unbuilt_one",
+      "label": "UNBUILT level1 Blueprints",
+      "type": "count",
+      "value": -3,
+      "min": 0
+    },
+    {
+      "id": "unbuilt_three",
+      "label": "UNBUILT level3 Blueprints",
+      "type": "count",
+      "value": -5,
+      "min": 0
+    },
+    {
+      "id": "scientist_op",
+      "label": "Scientist OP (all matching Advanced Buildings on Mars)",
+      "type": "points",
+      "min": 0
+    },
+    {
+      "id": "contracts_op",
+      "label": "Earth Contract net OP (signed, after final transfers)",
+      "type": "points"
+    },
+    {
+      "id": "crystals",
+      "label": "Crystals remaining AFTER final transfers (tie)",
+      "type": "points",
+      "min": 0,
+      "counts_toward_total": false
+    },
+    {
+      "id": "advanced_buildings",
+      "label": "Your Advanced Buildings on Mars (tie)",
+      "type": "points",
+      "min": 0,
+      "counts_toward_total": false
+    },
+    {
+      "id": "calc",
+      "label": "Points from Progress cubes IN Progress area (0-5)",
+      "type": "formula",
+      "expr": "when(progress == 0, 0, when(progress == 1, 1, when(progress == 2, 2, when(progress == 3, 4, when(progress == 4, 7, when(progress == 5, 11, 0))))))"
+    }
+  ],
+  "sections": [
+    {
+      "title": "Final Opportunity Points",
+      "blocks": [
+        "track_op",
+        "progress",
+        "ships",
+        "colonist_op",
+        "tech_op",
+        "built_one",
+        "built_three",
+        "unbuilt_one",
+        "unbuilt_three",
+        "scientist_op",
+        "contracts_op",
+        "crystals",
+        "advanced_buildings"
+      ]
+    },
+    {
+      "title": "Calculated",
+      "blocks": [
+        "calc"
+      ]
+    }
+  ],
+  "tiebreakers": [
+    {
+      "block": "crystals",
+      "order": "most"
+    },
+    {
+      "block": "advanced_buildings",
+      "order": "most"
+    },
+    {
+      "block": "progress",
+      "order": "most"
+    },
+    {
+      "outcome": "shared"
+    }
+  ],
+  "tests": [
+    {
+      "values": {
+        "track_op": 60,
+        "progress": 3,
+        "ships": 2,
+        "colonist_op": 10,
+        "tech_op": 18,
+        "built_one": 2,
+        "built_three": 1,
+        "unbuilt_one": 1,
+        "unbuilt_three": 0,
+        "scientist_op": 6,
+        "contracts_op": -4,
+        "crystals": 5,
+        "advanced_buildings": 3
+      },
+      "total": 108
+    }
+  ],
+  "meta": {
+    "author": "Chris Graber",
+    "made_with": "AI (BGG Top 100 scoring pilot, score-sheet v0.53)",
+    "license": "CC0-1.0",
+    "updated": "2026-12-11",
+    "reviewed": false,
+    "notes": "Not checked at a real table yet. Made with AI from the rulebook; its worked examples add up.",
+    "source_page": "PDF page 21, End of the Game seven categories and ordered tiebreaks",
+    "source_url": "https://gamers-hq.de/media/pdf/61/5a/b8/On_Mars_-_English_Rulebook_FINAL.pdf"
+  }
+}

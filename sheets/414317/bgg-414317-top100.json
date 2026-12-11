@@ -1,0 +1,108 @@
+{
+  "$schema": "https://raw.githubusercontent.com/graberc/open-score-sheets/main/schema/open-score-sheet-0.1.json",
+  "format": "open-score-sheet/0.1",
+  "id": "bgg-414317-top100",
+  "game": {
+    "name": "Harmonies",
+    "bgg_id": 414317,
+    "edition": "English Libellud base multiplayer, either personal-board side; no Nature Spirits"
+  },
+  "players": {
+    "min": 2,
+    "max": 4,
+    "scoring": "per_player"
+  },
+  "win": "highest",
+  "blocks": [
+    {
+      "id": "trees_vp",
+      "label": "Trees VP",
+      "type": "points",
+      "min": 0
+    },
+    {
+      "id": "mountains_vp",
+      "label": "Mountains VP",
+      "type": "points",
+      "min": 0
+    },
+    {
+      "id": "fields_vp",
+      "label": "Fields VP",
+      "type": "points",
+      "min": 0
+    },
+    {
+      "id": "buildings_vp",
+      "label": "Buildings VP",
+      "type": "points",
+      "min": 0
+    },
+    {
+      "id": "water_vp",
+      "label": "Water VP (chosen board side)",
+      "type": "points",
+      "min": 0
+    },
+    {
+      "id": "animal_cards_vp",
+      "label": "Animal cards VP",
+      "type": "points",
+      "min": 0
+    },
+    {
+      "id": "placed_animal_cubes",
+      "label": "Animal cubes placed (tie-break)",
+      "type": "points",
+      "min": 0,
+      "counts_toward_total": false
+    }
+  ],
+  "sections": [
+    {
+      "title": "Final scoring",
+      "blocks": [
+        "trees_vp",
+        "mountains_vp",
+        "fields_vp",
+        "buildings_vp",
+        "water_vp",
+        "animal_cards_vp",
+        "placed_animal_cubes"
+      ]
+    }
+  ],
+  "tiebreakers": [
+    {
+      "block": "placed_animal_cubes",
+      "order": "most"
+    },
+    {
+      "outcome": "shared"
+    }
+  ],
+  "tests": [
+    {
+      "values": {
+        "trees_vp": 10,
+        "mountains_vp": 10,
+        "fields_vp": 10,
+        "buildings_vp": 10,
+        "water_vp": 13,
+        "animal_cards_vp": 63,
+        "placed_animal_cubes": 12
+      },
+      "total": 116
+    }
+  ],
+  "meta": {
+    "author": "Chris Graber",
+    "made_with": "AI (BGG Top 100 scoring pilot, score-sheet v0.53)",
+    "license": "CC0-1.0",
+    "updated": "2026-12-11",
+    "reviewed": false,
+    "notes": "Not checked at a real table yet. Made with AI from the rulebook; its worked examples add up.",
+    "source_page": "PDF page 4, End of game",
+    "source_url": "https://cdn.svc.asmodee.net/production-libellud/uploads/2024/12/HARMONIES_Rules_EN.pdf"
+  }
+}

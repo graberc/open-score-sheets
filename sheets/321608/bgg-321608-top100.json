@@ -1,0 +1,303 @@
+{
+  "$schema": "https://raw.githubusercontent.com/graberc/open-score-sheets/main/schema/open-score-sheet-0.1.json",
+  "format": "open-score-sheet/0.1",
+  "id": "bgg-321608-top100",
+  "game": {
+    "name": "Hegemony: Lead Your Class to Victory",
+    "bgg_id": 321608,
+    "edition": "Hegemony English base v1.2 standard4-player round5 final scoring, no variants/expansion agendas."
+  },
+  "players": {
+    "min": 4,
+    "max": 4,
+    "scoring": "per_player"
+  },
+  "win": "highest",
+  "blocks": [
+    {
+      "id": "round5_finished",
+      "label": "Round5 Scoring Phase done; final loan step resolved",
+      "type": "check",
+      "value": 1,
+      "counts_toward_total": false
+    },
+    {
+      "id": "role",
+      "label": "Role code: 1 Working / 2 Middle / 3 Capitalist / 4 State",
+      "type": "points",
+      "min": 1,
+      "max": 4,
+      "counts_toward_total": false
+    },
+    {
+      "id": "track_vp",
+      "label": "VP track BEFORE final loans and end bonuses",
+      "type": "points",
+      "min": -1000
+    },
+    {
+      "id": "matching_policies",
+      "label": "Policies1-5 matching your section/State agenda (tie)",
+      "type": "points",
+      "min": 0,
+      "max": 5,
+      "counts_toward_total": false
+    },
+    {
+      "id": "cash",
+      "label": "Cash AFTER loan payments (State: Treasury)",
+      "type": "points",
+      "min": 0,
+      "counts_toward_total": false
+    },
+    {
+      "id": "food",
+      "label": "Food in eligible scoring storage",
+      "type": "points",
+      "min": 0,
+      "counts_toward_total": false
+    },
+    {
+      "id": "luxury",
+      "label": "Luxury in eligible scoring storage",
+      "type": "points",
+      "min": 0,
+      "counts_toward_total": false
+    },
+    {
+      "id": "health",
+      "label": "Health in eligible scoring storage",
+      "type": "points",
+      "min": 0,
+      "counts_toward_total": false
+    },
+    {
+      "id": "education",
+      "label": "Education in eligible scoring storage",
+      "type": "points",
+      "min": 0,
+      "counts_toward_total": false
+    },
+    {
+      "id": "media",
+      "label": "State Media Influence in storage; other roles0",
+      "type": "points",
+      "min": 0,
+      "counts_toward_total": false
+    },
+    {
+      "id": "loans",
+      "label": "Capitalist outstanding Loans; other roles0",
+      "type": "points",
+      "min": 0,
+      "counts_toward_total": false
+    },
+    {
+      "id": "unpaid_fives",
+      "label": "Non-Capitalist: unpaid final loan amount /5; Capitalist0",
+      "type": "points",
+      "min": 0,
+      "counts_toward_total": false
+    },
+    {
+      "id": "state_priority",
+      "label": "Tie:1ifState,0otherwise",
+      "type": "points",
+      "min": 0,
+      "max": 1,
+      "counts_toward_total": false
+    },
+    {
+      "id": "voting_cubes",
+      "label": "Voting cubes (tie)",
+      "type": "points",
+      "min": 0,
+      "counts_toward_total": false
+    },
+    {
+      "id": "calc_1",
+      "label": "Points from Role code: 1 Working / 2 Middle / 3 Capitalist / 4 State, Policie...",
+      "type": "formula",
+      "expr": "when(role == 4, 0, when(role == 2, when(matching_policies == 0, 0, when(matching_policies == 1, 1, when(matching_policies == 2, 3, when(matching_policies == 3, 6, when(matching_policies == 4, 10, 15))))), when(matching_policies == 0, 0, when(matching_policies == 1, 1, when(matching_policies == 2, 4, when(matching_policies == 3, 8, when(matching_policies == 4, 12, 18)))))))"
+    },
+    {
+      "id": "calc_2",
+      "label": "Points from Role code: 1 Working / 2 Middle / 3 Capitalist / 4 State, Cash AF...",
+      "type": "formula",
+      "expr": "when(role == 1, when(floor(cash / 10) == 0, 0, when(floor(cash / 10) == 1, 1, when(floor(cash / 10) == 2, 2, when(floor(cash / 10) == 3, 3, when(floor(cash / 10) == 4, 4, when(floor(cash / 10) == 5, 5, when(floor(cash / 10) == 6, 6, when(floor(cash / 10) == 7, 7, when(floor(cash / 10) == 8, 8, when(floor(cash / 10) == 9, 9, when(floor(cash / 10) == 10, 10, when(floor(cash / 10) == 11, 11, when(floor(cash / 10) == 12, 12, when(floor(cash / 10) == 13, 13, when(floor(cash / 10) == 14, 14, 15))))))))))))))), when(role == 2, floor(cash / 15), when(role == 4, floor(cash / 30), 0)))"
+    },
+    {
+      "id": "calc_3",
+      "label": "Points from Role code: 1 Working / 2 Middle / 3 Capitalist / 4 State, Food in...",
+      "type": "formula",
+      "expr": "when(role == 1, 0, (floor(food / 2) + floor(luxury / 3) + floor(health / 3) + floor(education / 3)))"
+    },
+    {
+      "id": "calc_4",
+      "label": "Points from Role code: 1 Working / 2 Middle / 3 Capitalist / 4 State, State M...",
+      "type": "formula",
+      "expr": "when(role == 4, floor(media / 3), 0)"
+    },
+    {
+      "id": "calc_5",
+      "label": "Points from Role code: 1 Working / 2 Middle / 3 Capitalist / 4 State, Capital...",
+      "type": "formula",
+      "expr": "when(role == 3, (loans * -5), (unpaid_fives * -1))"
+    }
+  ],
+  "sections": [
+    {
+      "title": "Round5 final scoring",
+      "blocks": [
+        "round5_finished",
+        "role",
+        "track_vp",
+        "matching_policies",
+        "cash",
+        "food",
+        "luxury",
+        "health",
+        "education",
+        "media",
+        "loans",
+        "unpaid_fives",
+        "state_priority",
+        "voting_cubes"
+      ]
+    },
+    {
+      "title": "Calculated",
+      "blocks": [
+        "calc_1",
+        "calc_2",
+        "calc_3",
+        "calc_4",
+        "calc_5"
+      ]
+    }
+  ],
+  "tiebreakers": [
+    {
+      "block": "matching_policies",
+      "order": "most"
+    },
+    {
+      "block": "state_priority",
+      "order": "most"
+    },
+    {
+      "block": "voting_cubes",
+      "order": "most"
+    },
+    {
+      "outcome": "shared"
+    }
+  ],
+  "tests": [
+    {
+      "values": {
+        "round5_finished": true,
+        "role": 1,
+        "track_vp": 100,
+        "matching_policies": 3,
+        "cash": 3,
+        "food": 0,
+        "luxury": 0,
+        "health": 0,
+        "education": 0,
+        "media": 0,
+        "loans": 0,
+        "unpaid_fives": 4,
+        "state_priority": 0,
+        "voting_cubes": 2
+      },
+      "total": 104
+    },
+    {
+      "values": {
+        "round5_finished": true,
+        "role": 1,
+        "track_vp": 100,
+        "matching_policies": 3,
+        "cash": 200,
+        "food": 0,
+        "luxury": 0,
+        "health": 0,
+        "education": 0,
+        "media": 0,
+        "loans": 0,
+        "unpaid_fives": 0,
+        "state_priority": 0,
+        "voting_cubes": 2
+      },
+      "total": 123
+    },
+    {
+      "values": {
+        "round5_finished": true,
+        "role": 3,
+        "track_vp": 100,
+        "matching_policies": 3,
+        "cash": 0,
+        "food": 5,
+        "luxury": 7,
+        "health": 4,
+        "education": 2,
+        "media": 0,
+        "loans": 1,
+        "unpaid_fives": 0,
+        "state_priority": 0,
+        "voting_cubes": 2
+      },
+      "total": 108
+    },
+    {
+      "values": {
+        "round5_finished": true,
+        "role": 2,
+        "track_vp": 100,
+        "matching_policies": 3,
+        "cash": 31,
+        "food": 5,
+        "luxury": 7,
+        "health": 4,
+        "education": 2,
+        "media": 0,
+        "loans": 0,
+        "unpaid_fives": 0,
+        "state_priority": 0,
+        "voting_cubes": 2
+      },
+      "total": 113
+    },
+    {
+      "values": {
+        "round5_finished": true,
+        "role": 4,
+        "track_vp": 100,
+        "matching_policies": 3,
+        "cash": 61,
+        "food": 5,
+        "luxury": 7,
+        "health": 4,
+        "education": 2,
+        "media": 7,
+        "loans": 0,
+        "unpaid_fives": 0,
+        "state_priority": 1,
+        "voting_cubes": 2
+      },
+      "total": 109
+    }
+  ],
+  "meta": {
+    "author": "Chris Graber",
+    "made_with": "AI (BGG Top 100 scoring pilot, score-sheet v0.53)",
+    "license": "CC0-1.0",
+    "updated": "2026-12-11",
+    "reviewed": false,
+    "notes": "Not checked at a real table yet. Made with AI from the rulebook; its worked examples add up.",
+    "source_page": "PDF page 13, GameEnd; Workingp17 Capitalistp21 Middlep25 Statep29",
+    "source_url": "https://hegemonicproject.com/wp-content/uploads/2023/04/Hegemony-English-Rulebook-v1.2.pdf"
+  }
+}

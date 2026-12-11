@@ -52,7 +52,7 @@ Most board games score with a mix of these. Each block is one row on the sheet.
 | `majority` | How many | Your place against the other players, from `places` | Most forests: 1st 5, 2nd 2 |
 | `check` | Yes or no | `value` if yes | Longest road: 2 |
 | `per_round` | A number each round | The sum | Rounds 1 to 4 |
-| `formula` | (uses other rows) | A small formula in `expr` | `floor(coins / 3)` |
+| `formula` | (uses other rows) | A small formula in `expr` | `floor(coins / 3)`, `when(knocked_out == 1, 0, gold)` |
 
 A block with `"counts_toward_total": false` is only used to break ties (for example "unused food").
 Past the end of a `table`, the last value repeats.
@@ -62,6 +62,15 @@ Game-level settings:
 - `tiebreakers`: blocks to compare in order (`most` or `least`), then an `outcome` (`shared`, `replay`, `first_player_loses`).
 - `players.scoring`: `per_player`, `per_team` or `shared`.
 - `sections` (optional): headings that group rows.
+
+## The sheets so far
+
+- **3 hand-made starter sheets:** Azul, Ticket to Ride, Wingspan (`bgg-<id>-base.json`).
+- **68 sheets from the BoardGameGeek Top 100 scoring pilot** (`bgg-<id>-top100.json`): made with AI from each
+  game's official rulebook (the rulebook link and page are in `meta`). Their 87 worked examples all add up,
+  but they are **not checked at a real table yet** (`"reviewed": false`). If you play one and find a mistake,
+  please open an issue or a pull request. [tools/import_top100_pilot.py](tools/import_top100_pilot.py) is the
+  converter that made them.
 
 ## Add a sheet
 

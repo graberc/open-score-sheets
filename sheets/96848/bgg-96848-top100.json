@@ -1,0 +1,107 @@
+{
+  "$schema": "https://raw.githubusercontent.com/graberc/open-score-sheets/main/schema/open-score-sheet-0.1.json",
+  "format": "open-score-sheet/0.1",
+  "id": "bgg-96848-top100",
+  "game": {
+    "name": "Mage Knight Board Game",
+    "bgg_id": 96848,
+    "edition": "Base Full Conquest competitive scenario, rules as compiled in2018UltimateRulebook; no expansion modules"
+  },
+  "players": {
+    "min": 2,
+    "max": 4,
+    "scoring": "per_player"
+  },
+  "win": "highest",
+  "blocks": [
+    {
+      "id": "fame_before_final",
+      "label": "Fame before final scoring",
+      "type": "points",
+      "min": 0
+    },
+    {
+      "id": "knowledge_fame",
+      "label": "Knowledge Fame including title bonus",
+      "type": "points",
+      "min": 0
+    },
+    {
+      "id": "loot_fame",
+      "label": "Loot Fame including title bonus",
+      "type": "points",
+      "min": 0
+    },
+    {
+      "id": "leader_fame",
+      "label": "Leader Fame including title bonus",
+      "type": "points",
+      "min": 0
+    },
+    {
+      "id": "conqueror_fame",
+      "label": "Conqueror Fame including title bonus",
+      "type": "points",
+      "min": 0
+    },
+    {
+      "id": "adventurer_fame",
+      "label": "Adventurer Fame including title bonus",
+      "type": "points",
+      "min": 0
+    },
+    {
+      "id": "beating_penalty",
+      "label": "Greatest Beating penalty (negative or 0)",
+      "type": "points",
+      "min": -1000,
+      "max": 0
+    },
+    {
+      "id": "city_fame",
+      "label": "City Fame including Greatest City Conqueror",
+      "type": "points",
+      "min": 0
+    }
+  ],
+  "sections": [
+    {
+      "title": "Final scoring",
+      "blocks": [
+        "fame_before_final",
+        "knowledge_fame",
+        "loot_fame",
+        "leader_fame",
+        "conqueror_fame",
+        "adventurer_fame",
+        "beating_penalty",
+        "city_fame"
+      ]
+    }
+  ],
+  "tests": [
+    {
+      "values": {
+        "fame_before_final": 86,
+        "knowledge_fame": 10,
+        "loot_fame": 7,
+        "leader_fame": 9,
+        "conqueror_fame": 11,
+        "adventurer_fame": 5,
+        "beating_penalty": -7,
+        "city_fame": 19
+      },
+      "total": 140
+    }
+  ],
+  "meta": {
+    "author": "Chris Graber",
+    "made_with": "AI (BGG Top 100 scoring pilot, score-sheet v0.53)",
+    "license": "CC0-1.0",
+    "updated": "2026-12-11",
+    "reviewed": false,
+    "notes": "Not checked at a real table yet. Made with AI from the rulebook; its worked examples add up.",
+    "source_page": "PDF page 19, End of game",
+    "source_url": "https://wizkids.com/posters/repository/wizkids/MKUE%20Rulebook%20BOOKLET.pdf"
+  }
+}

@@ -1,0 +1,116 @@
+{
+  "$schema": "https://raw.githubusercontent.com/graberc/open-score-sheets/main/schema/open-score-sheet-0.1.json",
+  "format": "open-score-sheet/0.1",
+  "id": "bgg-316554-top100",
+  "game": {
+    "name": "Dune: Imperium",
+    "bgg_id": 316554,
+    "edition": "Dune: Imperium 2020 base 3-4 player competitive rules; solo/two-player supplement and expansions excluded"
+  },
+  "players": {
+    "min": 2,
+    "max": 4,
+    "scoring": "per_player"
+  },
+  "win": "highest",
+  "blocks": [
+    {
+      "id": "score_track_vp",
+      "label": "VP on track before Endgame Intrigue",
+      "type": "points",
+      "min": 0
+    },
+    {
+      "id": "endgame_intrigue_vp_delta",
+      "label": "Net VP from resolved Endgame Intrigue",
+      "type": "points"
+    },
+    {
+      "id": "spice",
+      "label": "Remaining spice",
+      "type": "points",
+      "min": 0,
+      "counts_toward_total": false
+    },
+    {
+      "id": "solari",
+      "label": "Remaining Solari",
+      "type": "points",
+      "min": 0,
+      "counts_toward_total": false
+    },
+    {
+      "id": "water",
+      "label": "Remaining water",
+      "type": "points",
+      "min": 0,
+      "counts_toward_total": false
+    },
+    {
+      "id": "garrisoned_troops",
+      "label": "Garrisoned troops",
+      "type": "points",
+      "min": 0,
+      "counts_toward_total": false
+    }
+  ],
+  "sections": [
+    {
+      "title": "Scoring",
+      "blocks": [
+        "score_track_vp",
+        "endgame_intrigue_vp_delta"
+      ]
+    },
+    {
+      "title": "Tie-breaks",
+      "blocks": [
+        "spice",
+        "solari",
+        "water",
+        "garrisoned_troops"
+      ]
+    }
+  ],
+  "tiebreakers": [
+    {
+      "block": "spice",
+      "order": "most"
+    },
+    {
+      "block": "solari",
+      "order": "most"
+    },
+    {
+      "block": "water",
+      "order": "most"
+    },
+    {
+      "block": "garrisoned_troops",
+      "order": "most"
+    }
+  ],
+  "tests": [
+    {
+      "values": {
+        "score_track_vp": 10,
+        "endgame_intrigue_vp_delta": 2,
+        "spice": 2,
+        "solari": 1,
+        "water": 0,
+        "garrisoned_troops": 4
+      },
+      "total": 12
+    }
+  ],
+  "meta": {
+    "author": "Chris Graber",
+    "made_with": "AI (BGG Top 100 scoring pilot, score-sheet v0.53)",
+    "license": "CC0-1.0",
+    "updated": "2026-12-11",
+    "reviewed": false,
+    "notes": "Not checked at a real table yet. Made with AI from the rulebook; its worked examples add up.",
+    "source_page": "PDF page 13, Phase 5 Recall; Endgame",
+    "source_url": "https://d19y2ttatozxjp.cloudfront.net/pdfs/DUNE_IMPERIUM_Rules_2020_10_26.pdf"
+  }
+}

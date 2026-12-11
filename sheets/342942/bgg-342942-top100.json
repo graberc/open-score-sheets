@@ -1,0 +1,88 @@
+{
+  "$schema": "https://raw.githubusercontent.com/graberc/open-score-sheets/main/schema/open-score-sheet-0.1.json",
+  "format": "open-score-sheet/0.1",
+  "id": "bgg-342942-top100",
+  "game": {
+    "name": "Ark Nova",
+    "bgg_id": 342942,
+    "edition": "English revised V2 rulebook, additive 100-baseline scoring; not older difference-of-tracks convention"
+  },
+  "players": {
+    "min": 2,
+    "max": 4,
+    "scoring": "per_player"
+  },
+  "win": "highest",
+  "blocks": [
+    {
+      "id": "appeal",
+      "label": "Final appeal after endgame cards",
+      "type": "points",
+      "min": 0
+    },
+    {
+      "id": "conservation_printed_vp",
+      "label": "White VP number printed on final conservation-track space",
+      "type": "points"
+    },
+    {
+      "id": "supported_projects",
+      "label": "Conservation projects supported",
+      "type": "points",
+      "min": 0,
+      "counts_toward_total": false
+    }
+  ],
+  "sections": [
+    {
+      "title": "Scoring",
+      "blocks": [
+        "appeal",
+        "conservation_printed_vp"
+      ]
+    },
+    {
+      "title": "Tie-breaks",
+      "blocks": [
+        "supported_projects"
+      ]
+    }
+  ],
+  "tiebreakers": [
+    {
+      "block": "supported_projects",
+      "order": "most"
+    },
+    {
+      "outcome": "shared"
+    }
+  ],
+  "tests": [
+    {
+      "values": {
+        "appeal": 80,
+        "conservation_printed_vp": 24,
+        "supported_projects": 0
+      },
+      "total": 104
+    },
+    {
+      "values": {
+        "appeal": 78,
+        "conservation_printed_vp": 30,
+        "supported_projects": 0
+      },
+      "total": 108
+    }
+  ],
+  "meta": {
+    "author": "Chris Graber",
+    "made_with": "AI (BGG Top 100 scoring pilot, score-sheet v0.53)",
+    "license": "CC0-1.0",
+    "updated": "2026-12-11",
+    "reviewed": false,
+    "notes": "Not checked at a real table yet. Made with AI from the rulebook; its worked examples add up.",
+    "source_page": "PDF page 19, Game end; Determine Victory Points",
+    "source_url": "https://www.feuerland-spiele.de/fileadmin/game/Arche_Nova/AN_Rules_Print_EN_V2web.pdf"
+  }
+}

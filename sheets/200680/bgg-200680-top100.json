@@ -1,0 +1,213 @@
+{
+  "$schema": "https://raw.githubusercontent.com/graberc/open-score-sheets/main/schema/open-score-sheet-0.1.json",
+  "format": "open-score-sheet/0.1",
+  "id": "bgg-200680-top100",
+  "game": {
+    "name": "Agricola (Revised Edition)",
+    "bgg_id": 200680,
+    "edition": "Agricola Revised Edition2016 English base multiplayer2-4, no solo/campaign/expansion"
+  },
+  "players": {
+    "min": 2,
+    "max": 4,
+    "scoring": "per_player"
+  },
+  "win": "highest",
+  "blocks": [
+    {
+      "id": "fields_vp",
+      "label": "Fields category VP",
+      "type": "points",
+      "min": -1,
+      "max": 4
+    },
+    {
+      "id": "pastures_vp",
+      "label": "Pastures category VP",
+      "type": "points",
+      "min": -1,
+      "max": 4
+    },
+    {
+      "id": "grain_vp",
+      "label": "Grain category VP",
+      "type": "points",
+      "min": -1,
+      "max": 4
+    },
+    {
+      "id": "vegetables_vp",
+      "label": "Vegetables category VP",
+      "type": "points",
+      "min": -1,
+      "max": 4
+    },
+    {
+      "id": "sheep_vp",
+      "label": "Sheep category VP",
+      "type": "points",
+      "min": -1,
+      "max": 4
+    },
+    {
+      "id": "boar_vp",
+      "label": "Wild boar category VP",
+      "type": "points",
+      "min": -1,
+      "max": 4
+    },
+    {
+      "id": "cattle_vp",
+      "label": "Cattle category VP",
+      "type": "points",
+      "min": -1,
+      "max": 4
+    },
+    {
+      "id": "unused_spaces",
+      "label": "Unused farmyard spaces",
+      "type": "count",
+      "value": -1,
+      "min": 0
+    },
+    {
+      "id": "fenced_stables",
+      "label": "Fenced stables",
+      "type": "points",
+      "min": 0,
+      "max": 4
+    },
+    {
+      "id": "clay_rooms",
+      "label": "Clay rooms (0 if stone/wood house)",
+      "type": "points",
+      "min": 0
+    },
+    {
+      "id": "stone_rooms",
+      "label": "Stone rooms (0 if clay/wood house)",
+      "type": "count",
+      "value": 2,
+      "min": 0
+    },
+    {
+      "id": "family",
+      "label": "Family members",
+      "type": "count",
+      "value": 3,
+      "min": 0,
+      "max": 5
+    },
+    {
+      "id": "card_vp",
+      "label": "Printed improvement card VP",
+      "type": "points",
+      "min": 0
+    },
+    {
+      "id": "bonus_vp",
+      "label": "Net card bonus VP (signed; excludes begging)",
+      "type": "points"
+    },
+    {
+      "id": "begging_cards",
+      "label": "Begging markers",
+      "type": "count",
+      "value": -3,
+      "min": 0
+    },
+    {
+      "id": "building_resources",
+      "label": "Building resources left after scoring exchanges (tie)",
+      "type": "points",
+      "min": 0,
+      "counts_toward_total": false
+    }
+  ],
+  "sections": [
+    {
+      "title": "Final scoring",
+      "blocks": [
+        "fields_vp",
+        "pastures_vp",
+        "grain_vp",
+        "vegetables_vp",
+        "sheep_vp",
+        "boar_vp",
+        "cattle_vp",
+        "unused_spaces",
+        "fenced_stables",
+        "clay_rooms",
+        "stone_rooms",
+        "family",
+        "card_vp",
+        "bonus_vp",
+        "begging_cards",
+        "building_resources"
+      ]
+    }
+  ],
+  "tiebreakers": [
+    {
+      "block": "building_resources",
+      "order": "most"
+    },
+    {
+      "outcome": "shared"
+    }
+  ],
+  "tests": [
+    {
+      "values": {
+        "fields_vp": 3,
+        "pastures_vp": 2,
+        "grain_vp": 2,
+        "vegetables_vp": 3,
+        "sheep_vp": 2,
+        "boar_vp": 1,
+        "cattle_vp": 2,
+        "unused_spaces": 2,
+        "fenced_stables": 2,
+        "clay_rooms": 0,
+        "stone_rooms": 4,
+        "family": 5,
+        "card_vp": 7,
+        "bonus_vp": 3,
+        "begging_cards": 1,
+        "building_resources": 6
+      },
+      "total": 45
+    },
+    {
+      "values": {
+        "fields_vp": 3,
+        "pastures_vp": 2,
+        "grain_vp": 1,
+        "vegetables_vp": 1,
+        "sheep_vp": 4,
+        "boar_vp": 3,
+        "cattle_vp": -1,
+        "unused_spaces": 2,
+        "fenced_stables": 1,
+        "clay_rooms": 0,
+        "stone_rooms": 4,
+        "family": 5,
+        "card_vp": 3,
+        "bonus_vp": 4,
+        "begging_cards": 0,
+        "building_resources": 0
+      },
+      "total": 42
+    }
+  ],
+  "meta": {
+    "author": "Chris Graber",
+    "made_with": "AI (BGG Top 100 scoring pilot, score-sheet v0.53)",
+    "license": "CC0-1.0",
+    "updated": "2026-12-11",
+    "reviewed": false,
+    "notes": "Not checked at a real table yet. Made with AI from the rulebook; its worked examples add up.",
+    "source_page": "PDF page 12, Game End and Winner; begging p9; worked scoring p5",
+    "source_url": "https://www.lookout-spiele.de/upload/en_agricolare.html_Rules_Agricola-RE_EN.pdf"
+  }
+}

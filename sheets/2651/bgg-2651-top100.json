@@ -1,0 +1,64 @@
+{
+  "$schema": "https://raw.githubusercontent.com/graberc/open-score-sheets/main/schema/open-score-sheet-0.1.json",
+  "format": "open-score-sheet/0.1",
+  "id": "bgg-2651-top100",
+  "game": {
+    "name": "Power Grid",
+    "bgg_id": 2651,
+    "edition": "Power Grid Recharged 2018 English base, standard 3-6 players; earlier edition and other maps excluded"
+  },
+  "players": {
+    "min": 3,
+    "max": 6,
+    "scoring": "per_player"
+  },
+  "win": "highest",
+  "blocks": [
+    {
+      "id": "powered_cities",
+      "label": "Cities legally supplied at game end",
+      "type": "points",
+      "min": 0
+    },
+    {
+      "id": "money",
+      "label": "Remaining money (tie)",
+      "type": "points",
+      "min": 0,
+      "counts_toward_total": false
+    }
+  ],
+  "sections": [
+    {
+      "title": "Final scoring",
+      "blocks": [
+        "powered_cities",
+        "money"
+      ]
+    }
+  ],
+  "tiebreakers": [
+    {
+      "block": "money",
+      "order": "most"
+    }
+  ],
+  "tests": [
+    {
+      "values": {
+        "powered_cities": 16,
+        "money": 27
+      },
+      "total": 16
+    }
+  ],
+  "meta": {
+    "author": "Chris Graber",
+    "made_with": "AI (BGG Top 100 scoring pilot, score-sheet v0.53)",
+    "license": "CC0-1.0",
+    "updated": "2026-12-11",
+    "reviewed": false,
+    "notes": "Not checked at a real table yet. Made with AI from the rulebook; its worked examples add up.",
+    "source_url": "https://www.riograndegames.com/wp-content/uploads/2018/12/Power-Grid-Recharged-Rules.pdf"
+  }
+}

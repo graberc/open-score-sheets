@@ -1,0 +1,83 @@
+{
+  "$schema": "https://raw.githubusercontent.com/graberc/open-score-sheets/main/schema/open-score-sheet-0.1.json",
+  "format": "open-score-sheet/0.1",
+  "id": "bgg-28143-top100",
+  "game": {
+    "name": "Race for the Galaxy",
+    "bgg_id": 28143,
+    "edition": "English Race for the Galaxy second-edition base game, standard 2-4 player game"
+  },
+  "players": {
+    "min": 2,
+    "max": 4,
+    "scoring": "per_player"
+  },
+  "win": "highest",
+  "blocks": [
+    {
+      "id": "tableau_points",
+      "label": "Printed world and development points",
+      "type": "points",
+      "min": 0
+    },
+    {
+      "id": "vp_chips",
+      "label": "Victory point chips",
+      "type": "points",
+      "min": 0
+    },
+    {
+      "id": "development_bonus",
+      "label": "Resolved 6-cost development end-game points",
+      "type": "points",
+      "min": 0
+    },
+    {
+      "id": "hand_goods",
+      "label": "Cards in hand after discarding plus goods on worlds",
+      "type": "points",
+      "min": 0,
+      "counts_toward_total": false
+    }
+  ],
+  "sections": [
+    {
+      "title": "Final scoring",
+      "blocks": [
+        "tableau_points",
+        "vp_chips",
+        "development_bonus",
+        "hand_goods"
+      ]
+    }
+  ],
+  "tiebreakers": [
+    {
+      "block": "hand_goods",
+      "order": "most"
+    },
+    {
+      "outcome": "shared"
+    }
+  ],
+  "tests": [
+    {
+      "values": {
+        "tableau_points": 22,
+        "vp_chips": 18,
+        "development_bonus": 14,
+        "hand_goods": 7
+      },
+      "total": 54
+    }
+  ],
+  "meta": {
+    "author": "Chris Graber",
+    "made_with": "AI (BGG Top 100 scoring pilot, score-sheet v0.53)",
+    "license": "CC0-1.0",
+    "updated": "2026-12-11",
+    "reviewed": false,
+    "notes": "Not checked at a real table yet. Made with AI from the rulebook; its worked examples add up.",
+    "source_url": "https://www.riograndegames.com/wp-content/uploads/2013/02/RFTG_2e_rules.pdf"
+  }
+}

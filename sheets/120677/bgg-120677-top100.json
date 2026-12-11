@@ -1,0 +1,139 @@
+{
+  "$schema": "https://raw.githubusercontent.com/graberc/open-score-sheets/main/schema/open-score-sheet-0.1.json",
+  "format": "open-score-sheet/0.1",
+  "id": "bgg-120677-top100",
+  "game": {
+    "name": "Terra Mystica",
+    "bgg_id": 120677,
+    "edition": "English Feuerland base game; no expansion final-scoring tiles"
+  },
+  "players": {
+    "min": 2,
+    "max": 5,
+    "scoring": "per_player"
+  },
+  "win": "highest",
+  "blocks": [
+    {
+      "id": "vp_before_final",
+      "label": "VP before final scoring",
+      "type": "points",
+      "min": 0
+    },
+    {
+      "id": "fire_vp",
+      "label": "Fire cult award VP",
+      "type": "points",
+      "min": 0
+    },
+    {
+      "id": "water_vp",
+      "label": "Water cult award VP",
+      "type": "points",
+      "min": 0
+    },
+    {
+      "id": "earth_vp",
+      "label": "Earth cult award VP",
+      "type": "points",
+      "min": 0
+    },
+    {
+      "id": "air_vp",
+      "label": "Air cult award VP",
+      "type": "points",
+      "min": 0
+    },
+    {
+      "id": "area_vp",
+      "label": "Connected area award VP",
+      "type": "points",
+      "min": 0
+    },
+    {
+      "id": "coins_after_conversion",
+      "label": "Coins after legal resource conversions",
+      "type": "points",
+      "min": 0,
+      "counts_toward_total": false
+    },
+    {
+      "id": "coin_divisor",
+      "label": "Coins per VP (Alchemists 2; others 3)",
+      "type": "points",
+      "min": 2,
+      "max": 3,
+      "counts_toward_total": false
+    },
+    {
+      "id": "calc",
+      "label": "Points from Coins after legal resource conversions, Coins per VP (Alchemists ...",
+      "type": "formula",
+      "expr": "floor(coins_after_conversion / coin_divisor)"
+    }
+  ],
+  "sections": [
+    {
+      "title": "Final scoring",
+      "blocks": [
+        "vp_before_final",
+        "fire_vp",
+        "water_vp",
+        "earth_vp",
+        "air_vp",
+        "area_vp",
+        "coins_after_conversion",
+        "coin_divisor"
+      ]
+    },
+    {
+      "title": "Calculated",
+      "blocks": [
+        "calc"
+      ]
+    }
+  ],
+  "tiebreakers": [
+    {
+      "outcome": "shared"
+    }
+  ],
+  "tests": [
+    {
+      "values": {
+        "vp_before_final": 87,
+        "fire_vp": 6,
+        "water_vp": 4,
+        "earth_vp": 0,
+        "air_vp": 2,
+        "area_vp": 12,
+        "coins_after_conversion": 11,
+        "coin_divisor": 3
+      },
+      "total": 114
+    },
+    {
+      "values": {
+        "vp_before_final": 87,
+        "fire_vp": 6,
+        "water_vp": 4,
+        "earth_vp": 0,
+        "air_vp": 2,
+        "area_vp": 12,
+        "coins_after_conversion": 11,
+        "coin_divisor": 2
+      },
+      "total": 116
+    }
+  ],
+  "meta": {
+    "author": "Chris Graber",
+    "made_with": "AI (BGG Top 100 scoring pilot, score-sheet v0.53)",
+    "license": "CC0-1.0",
+    "updated": "2026-12-11",
+    "reviewed": false,
+    "notes": "Not checked at a real table yet. Made with AI from the rulebook; its worked examples add up.",
+    "source_page": "PDF page 16, End of game",
+    "source_url": "https://www.feuerland-spiele.de/fileadmin/game/Terra_Mystica/Terra_Mystica_rules_EN_Web.pdf"
+  }
+}

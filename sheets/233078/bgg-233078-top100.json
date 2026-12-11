@@ -1,0 +1,101 @@
+{
+  "$schema": "https://raw.githubusercontent.com/graberc/open-score-sheets/main/schema/open-score-sheet-0.1.json",
+  "format": "open-score-sheet/0.1",
+  "id": "bgg-233078-top100",
+  "game": {
+    "name": "Twilight Imperium: Fourth Edition",
+    "bgg_id": 233078,
+    "edition": "TI4 ORIGINAL PRINTED BASE RULES,10VP STATUS-PHASE terminal or public-objective exhaustion ONLY; no14VP/expansion/agenda-action terminal/current-LRR claim."
+  },
+  "players": {
+    "min": 3,
+    "max": 6,
+    "scoring": "per_player"
+  },
+  "win": "highest",
+  "blocks": [
+    {
+      "id": "printed_status_end",
+      "label": "Printed BASE10-VP status-phase ending or public deck exhausted",
+      "type": "check",
+      "value": 1,
+      "counts_toward_total": false
+    },
+    {
+      "id": "public_vp",
+      "label": "Legally scored public objective VP",
+      "type": "points",
+      "min": 0
+    },
+    {
+      "id": "secret_vp",
+      "label": "Legally scored secret objective VP",
+      "type": "points",
+      "min": 0
+    },
+    {
+      "id": "other_vp",
+      "label": "Other legally gained net VP",
+      "type": "points",
+      "min": 0
+    },
+    {
+      "id": "initiative_order",
+      "label": "Actual initiative order position (Naalu zero first)",
+      "type": "points",
+      "min": 1,
+      "max": 6,
+      "counts_toward_total": false
+    }
+  ],
+  "sections": [
+    {
+      "title": "Actual terminal VP record",
+      "blocks": [
+        "printed_status_end",
+        "public_vp",
+        "secret_vp",
+        "other_vp",
+        "initiative_order"
+      ]
+    }
+  ],
+  "tiebreakers": [
+    {
+      "block": "initiative_order",
+      "order": "least"
+    }
+  ],
+  "tests": [
+    {
+      "values": {
+        "printed_status_end": true,
+        "public_vp": 6,
+        "secret_vp": 2,
+        "other_vp": 2,
+        "initiative_order": 1
+      },
+      "total": 10
+    },
+    {
+      "values": {
+        "printed_status_end": true,
+        "public_vp": 6,
+        "secret_vp": 2,
+        "other_vp": 1,
+        "initiative_order": 1
+      },
+      "total": 9
+    }
+  ],
+  "meta": {
+    "author": "Chris Graber",
+    "made_with": "AI (BGG Top 100 scoring pilot, score-sheet v0.53)",
+    "license": "CC0-1.0",
+    "updated": "2026-12-11",
+    "reviewed": false,
+    "notes": "Not checked at a real table yet. Made with AI from the rulebook; its worked examples add up.",
+    "source_page": "PDF page 29, 87 Victory Points, printed base scope",
+    "source_url": "https://images-cdn.fantasyflightgames.com/filer_public/c2/69/c269b9e2-8d9a-420b-a807-2b164dd54977/ti-k0289_rules_referencecompressed.pdf"
+  }
+}

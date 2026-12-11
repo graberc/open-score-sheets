@@ -1,0 +1,168 @@
+{
+  "$schema": "https://raw.githubusercontent.com/graberc/open-score-sheets/main/schema/open-score-sheet-0.1.json",
+  "format": "open-score-sheet/0.1",
+  "id": "bgg-380607-top100",
+  "game": {
+    "name": "Great Western Trail: New Zealand",
+    "bgg_id": 380607,
+    "edition": "Great Western Trail New Zealand English base multiplayer2-4,20page manual mirror; no solo/variants/expansions"
+  },
+  "players": {
+    "min": 2,
+    "max": 4,
+    "scoring": "per_player"
+  },
+  "win": "highest",
+  "blocks": [
+    {
+      "id": "pounds",
+      "label": "Remaining pounds",
+      "type": "points",
+      "min": 0,
+      "counts_toward_total": false
+    },
+    {
+      "id": "buildings_vp",
+      "label": "Private building tiles ON board VP",
+      "type": "points",
+      "min": 0
+    },
+    {
+      "id": "trading_vp",
+      "label": "Trading posts VP (signed: local/foreign/wool)",
+      "type": "points"
+    },
+    {
+      "id": "harbours_vp",
+      "label": "Small/medium harbour discs + storehouse VP",
+      "type": "points",
+      "min": 0
+    },
+    {
+      "id": "pathfinder_vp",
+      "label": "Latest unlocked Pathfinder track VP",
+      "type": "points",
+      "min": 0
+    },
+    {
+      "id": "hazard_bonus_vp",
+      "label": "Collected hazard + bonus tile VP",
+      "type": "points",
+      "min": 0
+    },
+    {
+      "id": "deck_vp",
+      "label": "Deck sheep + non-objective bonus card VP",
+      "type": "points",
+      "min": 0
+    },
+    {
+      "id": "objectives_vp",
+      "label": "Personal objective area net VP (signed)",
+      "type": "points"
+    },
+    {
+      "id": "harbourmaster_vp",
+      "label": "Harbourmaster individual task VP",
+      "type": "points",
+      "min": 0
+    },
+    {
+      "id": "hand_limit_clear",
+      "label": "Hand-limit disc space cleared (1 yes;0 no)",
+      "type": "count",
+      "value": 3,
+      "min": 0,
+      "max": 1
+    },
+    {
+      "id": "fifth_workers",
+      "label": "Workers in FIFTH space of worker rows",
+      "type": "count",
+      "value": 4,
+      "min": 0,
+      "max": 3
+    },
+    {
+      "id": "storehouse_clear_vp",
+      "label": "Cleared storehouse-pair VP (0,2,4,6)",
+      "type": "points",
+      "min": 0
+    },
+    {
+      "id": "market_token",
+      "label": "Bonus-tile market token held (1 yes;0 no)",
+      "type": "count",
+      "value": 5,
+      "min": 0,
+      "max": 1
+    },
+    {
+      "id": "calc",
+      "label": "Points from Remaining pounds",
+      "type": "formula",
+      "expr": "floor(pounds / 5)"
+    }
+  ],
+  "sections": [
+    {
+      "title": "Twelve final scoring categories",
+      "blocks": [
+        "pounds",
+        "buildings_vp",
+        "trading_vp",
+        "harbours_vp",
+        "pathfinder_vp",
+        "hazard_bonus_vp",
+        "deck_vp",
+        "objectives_vp",
+        "harbourmaster_vp",
+        "hand_limit_clear",
+        "fifth_workers",
+        "storehouse_clear_vp",
+        "market_token"
+      ]
+    },
+    {
+      "title": "Calculated",
+      "blocks": [
+        "calc"
+      ]
+    }
+  ],
+  "tiebreakers": [
+    {
+      "outcome": "shared"
+    }
+  ],
+  "tests": [
+    {
+      "values": {
+        "pounds": 19,
+        "buildings_vp": 12,
+        "trading_vp": -3,
+        "harbours_vp": 14,
+        "pathfinder_vp": 8,
+        "hazard_bonus_vp": 7,
+        "deck_vp": 15,
+        "objectives_vp": -4,
+        "harbourmaster_vp": 9,
+        "hand_limit_clear": 1,
+        "fifth_workers": 2,
+        "storehouse_clear_vp": 6,
+        "market_token": 1
+      },
+      "total": 83
+    }
+  ],
+  "meta": {
+    "author": "Chris Graber",
+    "made_with": "AI (BGG Top 100 scoring pilot, score-sheet v0.53)",
+    "license": "CC0-1.0",
+    "updated": "2026-12-11",
+    "reviewed": false,
+    "notes": "Not checked at a real table yet. Made with AI from the rulebook; its worked examples add up.",
+    "source_page": "PDF page 19, End of game,12 scoring categories and shared tie",
+    "source_url": "https://board-game-rules.com/wp-content/uploads/2025/01/great-western-trail-new-zealand_Official-Rules.pdf"
+  }
+}

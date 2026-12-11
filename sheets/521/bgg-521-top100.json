@@ -1,0 +1,77 @@
+{
+  "$schema": "https://raw.githubusercontent.com/graberc/open-score-sheets/main/schema/open-score-sheet-0.1.json",
+  "format": "open-score-sheet/0.1",
+  "id": "bgg-521-top100",
+  "game": {
+    "name": "Crokinole",
+    "bgg_id": 521,
+    "edition": "World Crokinole official tournament rules, ONE ROUND disc-score sheet, two players/teams; not 100-point casual variant"
+  },
+  "players": {
+    "min": 2,
+    "max": 2,
+    "scoring": "per_player"
+  },
+  "win": "highest",
+  "blocks": [
+    {
+      "id": "twenties",
+      "label": "Sunk twenty-point discs",
+      "type": "count",
+      "value": 20,
+      "min": 0
+    },
+    {
+      "id": "fifteens",
+      "label": "Discs in fifteen zone",
+      "type": "count",
+      "value": 15,
+      "min": 0
+    },
+    {
+      "id": "tens",
+      "label": "Discs in ten zone",
+      "type": "count",
+      "value": 10,
+      "min": 0
+    },
+    {
+      "id": "fives",
+      "label": "Discs in five zone",
+      "type": "count",
+      "value": 5,
+      "min": 0
+    }
+  ],
+  "sections": [
+    {
+      "title": "Single round disc scoring",
+      "blocks": [
+        "twenties",
+        "fifteens",
+        "tens",
+        "fives"
+      ]
+    }
+  ],
+  "tests": [
+    {
+      "values": {
+        "twenties": 2,
+        "fifteens": 1,
+        "tens": 2,
+        "fives": 1
+      },
+      "total": 80
+    }
+  ],
+  "meta": {
+    "author": "Chris Graber",
+    "made_with": "AI (BGG Top 100 scoring pilot, score-sheet v0.53)",
+    "license": "CC0-1.0",
+    "updated": "2026-12-11",
+    "reviewed": false,
+    "notes": "Not checked at a real table yet. Made with AI from the rulebook; its worked examples add up.",
+    "source_url": "https://www.worldcrokinole.com/thegame.html"
+  }
+}

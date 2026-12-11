@@ -1,0 +1,166 @@
+{
+  "$schema": "https://raw.githubusercontent.com/graberc/open-score-sheets/main/schema/open-score-sheet-0.1.json",
+  "format": "open-score-sheet/0.1",
+  "id": "bgg-367966-top100",
+  "game": {
+    "name": "Endeavor: Deep Sea",
+    "bgg_id": 367966,
+    "edition": "Endeavor Deep Sea competitive base2-4 players, publisher16page manual; no co-op/solo/UnchartedWaters/scenario scoring overrides"
+  },
+  "players": {
+    "min": 2,
+    "max": 4,
+    "scoring": "per_player"
+  },
+  "win": "highest",
+  "blocks": [
+    {
+      "id": "motivation",
+      "label": "Motivation track bracket POINTS (not position)",
+      "type": "points",
+      "min": 0
+    },
+    {
+      "id": "leadership",
+      "label": "Leadership track bracket POINTS",
+      "type": "points",
+      "min": 0
+    },
+    {
+      "id": "prestige",
+      "label": "Prestige track bracket POINTS",
+      "type": "points",
+      "min": 0
+    },
+    {
+      "id": "ingenuity",
+      "label": "Ingenuity track bracket POINTS",
+      "type": "points",
+      "min": 0
+    },
+    {
+      "id": "impact",
+      "label": "Impact board scoring-hex VP",
+      "type": "points",
+      "min": 0
+    },
+    {
+      "id": "journal",
+      "label": "Journal card VP",
+      "type": "points",
+      "min": 0
+    },
+    {
+      "id": "specialist",
+      "label": "Tier-5 Senior Specialist VP (resolved/floored)",
+      "type": "points",
+      "min": 0
+    },
+    {
+      "id": "goal_one",
+      "label": "Mission Goal1 VP including eligible leader bonus",
+      "type": "points",
+      "min": 0
+    },
+    {
+      "id": "goal_two",
+      "label": "Mission Goal2 VP including eligible leader bonus",
+      "type": "points",
+      "min": 0
+    },
+    {
+      "id": "goal_three",
+      "label": "Mission Goal3 VP including eligible leader bonus",
+      "type": "points",
+      "min": 0
+    },
+    {
+      "id": "research_track",
+      "label": "Research left on TRACK",
+      "type": "points",
+      "min": 0,
+      "counts_toward_total": false
+    },
+    {
+      "id": "dive_research",
+      "label": "Research on saved DIVE TOKEN",
+      "type": "points",
+      "min": 0,
+      "counts_toward_total": false
+    },
+    {
+      "id": "staging_discs",
+      "label": "Discs left in STAGING AREA",
+      "type": "points",
+      "min": 0,
+      "counts_toward_total": false
+    },
+    {
+      "id": "calc",
+      "label": "Points from Research left on TRACK, Research on saved DIVE TOKEN, Discs left ...",
+      "type": "formula",
+      "expr": "floor((research_track + dive_research + staging_discs) / 3)"
+    }
+  ],
+  "sections": [
+    {
+      "title": "Competitive final scoring only",
+      "blocks": [
+        "motivation",
+        "leadership",
+        "prestige",
+        "ingenuity",
+        "impact",
+        "journal",
+        "specialist",
+        "goal_one",
+        "goal_two",
+        "goal_three",
+        "research_track",
+        "dive_research",
+        "staging_discs"
+      ]
+    },
+    {
+      "title": "Calculated",
+      "blocks": [
+        "calc"
+      ]
+    }
+  ],
+  "tiebreakers": [
+    {
+      "outcome": "shared"
+    }
+  ],
+  "tests": [
+    {
+      "values": {
+        "motivation": 7,
+        "leadership": 10,
+        "prestige": 4,
+        "ingenuity": 7,
+        "impact": 9,
+        "journal": 4,
+        "specialist": 3,
+        "goal_one": 11,
+        "goal_two": 3,
+        "goal_three": 9,
+        "research_track": 2,
+        "dive_research": 3,
+        "staging_discs": 2
+      },
+      "total": 69
+    }
+  ],
+  "meta": {
+    "author": "Chris Graber",
+    "made_with": "AI (BGG Top 100 scoring pilot, score-sheet v0.53)",
+    "license": "CC0-1.0",
+    "updated": "2026-12-11",
+    "reviewed": false,
+    "notes": "Not checked at a real table yet. Made with AI from the rulebook; its worked examples add up.",
+    "source_page": "PDF page 15, Final Scoring five categories, leader ties, workedexample69",
+    "source_url": "https://www.burntislandgames.com/_files/ugd/69e02c_0ddb009651864556b89ed5ffb6ff5000.pdf"
+  }
+}

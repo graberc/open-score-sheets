@@ -1,0 +1,123 @@
+{
+  "$schema": "https://raw.githubusercontent.com/graberc/open-score-sheets/main/schema/open-score-sheet-0.1.json",
+  "format": "open-score-sheet/0.1",
+  "id": "bgg-246900-top100",
+  "game": {
+    "name": "Eclipse: Second Dawn for the Galaxy",
+    "bgg_id": 246900,
+    "edition": "Second Dawn English base game, no expansions"
+  },
+  "players": {
+    "min": 2,
+    "max": 6,
+    "scoring": "per_player"
+  },
+  "win": "highest",
+  "blocks": [
+    {
+      "id": "reputation_vp",
+      "label": "Reputation tile VP",
+      "type": "points",
+      "min": 0
+    },
+    {
+      "id": "ambassador_vp",
+      "label": "Ambassador tile VP",
+      "type": "points",
+      "min": 0
+    },
+    {
+      "id": "sector_vp",
+      "label": "Controlled sector VP",
+      "type": "points",
+      "min": 0
+    },
+    {
+      "id": "monoliths",
+      "label": "Monoliths on controlled sectors",
+      "type": "count",
+      "value": 3,
+      "min": 0
+    },
+    {
+      "id": "discovery_tiles",
+      "label": "Discovery tiles kept VP-side up",
+      "type": "count",
+      "value": 2,
+      "min": 0
+    },
+    {
+      "id": "traitor_penalty",
+      "label": "Traitor penalty (0 or -2)",
+      "type": "points",
+      "min": -2
+    },
+    {
+      "id": "technology_vp",
+      "label": "Technology track VP",
+      "type": "points",
+      "min": 0
+    },
+    {
+      "id": "species_vp",
+      "label": "Species bonus VP",
+      "type": "points",
+      "min": 0
+    },
+    {
+      "id": "resource_total",
+      "label": "Total stored materials + science + money",
+      "type": "points",
+      "min": 0,
+      "counts_toward_total": false
+    }
+  ],
+  "sections": [
+    {
+      "title": "Final scoring",
+      "blocks": [
+        "reputation_vp",
+        "ambassador_vp",
+        "sector_vp",
+        "monoliths",
+        "discovery_tiles",
+        "traitor_penalty",
+        "technology_vp",
+        "species_vp",
+        "resource_total"
+      ]
+    }
+  ],
+  "tiebreakers": [
+    {
+      "block": "resource_total",
+      "order": "most"
+    }
+  ],
+  "tests": [
+    {
+      "values": {
+        "reputation_vp": 6,
+        "ambassador_vp": 1,
+        "sector_vp": 12,
+        "monoliths": 1,
+        "discovery_tiles": 2,
+        "traitor_penalty": -2,
+        "technology_vp": 3,
+        "species_vp": 2,
+        "resource_total": 15
+      },
+      "total": 29
+    }
+  ],
+  "meta": {
+    "author": "Chris Graber",
+    "made_with": "AI (BGG Top 100 scoring pilot, score-sheet v0.53)",
+    "license": "CC0-1.0",
+    "updated": "2026-12-11",
+    "reviewed": false,
+    "notes": "Not checked at a real table yet. Made with AI from the rulebook; its worked examples add up.",
+    "source_page": "PDF page 25, End of game",
+    "source_url": "https://cdn.1j1ju.com/medias/bb/af/07-eclipse-second-dawn-for-the-galaxy-rulebook.pdf"
+  }
+}

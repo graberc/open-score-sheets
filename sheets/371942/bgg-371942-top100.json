@@ -1,0 +1,218 @@
+{
+  "$schema": "https://raw.githubusercontent.com/graberc/open-score-sheets/main/schema/open-score-sheet-0.1.json",
+  "format": "open-score-sheet/0.1",
+  "id": "bgg-371942-top100",
+  "game": {
+    "name": "The White Castle",
+    "bgg_id": 371942,
+    "edition": "The White Castle base multiplayer2-4; publisher French rulebookp14-15 cross-checked English Yucata licensed rules; no Matcha/solo"
+  },
+  "players": {
+    "min": 2,
+    "max": 4,
+    "scoring": "per_player"
+  },
+  "win": "highest",
+  "blocks": [
+    {
+      "id": "track_cp",
+      "label": "Clan Points collected during game",
+      "type": "points",
+      "min": 0
+    },
+    {
+      "id": "coins",
+      "label": "Coins remaining",
+      "type": "points",
+      "min": 0,
+      "counts_toward_total": false
+    },
+    {
+      "id": "seals",
+      "label": "Daimyo Seals remaining",
+      "type": "points",
+      "min": 0,
+      "counts_toward_total": false
+    },
+    {
+      "id": "food",
+      "label": "Food remaining (0-7)",
+      "type": "points",
+      "min": 0,
+      "max": 7,
+      "counts_toward_total": false
+    },
+    {
+      "id": "iron",
+      "label": "Iron remaining (0-7)",
+      "type": "points",
+      "min": 0,
+      "max": 7,
+      "counts_toward_total": false
+    },
+    {
+      "id": "pearl",
+      "label": "Mother-of-Pearl remaining (0-7)",
+      "type": "points",
+      "min": 0,
+      "max": 7,
+      "counts_toward_total": false
+    },
+    {
+      "id": "time_cp",
+      "label": "Passage of Time final CP (resolved season/space)",
+      "type": "points",
+      "min": 0
+    },
+    {
+      "id": "gate",
+      "label": "Courtiers at Gate",
+      "type": "points",
+      "min": 0,
+      "max": 5
+    },
+    {
+      "id": "stewards",
+      "label": "Courtiers first floor: Stewards",
+      "type": "count",
+      "value": 3,
+      "min": 0,
+      "max": 5
+    },
+    {
+      "id": "diplomats",
+      "label": "Courtiers second floor: Diplomats",
+      "type": "count",
+      "value": 6,
+      "min": 0,
+      "max": 5
+    },
+    {
+      "id": "daimyo",
+      "label": "Courtiers third floor: Daimyo",
+      "type": "count",
+      "value": 10,
+      "min": 0,
+      "max": 5
+    },
+    {
+      "id": "warrior_value",
+      "label": "SUM of Warrior values across Training Yards",
+      "type": "points",
+      "min": 0,
+      "counts_toward_total": false
+    },
+    {
+      "id": "garden_cp",
+      "label": "Gardeners CP (sum printed card rewards)",
+      "type": "points",
+      "min": 0
+    },
+    {
+      "id": "turn_order",
+      "label": "Final turn order position (1 first; tie)",
+      "type": "points",
+      "min": 1,
+      "max": 4,
+      "counts_toward_total": false
+    },
+    {
+      "id": "calc_1",
+      "label": "Points from Coins remaining, Daimyo Seals remaining",
+      "type": "formula",
+      "expr": "floor((coins + seals) / 5)"
+    },
+    {
+      "id": "calc_2",
+      "label": "Points from Food remaining (0-7)",
+      "type": "formula",
+      "expr": "when(food == 7, 2, when(food == 0, 0, when(food == 1, 0, when(food == 2, 0, 1))))"
+    },
+    {
+      "id": "calc_3",
+      "label": "Points from Iron remaining (0-7)",
+      "type": "formula",
+      "expr": "when(iron == 7, 2, when(iron == 0, 0, when(iron == 1, 0, when(iron == 2, 0, 1))))"
+    },
+    {
+      "id": "calc_4",
+      "label": "Points from Mother-of-Pearl remaining (0-7)",
+      "type": "formula",
+      "expr": "when(pearl == 7, 2, when(pearl == 0, 0, when(pearl == 1, 0, when(pearl == 2, 0, 1))))"
+    },
+    {
+      "id": "calc_5",
+      "label": "Points from SUM of Warrior values across Training Yards, Courtiers first floo...",
+      "type": "formula",
+      "expr": "(warrior_value * (stewards + diplomats + daimyo))"
+    }
+  ],
+  "sections": [
+    {
+      "title": "Final Clan Points",
+      "blocks": [
+        "track_cp",
+        "coins",
+        "seals",
+        "food",
+        "iron",
+        "pearl",
+        "time_cp",
+        "gate",
+        "stewards",
+        "diplomats",
+        "daimyo",
+        "warrior_value",
+        "garden_cp",
+        "turn_order"
+      ]
+    },
+    {
+      "title": "Calculated",
+      "blocks": [
+        "calc_1",
+        "calc_2",
+        "calc_3",
+        "calc_4",
+        "calc_5"
+      ]
+    }
+  ],
+  "tiebreakers": [
+    {
+      "block": "turn_order",
+      "order": "least"
+    }
+  ],
+  "tests": [
+    {
+      "values": {
+        "track_cp": 8,
+        "coins": 8,
+        "seals": 0,
+        "food": 3,
+        "iron": 3,
+        "pearl": 3,
+        "time_cp": 6,
+        "gate": 2,
+        "stewards": 1,
+        "diplomats": 0,
+        "daimyo": 2,
+        "warrior_value": 6,
+        "garden_cp": 15,
+        "turn_order": 1
+      },
+      "total": 76
+    }
+  ],
+  "meta": {
+    "author": "Chris Graber",
+    "made_with": "AI (BGG Top 100 scoring pilot, score-sheet v0.53)",
+    "license": "CC0-1.0",
+    "updated": "2026-12-11",
+    "reviewed": false,
+    "notes": "Not checked at a real table yet. Made with AI from the rulebook; its worked examples add up.",
+    "source_page": "PDF page 14, Fin de la partie categories and tiebreak; examplep15",
+    "source_url": "https://iello.fr/wp-content/uploads/2023/11/White-Castle_Rulebook_FR_V1.pdf"
+  }
+}

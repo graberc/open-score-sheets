@@ -1,0 +1,151 @@
+{
+  "$schema": "https://raw.githubusercontent.com/graberc/open-score-sheets/main/schema/open-score-sheet-0.1.json",
+  "format": "open-score-sheet/0.1",
+  "id": "bgg-164928-top100",
+  "game": {
+    "name": "Orléans",
+    "bgg_id": 164928,
+    "edition": "2019 dlp English base rules, no expansions"
+  },
+  "players": {
+    "min": 2,
+    "max": 4,
+    "scoring": "per_player"
+  },
+  "win": "highest",
+  "blocks": [
+    {
+      "id": "coins",
+      "label": "Coins",
+      "type": "points",
+      "min": 0
+    },
+    {
+      "id": "brocade",
+      "label": "Brocade goods",
+      "type": "count",
+      "value": 5,
+      "min": 0
+    },
+    {
+      "id": "wool",
+      "label": "Wool goods",
+      "type": "count",
+      "value": 4,
+      "min": 0
+    },
+    {
+      "id": "wine",
+      "label": "Wine goods",
+      "type": "count",
+      "value": 3,
+      "min": 0
+    },
+    {
+      "id": "cheese",
+      "label": "Cheese goods",
+      "type": "count",
+      "value": 2,
+      "min": 0
+    },
+    {
+      "id": "grain",
+      "label": "Grain goods",
+      "type": "points",
+      "min": 0
+    },
+    {
+      "id": "trading_stations",
+      "label": "Trading stations built",
+      "type": "points",
+      "min": 0,
+      "counts_toward_total": false
+    },
+    {
+      "id": "citizens",
+      "label": "Citizen tiles after final award",
+      "type": "points",
+      "min": 0,
+      "counts_toward_total": false
+    },
+    {
+      "id": "development_status",
+      "label": "Development status multiplier",
+      "type": "points",
+      "min": 0,
+      "counts_toward_total": false
+    },
+    {
+      "id": "development_position",
+      "label": "Position on Development Track (tie-break)",
+      "type": "points",
+      "min": 0,
+      "counts_toward_total": false
+    },
+    {
+      "id": "calc",
+      "label": "Points from Trading stations built, Citizen tiles after final award, Developm...",
+      "type": "formula",
+      "expr": "((trading_stations + citizens) * development_status)"
+    }
+  ],
+  "sections": [
+    {
+      "title": "Final scoring",
+      "blocks": [
+        "coins",
+        "brocade",
+        "wool",
+        "wine",
+        "cheese",
+        "grain",
+        "trading_stations",
+        "citizens",
+        "development_status",
+        "development_position"
+      ]
+    },
+    {
+      "title": "Calculated",
+      "blocks": [
+        "calc"
+      ]
+    }
+  ],
+  "tiebreakers": [
+    {
+      "block": "development_position",
+      "order": "most"
+    },
+    {
+      "outcome": "shared"
+    }
+  ],
+  "tests": [
+    {
+      "values": {
+        "coins": 20,
+        "brocade": 2,
+        "wool": 3,
+        "wine": 1,
+        "cheese": 2,
+        "grain": 4,
+        "trading_stations": 5,
+        "citizens": 2,
+        "development_status": 4,
+        "development_position": 9
+      },
+      "total": 81
+    }
+  ],
+  "meta": {
+    "author": "Chris Graber",
+    "made_with": "AI (BGG Top 100 scoring pilot, score-sheet v0.53)",
+    "license": "CC0-1.0",
+    "updated": "2026-12-11",
+    "reviewed": false,
+    "notes": "Not checked at a real table yet. Made with AI from the rulebook; its worked examples add up.",
+    "source_page": "PDF page 9, End of game",
+    "source_url": "https://www.dlp-games.de/tpl/download/Orleans_EN.pdf"
+  }
+}

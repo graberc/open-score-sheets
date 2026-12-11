@@ -1,0 +1,149 @@
+{
+  "$schema": "https://raw.githubusercontent.com/graberc/open-score-sheets/main/schema/open-score-sheet-0.1.json",
+  "format": "open-score-sheet/0.1",
+  "id": "bgg-193738-top100",
+  "game": {
+    "name": "Great Western Trail",
+    "bgg_id": 193738,
+    "edition": "2016 original English base game, not second edition or expansion"
+  },
+  "players": {
+    "min": 2,
+    "max": 4,
+    "scoring": "per_player"
+  },
+  "win": "highest",
+  "blocks": [
+    {
+      "id": "dollars",
+      "label": "Dollars remaining",
+      "type": "points",
+      "min": 0,
+      "counts_toward_total": false
+    },
+    {
+      "id": "building_vp",
+      "label": "Private building VP",
+      "type": "points",
+      "min": 0
+    },
+    {
+      "id": "city_vp",
+      "label": "Unlocked city VP (signed)",
+      "type": "points",
+      "min": -1000
+    },
+    {
+      "id": "station_vp",
+      "label": "Train station VP",
+      "type": "points",
+      "min": 0
+    },
+    {
+      "id": "hazard_vp",
+      "label": "Collected hazard VP",
+      "type": "points",
+      "min": 0
+    },
+    {
+      "id": "cattle_vp",
+      "label": "Cattle card VP",
+      "type": "points",
+      "min": 0
+    },
+    {
+      "id": "objective_vp",
+      "label": "Objective card VP (signed)",
+      "type": "points",
+      "min": -1000
+    },
+    {
+      "id": "station_master_vp",
+      "label": "Station master task VP",
+      "type": "points",
+      "min": 0
+    },
+    {
+      "id": "late_workers",
+      "label": "Workers in fifth/sixth spaces",
+      "type": "count",
+      "value": 4,
+      "min": 0
+    },
+    {
+      "id": "cleared_disc_vp",
+      "label": "Cleared disc space VP (0 or 3)",
+      "type": "points",
+      "min": 0
+    },
+    {
+      "id": "job_market_vp",
+      "label": "Job market token VP (0 or 2)",
+      "type": "points",
+      "min": 0
+    },
+    {
+      "id": "calc",
+      "label": "Points from Dollars remaining",
+      "type": "formula",
+      "expr": "floor(dollars / 5)"
+    }
+  ],
+  "sections": [
+    {
+      "title": "Final scoring",
+      "blocks": [
+        "dollars",
+        "building_vp",
+        "city_vp",
+        "station_vp",
+        "hazard_vp",
+        "cattle_vp",
+        "objective_vp",
+        "station_master_vp",
+        "late_workers",
+        "cleared_disc_vp",
+        "job_market_vp"
+      ]
+    },
+    {
+      "title": "Calculated",
+      "blocks": [
+        "calc"
+      ]
+    }
+  ],
+  "tiebreakers": [
+    {
+      "outcome": "shared"
+    }
+  ],
+  "tests": [
+    {
+      "values": {
+        "dollars": 14,
+        "building_vp": 18,
+        "city_vp": -2,
+        "station_vp": 9,
+        "hazard_vp": 5,
+        "cattle_vp": 12,
+        "objective_vp": -3,
+        "station_master_vp": 8,
+        "late_workers": 2,
+        "cleared_disc_vp": 3,
+        "job_market_vp": 2
+      },
+      "total": 62
+    }
+  ],
+  "meta": {
+    "author": "Chris Graber",
+    "made_with": "AI (BGG Top 100 scoring pilot, score-sheet v0.53)",
+    "license": "CC0-1.0",
+    "updated": "2026-12-11",
+    "reviewed": false,
+    "notes": "Not checked at a real table yet. Made with AI from the rulebook; its worked examples add up.",
+    "source_page": "PDF page 16, End of game",
+    "source_url": "https://berndwinkler.de/pdfs/GreatWesternTrail-Spielanleitung(Englisch).pdf"
+  }
+}
