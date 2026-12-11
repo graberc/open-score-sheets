@@ -13,16 +13,24 @@ Thank you for helping. A few rules keep the library free and safe for everyone.
 
 - Rulebook text copied word for word, art, icons, logos or box images.
 - Anything personal (players' names, emails).
+- Links in row names or notes (put the official rulebook link in `meta.source_url` only).
+- Rude or hateful words. The checker blocks a list of them, and a maintainer reads every change.
 
 ## By submitting a sheet you agree
 
 that it is your own work (or made by your AI at your direction) and that you dedicate it to the public
 domain under CC0 1.0, as described in [LICENSE-SHEETS](LICENSE-SHEETS).
 
+## Verified or unverified
+
+Leave `meta.reviewed` as `false`. Only a maintainer marks a sheet verified, after it has scored a real game
+correctly; the checker rejects a pull request that sets it to `true`. If you change a verified sheet, set it
+back to `false` so it gets checked again. Played with a sheet? Tell us with the
+[I played with a sheet](https://github.com/graberc/open-score-sheets/issues/new?template=played-a-sheet.md) form.
+
 ## Made with AI?
 
-That's welcome. Put the model's name in `meta.made_with`, leave `meta.reviewed` as `false` until a person
-has checked it at the table, and include worked examples: `tools/check.py` will refuse a sheet whose
+That's welcome. Put the model's name in `meta.made_with`, and include worked examples: `tools/check.py` will refuse a sheet whose
 examples don't add up.
 
 ## Check before you send

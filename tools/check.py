@@ -10,7 +10,11 @@ For each sheet it checks the required fields, the block rules and the file
 location, then adds up every worked example in "tests" and compares the total.
 """
 import ast
+import hashlib
 import json
+import os
+import re
+import subprocess
 import math
 import operator
 import sys
@@ -21,6 +25,52 @@ FORMAT = "open-score-sheet/0.1"
 TYPES = {"points", "count", "table", "sets", "majority", "check", "per_round", "formula"}
 NEEDS = {"count": "value", "table": "table", "sets": "table", "majority": "places", "formula": "expr"}
 WINS = {"highest", "lowest", "cooperative", "none"}
+MAINTAINERS = {"graberc"}  # GitHub accounts allowed to mark a sheet as verified
+BLOCKED = ROOT / "tools" / "blocked-words.sha256"
+# Longest text allowed in each place, so sheets stay short and readable on a phone.
+LIMITS = {"label": 100, "title": 60, "name": 120, "edition": 200, "notes": 300, "author": 80, "made_with": 120}
+LEET = str.maketrans("013457@$!", "oieastasi")
+
+
+def word_hash(word):
+    return hashlib.sha256(word.encode()).hexdigest()
+
+
+def blocked_hashes():
+    if not BLOCKED.exists():
+        return set()
+    return {ln.split()[0] for ln in BLOCKED.read_text().splitlines() if ln.strip() and not ln.startswith("#")}
+
+
+def texts(sheet):
+    """Every piece of text a player could see, as (where, kind, text)."""
+    g = sheet.get("game", {})
+    yield "game name", "name", g.get("name", "")
+    yield "game edition", "edition", g.get("edition", "")
+    for b in sheet.get("blocks", []):
+        yield f"block '{b.get('id')}' label", "label", b.get("label", "")
+        for k in b.get("kinds", []):
+            yield f"block '{b.get('id')}' kind", "label", k
+    for s in sheet.get("sections", []):
+        yield "section title", "title", s.get("title", "")
+    m = sheet.get("meta", {})
+    for key in ("notes", "author", "made_with"):
+        yield f"meta {key}", key, m.get(key, "")
+
+
+def text_problems(sheet, blocked):
+    errors = []
+    for where, kind, text in texts(sheet):
+        if not isinstance(text, str):
+            continue
+        if len(text) > LIMITS[kind]:
+            errors.append(f"{where} is {len(text)} characters; keep it under {LIMITS[kind]}")
+        if re.search(r"https?://|www\.|@[a-z0-9-]+\.[a-z]", text, re.I):
+            errors.append(f"{where} has a link or email address; only meta.source_url may hold a link")
+        words = re.findall(r"[a-z]+", text.lower().translate(LEET))
+        if any(word_hash(w) in blocked for w in words):
+            errors.append(f"{where} has a word on the blocked list; please reword it")
+    return errors
 
 
 def lookup(table, n):
@@ -152,6 +202,7 @@ def check(path):
     for t in sheet.get("tiebreakers", []):
         if "block" in t and t["block"] not in ids:
             errors.append(f"tiebreaker names unknown block '{t['block']}'")
+    errors += text_problems(sheet, blocked_hashes())
     if errors:
         return sheet, errors
     tests = sheet.get("tests", [])
@@ -176,8 +227,24 @@ def check(path):
     return sheet, errors
 
 
+def changed_sheets(base):
+    """Sheets added or changed since the given git commit (used on pull requests)."""
+    out = subprocess.run(["git", "diff", "--name-only", "--diff-filter=AM", f"{base}...HEAD", "--", "sheets/"],
+                         cwd=ROOT, capture_output=True, text=True, check=True).stdout
+    return {ROOT / p for p in out.split()}
+
+
 def main():
+    if "--block-word" in sys.argv:
+        word = sys.argv[sys.argv.index("--block-word") + 1].lower().translate(LEET)
+        with BLOCKED.open("a") as f:
+            f.write(word_hash(word) + "\n")
+        print("added to the blocked list (stored only as a fingerprint, not the word itself)")
+        return 0
     write = "--write" in sys.argv
+    # On a pull request, GitHub tells us who sent it. Only maintainers may mark a sheet verified.
+    author, base = os.environ.get("PR_AUTHOR"), os.environ.get("PR_BASE")
+    guarded = changed_sheets(base) if author and base and author not in MAINTAINERS else set()
     entries, failed = [], 0
     for path in sorted((ROOT / "sheets").glob("*/*.json")):
         sheet, errors = check(path)
@@ -188,7 +255,14 @@ def main():
             for e in errors:
                 print(f"     - {e}")
             continue
-        print(f"ok   {rel}  ({len(sheet.get('tests', []))} worked examples)")
+        if path in guarded and sheet.get("meta", {}).get("reviewed"):
+            failed += 1
+            print(f"FAIL {rel}")
+            print('     - only a maintainer can mark a sheet verified: set "reviewed": false;'
+                  " it will be verified after someone plays it")
+            continue
+        status = "verified" if sheet.get("meta", {}).get("reviewed") else "unverified"
+        print(f"ok   {rel}  ({len(sheet.get('tests', []))} worked examples, {status})")
         g = sheet["game"]
         entries.append({"id": sheet["id"], "name": g["name"], "bgg_id": g.get("bgg_id"),
                         "edition": g.get("edition"), "path": rel,

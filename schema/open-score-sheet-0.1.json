@@ -198,7 +198,9 @@
           "type": "string"
         },
         "reviewed": {
-          "type": "boolean"
+          "description": "Verified: a maintainer confirmed the sheet scores real games correctly. Only maintainers may set this to true; everyone else leaves it false.",
+          "type": "boolean",
+          "default": false
         },
         "notes": {
           "description": "Short plain-language note for players, e.g. 'Not checked at a real table yet.'",
@@ -207,6 +209,15 @@
         "source_url": {
           "description": "Link to the official rulebook the scoring comes from.",
           "type": "string"
+        },
+        "reviewed_by": {
+          "description": "Who verified it (GitHub account).",
+          "type": "string"
+        },
+        "reviewed_on": {
+          "description": "When it was verified.",
+          "type": "string",
+          "format": "date"
         }
       }
     }
