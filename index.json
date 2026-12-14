@@ -1,6 +1,6 @@
 {
   "format": "open-score-sheet/0.4",
-  "count": 92,
+  "count": 93,
   "sheets": [
     {
       "id": "bgg-102794-top100",
@@ -777,6 +777,18 @@
       "bgg_id": 345972,
       "edition": "Deluxe Edition (2022) base game for this BGG entry; 2-5 players, rounds equal player count",
       "path": "sheets/345972/bgg-345972-base.json",
+      "format": "open-score-sheet/0.4",
+      "kind": "sheet",
+      "updated": "2026-12-14",
+      "badge": "checked",
+      "reviewed": false
+    },
+    {
+      "id": "bgg-348406-base",
+      "name": "Marvel Dice Throne",
+      "bgg_id": 348406,
+      "edition": "2022 Marvel set on the base Dice Throne system; rulebook 1v1, 3-player King of the Hill and 2v2 team modes (5-6 player variants excluded)",
+      "path": "sheets/348406/bgg-348406-base.json",
       "format": "open-score-sheet/0.4",
       "kind": "sheet",
       "updated": "2026-12-14",
