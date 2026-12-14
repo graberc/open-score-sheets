@@ -1,0 +1,229 @@
+{
+  "$schema": "https://raw.githubusercontent.com/graberc/open-score-sheets/main/schema/open-score-sheet-0.4.json",
+  "format": "open-score-sheet/0.4",
+  "id": "bgg-430533-base",
+  "game": {
+    "name": "Formaggio",
+    "bgg_id": 430533,
+    "edition": "standalone game, 2-4 player multiplayer rules; solo Corporation and mixed Fromage venues excluded"
+  },
+  "players": {
+    "min": 2,
+    "max": 4,
+    "scoring": "per_player"
+  },
+  "win": "highest",
+  "blocks": [
+    {
+      "id": "banca_points",
+      "label": "Banca total (rows with 2+ cheese: 2/5/9/10; columns of 2/3/4: 4/10/18)",
+      "type": "points",
+      "min": 0
+    },
+    {
+      "id": "venezia_gondolas",
+      "label": "Venezia gondola count (count a gondola once per adjacent cheese of yours)",
+      "type": "reference",
+      "counts_toward_total": false,
+      "min": 0
+    },
+    {
+      "id": "venezia_points",
+      "label": "Venezia points (rubric: 2/4/6/8/10/12/14/16/18 gondolas = 2/4/7/10/14/18/23/28/33, then +3 each)",
+      "type": "formula",
+      "expr": "when(venezia_gondolas >= 18, 33 + (venezia_gondolas - 18) * 3, when(venezia_gondolas >= 16, 28, when(venezia_gondolas >= 14, 23, when(venezia_gondolas >= 12, 18, when(venezia_gondolas >= 10, 14, when(venezia_gondolas >= 8, 10, when(venezia_gondolas >= 6, 7, when(venezia_gondolas >= 4, 4, when(venezia_gondolas >= 2, 2, 0)))))))))"
+    },
+    {
+      "id": "vigneto_bottles",
+      "label": "Vigneto complete wine bottles",
+      "type": "reference",
+      "counts_toward_total": false,
+      "min": 0
+    },
+    {
+      "id": "vigneto_points",
+      "label": "Vigneto points (1/2/3/4/5 bottles = 1/3/5/7/10, then +4 each)",
+      "type": "formula",
+      "expr": "when(vigneto_bottles >= 5, 10 + (vigneto_bottles - 5) * 4, when(vigneto_bottles == 4, 7, when(vigneto_bottles == 3, 5, when(vigneto_bottles == 2, 3, when(vigneto_bottles == 1, 1, 0)))))"
+    },
+    {
+      "id": "regioni_regions",
+      "label": "Regioni regions with your cheese (of 6)",
+      "type": "reference",
+      "counts_toward_total": false,
+      "min": 0,
+      "max": 6
+    },
+    {
+      "id": "regioni_flags",
+      "label": "Regioni flags on cities with your cheese",
+      "type": "reference",
+      "counts_toward_total": false,
+      "min": 0
+    },
+    {
+      "id": "regioni_points",
+      "label": "Regioni points (regions x flags)",
+      "type": "formula",
+      "expr": "regioni_regions * regioni_flags"
+    },
+    {
+      "id": "structures_points",
+      "label": "Structure scoring abilities (points)",
+      "type": "points",
+      "min": 0
+    },
+    {
+      "id": "fruit_fruited",
+      "label": "Fruit used for fruited cheese",
+      "type": "reference",
+      "counts_toward_total": false,
+      "min": 0
+    },
+    {
+      "id": "fruit_jam",
+      "label": "Fruit used for jam",
+      "type": "reference",
+      "counts_toward_total": false,
+      "min": 0
+    },
+    {
+      "id": "fruit_points",
+      "label": "Fruit points (fruited cheese fruit x jam fruit)",
+      "type": "formula",
+      "expr": "fruit_fruited * fruit_jam"
+    },
+    {
+      "id": "orders_completed",
+      "label": "Orders completed",
+      "type": "reference",
+      "counts_toward_total": false,
+      "min": 0
+    },
+    {
+      "id": "orders_points",
+      "label": "Order points (1/2/3/4/5/6 orders = 1/3/5/8/11/14, then +4 each)",
+      "type": "formula",
+      "expr": "when(orders_completed >= 6, 14 + (orders_completed - 6) * 4, when(orders_completed == 5, 11, when(orders_completed == 4, 8, when(orders_completed == 3, 5, when(orders_completed == 2, 3, when(orders_completed == 1, 1, 0))))))"
+    },
+    {
+      "id": "unused_resources",
+      "label": "Unused resources (1 point per 2)",
+      "type": "count",
+      "value": 1,
+      "per": 2,
+      "min": 0
+    },
+    {
+      "id": "cheese_made",
+      "label": "Cheese made in total (only for ties)",
+      "type": "reference",
+      "counts_toward_total": false,
+      "min": 0,
+      "max": 15
+    }
+  ],
+  "sections": [
+    {
+      "id": "end",
+      "title": "At the end of the game",
+      "blocks": [
+        "banca_points",
+        "venezia_gondolas",
+        "venezia_points",
+        "vigneto_bottles",
+        "vigneto_points",
+        "regioni_regions",
+        "regioni_flags",
+        "regioni_points",
+        "structures_points",
+        "fruit_fruited",
+        "fruit_jam",
+        "fruit_points",
+        "orders_completed",
+        "orders_points",
+        "unused_resources",
+        "cheese_made"
+      ],
+      "subtotal": true,
+      "end_of_game": true
+    }
+  ],
+  "tiebreakers": [
+    {
+      "block": "cheese_made",
+      "order": "most"
+    },
+    {
+      "outcome": "shared"
+    }
+  ],
+  "tests": [
+    {
+      "values": {
+        "banca_points": 16,
+        "venezia_gondolas": 7,
+        "vigneto_bottles": 4,
+        "regioni_regions": 3,
+        "regioni_flags": 4,
+        "structures_points": 8,
+        "fruit_fruited": 1,
+        "fruit_jam": 3,
+        "orders_completed": 4,
+        "unused_resources": 3,
+        "cheese_made": 14
+      },
+      "subtotals": {
+        "end": 62
+      },
+      "total": 62
+    },
+    {
+      "values": {
+        "banca_points": 18,
+        "venezia_gondolas": 12,
+        "vigneto_bottles": 6,
+        "regioni_regions": 4,
+        "regioni_flags": 5,
+        "structures_points": 6,
+        "fruit_fruited": 3,
+        "fruit_jam": 3,
+        "orders_completed": 7,
+        "unused_resources": 5,
+        "cheese_made": 15
+      },
+      "subtotals": {
+        "end": 105
+      },
+      "total": 105
+    },
+    {
+      "values": {
+        "banca_points": 0,
+        "venezia_gondolas": 1,
+        "vigneto_bottles": 0,
+        "regioni_regions": 1,
+        "regioni_flags": 0,
+        "structures_points": 0,
+        "fruit_fruited": 2,
+        "fruit_jam": 0,
+        "orders_completed": 1,
+        "unused_resources": 1,
+        "cheese_made": 9
+      },
+      "subtotals": {
+        "end": 1
+      },
+      "total": 1
+    }
+  ],
+  "meta": {
+    "made_with": "Muse (Muse Spark 1.3), from the official rulebook",
+    "license": "CC0-1.0",
+    "updated": "2026-12-14",
+    "reviewed": false,
+    "notes": "Not checked at a real table yet.",
+    "source_url": "https://drive.google.com/file/d/1KPr_V-tx1gdbdxTb6dKU3tYJRzDA0y2w/view?usp=sharing",
+    "source_page": "pages 2, 10-14 and 20"
+  }
+}
