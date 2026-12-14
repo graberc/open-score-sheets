@@ -14,7 +14,7 @@ check whether `sheets/<BGG number>/` already exists. In the pull request for a g
 Format: done box · game (year) · BoardGameGeek number and link · weight
 
 - [x] Little Tavern (2024) · [BGG 403250](https://boardgamegeek.com/boardgame/403250) · weight 1.2 · PR #1
-- [ ] Sushi Roll (2019) · [BGG 271869](https://boardgamegeek.com/boardgame/271869) · weight 1.3
+- [x] Sushi Roll (2019) · [BGG 271869](https://boardgamegeek.com/boardgame/271869) · weight 1.3 · PR #2
 - [ ] Sea Salt & Paper (2022) · [BGG 367220](https://boardgamegeek.com/boardgame/367220) · weight 1.5
 - [ ] Carcassonne (2000) · [BGG 822](https://boardgamegeek.com/boardgame/822) · weight 1.9
 - [ ] Dice Forge (2017) · [BGG 194594](https://boardgamegeek.com/boardgame/194594) · weight 2.0
