@@ -1,0 +1,173 @@
+{
+  "$schema": "https://raw.githubusercontent.com/graberc/open-score-sheets/main/schema/open-score-sheet-0.4.json",
+  "format": "open-score-sheet/0.4",
+  "id": "bgg-329465-base",
+  "game": {
+    "name": "Red Rising",
+    "bgg_id": 329465,
+    "edition": "base game, multiplayer rules (solo Automa excluded)"
+  },
+  "players": {
+    "min": 2,
+    "max": 6,
+    "scoring": "per_player"
+  },
+  "win": "highest",
+  "blocks": [
+    {
+      "id": "hand_core",
+      "label": "Core values of cards in hand (total)",
+      "type": "points",
+      "min": 0,
+      "end_of_game": true
+    },
+    {
+      "id": "hand_bonus",
+      "label": "End-game bonuses on hand cards (net, can be negative)",
+      "type": "points",
+      "end_of_game": true
+    },
+    {
+      "id": "fleet_position",
+      "label": "Fleet Track position (0 to 10)",
+      "type": "table",
+      "table": [
+        0,
+        1,
+        3,
+        6,
+        10,
+        15,
+        21,
+        28,
+        34,
+        39,
+        43
+      ],
+      "min": 0,
+      "max": 10,
+      "end_of_game": true
+    },
+    {
+      "id": "helium",
+      "label": "Helium tokens (3 points each)",
+      "type": "count",
+      "value": 3,
+      "min": 0,
+      "end_of_game": true
+    },
+    {
+      "id": "sovereign",
+      "label": "Sovereign token (10 points)",
+      "type": "check",
+      "value": 10,
+      "only_one": true,
+      "end_of_game": true
+    },
+    {
+      "id": "influence_points",
+      "label": "Influence points (most 4 each, second most 2 each, others 1 each)",
+      "type": "points",
+      "min": 0,
+      "end_of_game": true
+    },
+    {
+      "id": "hand_size",
+      "label": "Cards in hand at scoring (for the excess penalty)",
+      "type": "reference",
+      "counts_toward_total": false,
+      "min": 0,
+      "end_of_game": true
+    },
+    {
+      "id": "excess_cards",
+      "label": "Excess cards penalty (lose 10 per card beyond the 7th)",
+      "type": "formula",
+      "expr": "max(0, hand_size - 7) * -10",
+      "end_of_game": true
+    }
+  ],
+  "sections": [
+    {
+      "id": "end",
+      "title": "At the end of the game",
+      "blocks": [
+        "hand_core",
+        "hand_bonus",
+        "fleet_position",
+        "helium",
+        "sovereign",
+        "influence_points",
+        "hand_size",
+        "excess_cards"
+      ],
+      "subtotal": true,
+      "end_of_game": true
+    }
+  ],
+  "tiebreakers": [
+    {
+      "block": "sovereign",
+      "order": "most"
+    },
+    {
+      "outcome": "shared"
+    }
+  ],
+  "tests": [
+    {
+      "values": {
+        "hand_core": 120,
+        "hand_bonus": 85,
+        "fleet_position": 7,
+        "helium": 5,
+        "sovereign": false,
+        "influence_points": 12,
+        "hand_size": 7
+      },
+      "subtotals": {
+        "end": 260
+      },
+      "total": 260
+    },
+    {
+      "values": {
+        "hand_core": 95,
+        "hand_bonus": -20,
+        "fleet_position": 10,
+        "helium": 8,
+        "sovereign": true,
+        "influence_points": 32,
+        "hand_size": 9
+      },
+      "subtotals": {
+        "end": 164
+      },
+      "total": 164
+    },
+    {
+      "values": {
+        "hand_core": 40,
+        "hand_bonus": 0,
+        "fleet_position": 0,
+        "helium": 0,
+        "sovereign": false,
+        "influence_points": 3,
+        "hand_size": 5
+      },
+      "subtotals": {
+        "end": 43
+      },
+      "total": 43
+    }
+  ],
+  "meta": {
+    "made_with": "Muse (Muse Spark 1.3), from the official rulebook",
+    "license": "CC0-1.0",
+    "updated": "2026-12-14",
+    "reviewed": false,
+    "notes": "Not checked at a real table yet.",
+    "source_url": "https://tinyurl.com/37v6ar4w",
+    "source_page": "page 6 (game end and scoring, tie); page 2 (setup, 2-player neutral Influence)"
+  }
+}
