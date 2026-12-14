@@ -1,0 +1,157 @@
+{
+  "$schema": "https://raw.githubusercontent.com/graberc/open-score-sheets/main/schema/open-score-sheet-0.4.json",
+  "format": "open-score-sheet/0.4",
+  "id": "bgg-334537-base",
+  "game": {
+    "name": "Altay: Dawn of Civilization",
+    "bgg_id": 334537,
+    "edition": "base game (Ares Games 2024, rules v1.0); Seafarers expansion and promos excluded; trading optional rule scores nothing"
+  },
+  "players": {
+    "min": 2,
+    "max": 4,
+    "scoring": "per_player"
+  },
+  "win": "highest",
+  "blocks": [
+    {
+      "id": "technologies",
+      "label": "Finished technologies (level 1 and 2): their VP",
+      "type": "points",
+      "min": 0
+    },
+    {
+      "id": "wonders",
+      "label": "Finished wonders: their VP (each counts up to 7)",
+      "type": "points",
+      "min": 0
+    },
+    {
+      "id": "secret_wonder",
+      "label": "Finished your own secret wonder (bonus)",
+      "type": "check",
+      "value": 3
+    },
+    {
+      "id": "action_cards",
+      "label": "Action cards you own: their VP",
+      "type": "points",
+      "min": 0
+    },
+    {
+      "id": "territories",
+      "label": "Territories with your settlements (1 each) plus VP markers in them",
+      "type": "points",
+      "min": 0
+    },
+    {
+      "id": "captured_settlements",
+      "label": "Opponents' settlements you captured (1 each)",
+      "type": "count",
+      "value": 1,
+      "min": 0
+    },
+    {
+      "id": "conquest_markers",
+      "label": "Conquest markers: total of their values (1 VP per 3)",
+      "type": "count",
+      "value": 1,
+      "per": 3,
+      "min": 0
+    },
+    {
+      "id": "wonders_for_ties",
+      "label": "Wonders with secret bonus (ties only)",
+      "type": "formula",
+      "expr": "wonders + 3 * secret_wonder",
+      "counts_toward_total": false
+    }
+  ],
+  "sections": [
+    {
+      "id": "end",
+      "title": "At the end of the game",
+      "blocks": [
+        "technologies",
+        "wonders",
+        "secret_wonder",
+        "action_cards",
+        "territories",
+        "captured_settlements",
+        "conquest_markers"
+      ],
+      "end_of_game": true
+    },
+    {
+      "id": "ties",
+      "title": "Tie-breaks",
+      "blocks": [
+        "wonders_for_ties"
+      ]
+    }
+  ],
+  "tiebreakers": [
+    {
+      "block": "technologies",
+      "order": "most"
+    },
+    {
+      "block": "wonders_for_ties",
+      "order": "most"
+    },
+    {
+      "block": "action_cards",
+      "order": "most"
+    },
+    {
+      "block": "territories",
+      "order": "most"
+    },
+    {
+      "block": "captured_settlements",
+      "order": "most"
+    },
+    {
+      "block": "conquest_markers",
+      "order": "most"
+    },
+    {
+      "outcome": "shared"
+    }
+  ],
+  "tests": [
+    {
+      "values": {
+        "technologies": 5,
+        "wonders": 6,
+        "secret_wonder": true,
+        "action_cards": 4,
+        "territories": 9,
+        "captured_settlements": 2,
+        "conquest_markers": 10
+      },
+      "total": 32
+    },
+    {
+      "values": {
+        "technologies": 2,
+        "wonders": 0,
+        "secret_wonder": false,
+        "action_cards": 7,
+        "territories": 6,
+        "captured_settlements": 0,
+        "conquest_markers": 2
+      },
+      "total": 15
+    }
+  ],
+  "meta": {
+    "made_with": "Claude (Claude Opus 5.5), from the official rulebook",
+    "license": "CC0-1.0",
+    "updated": "2026-12-14",
+    "reviewed": false,
+    "notes": "Not checked at a real table yet.",
+    "source_url": "https://www.aresgames.eu/35664",
+    "source_page": "page 15 (end of the game, scoring and ties); page 4 (2-4 players)"
+  }
+}
