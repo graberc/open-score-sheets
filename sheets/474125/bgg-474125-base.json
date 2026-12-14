@@ -1,0 +1,192 @@
+{
+  "$schema": "https://raw.githubusercontent.com/graberc/open-score-sheets/main/schema/open-score-sheet-0.4.json",
+  "format": "open-score-sheet/0.4",
+  "id": "bgg-474125-base",
+  "game": {
+    "name": "-60° Sixty Below",
+    "bgg_id": 474125,
+    "edition": "base game, 2-4 players; the solo game against Arka scores Arka differently and is not covered"
+  },
+  "players": {
+    "min": 2,
+    "max": 4,
+    "scoring": "per_player"
+  },
+  "win": "highest",
+  "blocks": [
+    {
+      "id": "milestones",
+      "label": "Milestone tiles you placed",
+      "type": "points",
+      "min": 0
+    },
+    {
+      "id": "expedition_track",
+      "label": "Expedition track: points on spaces you reached",
+      "type": "points",
+      "min": 0
+    },
+    {
+      "id": "experts_4th_5th",
+      "label": "4th and 5th Experts in a column (2 each)",
+      "type": "count",
+      "value": 2,
+      "min": 0,
+      "max": 6
+    },
+    {
+      "id": "mission_coordinators",
+      "label": "Mission Coordinators (1 each)",
+      "type": "count",
+      "value": 1,
+      "min": 0
+    },
+    {
+      "id": "pilot_mechanic",
+      "label": "Pilots and Mechanics (points from Expert Action tiles)",
+      "type": "points",
+      "min": 0
+    },
+    {
+      "id": "station_sites",
+      "label": "Station Sites you built",
+      "type": "points",
+      "min": 0
+    },
+    {
+      "id": "stations",
+      "label": "Stations: points uncovered on your Tableau",
+      "type": "points",
+      "min": 0
+    },
+    {
+      "id": "upgrades",
+      "label": "Upgrades: points uncovered on your Tableau",
+      "type": "points",
+      "min": 0
+    },
+    {
+      "id": "adjacent_upgraded",
+      "label": "Upgraded Stations next to another of yours (-3 each)",
+      "type": "count",
+      "value": -3,
+      "min": 0
+    },
+    {
+      "id": "expedition_cards",
+      "label": "Expedition Cards in your deck",
+      "type": "points",
+      "min": 0
+    },
+    {
+      "id": "project_cards",
+      "label": "Project Cards, including end-game effects",
+      "type": "points",
+      "min": 0
+    },
+    {
+      "id": "meteorite",
+      "label": "Meteorite end-game points (only some Meteorites)",
+      "type": "points",
+      "min": 0,
+      "chips": [2, 3, 5]
+    },
+    {
+      "id": "coins",
+      "label": "Coins left (only for ties)",
+      "type": "reference",
+      "min": 0,
+      "counts_toward_total": false
+    }
+  ],
+  "sections": [
+    {
+      "id": "during",
+      "title": "During the game",
+      "blocks": [
+        "milestones",
+        "expedition_track"
+      ]
+    },
+    {
+      "id": "end",
+      "title": "At the end of the game",
+      "blocks": [
+        "experts_4th_5th",
+        "mission_coordinators",
+        "pilot_mechanic",
+        "station_sites",
+        "stations",
+        "upgrades",
+        "adjacent_upgraded",
+        "expedition_cards",
+        "project_cards",
+        "meteorite"
+      ],
+      "end_of_game": true
+    },
+    {
+      "id": "ties",
+      "title": "Tie-break",
+      "blocks": [
+        "coins"
+      ]
+    }
+  ],
+  "tiebreakers": [
+    {
+      "block": "coins",
+      "order": "most"
+    },
+    {
+      "outcome": "shared"
+    }
+  ],
+  "tests": [
+    {
+      "values": {
+        "milestones": 14,
+        "expedition_track": 8,
+        "experts_4th_5th": 2,
+        "mission_coordinators": 1,
+        "pilot_mechanic": 2,
+        "station_sites": 6,
+        "stations": 4,
+        "upgrades": 9,
+        "adjacent_upgraded": 0,
+        "expedition_cards": 7,
+        "project_cards": 15,
+        "meteorite": 0,
+        "coins": 5
+      },
+      "total": 70
+    },
+    {
+      "values": {
+        "milestones": 10,
+        "expedition_track": 12,
+        "experts_4th_5th": 0,
+        "mission_coordinators": 2,
+        "pilot_mechanic": 0,
+        "station_sites": 9,
+        "stations": 6,
+        "upgrades": 12,
+        "adjacent_upgraded": 2,
+        "expedition_cards": 3,
+        "project_cards": 22,
+        "meteorite": 5,
+        "coins": 1
+      },
+      "total": 75
+    }
+  ],
+  "meta": {
+    "made_with": "Claude (Claude Opus 5.5), from the official rulebook",
+    "license": "CC0-1.0",
+    "updated": "2026-12-14",
+    "reviewed": false,
+    "notes": "Not checked at a real table yet.",
+    "source_url": "https://www.nanox.games/s/Sixty-Below-EN-Rulebook-lowlowres.pdf",
+    "source_page": "pages 12, 15-18 and 24 (final scoring and ties: page 17)"
+  }
+}
