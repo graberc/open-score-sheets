@@ -26,7 +26,7 @@ Format: done box · game (year) · BoardGameGeek number and link · weight
 - [x] Red Rising (2021) · [BGG 329465](https://boardgamegeek.com/boardgame/329465) · weight 2.3 · PR #17
 - [x] Dominion (2008) · [BGG 36218](https://boardgamegeek.com/boardgame/36218) · weight 2.3 · PR #18
 - [x] Formaggio (2025) · [BGG 430533](https://boardgamegeek.com/boardgame/430533) · weight 2.4 · PR #19
-- [ ] Invincible: The Hero-Building Game (2024) · [BGG 396251](https://boardgamegeek.com/boardgame/396251) · weight 2.5
+- [x] Invincible: The Hero-Building Game (2024) · [BGG 396251](https://boardgamegeek.com/boardgame/396251) · weight 2.5 · PR #20
 - [ ] Acquire (1963) · [BGG 5](https://boardgamegeek.com/boardgame/5) · weight 2.5
 - [ ] Neuroshima Hex (2006) · [BGG 21241](https://boardgamegeek.com/boardgame/21241) · weight 2.6
 - [ ] Wild Tiled West (2023) · [BGG 342032](https://boardgamegeek.com/boardgame/342032) · weight 2.7
