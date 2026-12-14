@@ -1,6 +1,6 @@
 {
   "format": "open-score-sheet/0.4",
-  "count": 90,
+  "count": 91,
   "sheets": [
     {
       "id": "bgg-102794-top100",
@@ -11,6 +11,18 @@
       "format": "open-score-sheet/0.1",
       "kind": "sheet",
       "updated": "2026-12-11",
+      "badge": "checked",
+      "reviewed": false
+    },
+    {
+      "id": "bgg-107529-base",
+      "name": "Kingdom Builder",
+      "bgg_id": 107529,
+      "edition": "base game (expansions excluded)",
+      "path": "sheets/107529/bgg-107529-base.json",
+      "format": "open-score-sheet/0.4",
+      "kind": "sheet",
+      "updated": "2026-12-14",
       "badge": "checked",
       "reviewed": false
     },
