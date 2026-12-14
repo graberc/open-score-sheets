@@ -1,6 +1,6 @@
 {
   "format": "open-score-sheet/0.4",
-  "count": 93,
+  "count": 94,
   "sheets": [
     {
       "id": "bgg-102794-top100",
@@ -434,6 +434,18 @@
       "badge": "checked",
       "reviewed": false,
       "base": "bgg-204583-base"
+    },
+    {
+      "id": "bgg-244271-base",
+      "name": "Dice Throne: Season Two – Battle Chest",
+      "bgg_id": 244271,
+      "edition": "Season Two Battle Chest (eight heroes)",
+      "path": "sheets/244271/bgg-244271-base.json",
+      "format": "open-score-sheet/0.4",
+      "kind": "sheet",
+      "updated": "2026-12-14",
+      "badge": "checked",
+      "reviewed": false
     },
     {
       "id": "bgg-244521-top100",
