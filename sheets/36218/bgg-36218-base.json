@@ -1,0 +1,162 @@
+{
+  "$schema": "https://raw.githubusercontent.com/graberc/open-score-sheets/main/schema/open-score-sheet-0.4.json",
+  "blocks": [
+    {
+      "id": "estates",
+      "label": "Estates you own (1 point each)",
+      "min": 0,
+      "type": "count",
+      "value": 1
+    },
+    {
+      "id": "duchies",
+      "label": "Duchies you own (3 points each)",
+      "min": 0,
+      "type": "count",
+      "value": 3
+    },
+    {
+      "id": "provinces",
+      "label": "Provinces you own (6 points each)",
+      "min": 0,
+      "type": "count",
+      "value": 6
+    },
+    {
+      "counts_toward_total": false,
+      "id": "gardens_owned",
+      "label": "Gardens you own (count only, points below)",
+      "min": 0,
+      "type": "reference"
+    },
+    {
+      "counts_toward_total": false,
+      "id": "total_cards_owned",
+      "label": "All cards you own (count only, for Gardens)",
+      "min": 0,
+      "type": "reference"
+    },
+    {
+      "expr": "floor(total_cards_owned / 10) * gardens_owned",
+      "id": "gardens_points",
+      "label": "Gardens points (1 per 10 cards you own, per Gardens)",
+      "type": "formula"
+    },
+    {
+      "id": "curses",
+      "label": "Curses you own (-1 point each)",
+      "min": 0,
+      "subtracts": true,
+      "type": "points"
+    },
+    {
+      "counts_toward_total": false,
+      "id": "turns_taken",
+      "label": "Turns you took (only for ties)",
+      "min": 0,
+      "type": "reference"
+    }
+  ],
+  "format": "open-score-sheet/0.4",
+  "game": {
+    "bgg_id": 36218,
+    "edition": "Second Edition base game, 2-4 players; expansions and 5-6 player base-cards rules excluded",
+    "name": "Dominion"
+  },
+  "id": "bgg-36218-base",
+  "meta": {
+    "license": "CC0-1.0",
+    "made_with": "Muse (Muse Spark 1.3), from the official rulebook",
+    "notes": "Not checked at a real table yet.",
+    "reviewed": false,
+    "source_page": "pages 2-4, 6 and 12",
+    "source_url": "https://www.riograndegames.com/wp-content/uploads/2016/09/Dominion2E.pdf",
+    "updated": "2026-12-14"
+  },
+  "players": {
+    "max": 4,
+    "min": 2,
+    "scoring": "per_player"
+  },
+  "sections": [
+    {
+      "blocks": [
+        "estates",
+        "duchies",
+        "provinces",
+        "gardens_owned",
+        "total_cards_owned",
+        "gardens_points",
+        "curses"
+      ],
+      "end_of_game": true,
+      "id": "end",
+      "subtotal": true,
+      "title": "At the end of the game"
+    },
+    {
+      "blocks": [
+        "turns_taken"
+      ],
+      "id": "tiebreak",
+      "title": "Tie-break"
+    }
+  ],
+  "tests": [
+    {
+      "subtotals": {
+        "end": 32
+      },
+      "total": 32,
+      "values": {
+        "curses": 1,
+        "duchies": 2,
+        "estates": 3,
+        "gardens_owned": 0,
+        "provinces": 4,
+        "total_cards_owned": 28,
+        "turns_taken": 15
+      }
+    },
+    {
+      "subtotals": {
+        "end": 21
+      },
+      "total": 21,
+      "values": {
+        "curses": 4,
+        "duchies": 1,
+        "estates": 1,
+        "gardens_owned": 3,
+        "provinces": 2,
+        "total_cards_owned": 37,
+        "turns_taken": 14
+      }
+    },
+    {
+      "subtotals": {
+        "end": 3
+      },
+      "total": 3,
+      "values": {
+        "curses": 0,
+        "duchies": 0,
+        "estates": 3,
+        "gardens_owned": 0,
+        "provinces": 0,
+        "total_cards_owned": 10,
+        "turns_taken": 1
+      }
+    }
+  ],
+  "tiebreakers": [
+    {
+      "block": "turns_taken",
+      "order": "least"
+    },
+    {
+      "outcome": "shared"
+    }
+  ],
+  "win": "highest"
+}
