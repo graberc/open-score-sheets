@@ -1,0 +1,70 @@
+{
+  "$schema": "https://raw.githubusercontent.com/graberc/open-score-sheets/main/schema/open-score-sheet-0.4.json",
+  "format": "open-score-sheet/0.4",
+  "id": "bgg-210292-base",
+  "game": {
+    "name": "Moonstone",
+    "bgg_id": 210292,
+    "edition": "base game, standard scenario, Basic Rules v3; alternate scenarios, campaign and organised-play tournament scoring excluded"
+  },
+  "players": {
+    "min": 2,
+    "max": 4,
+    "scoring": "per_player"
+  },
+  "win": "highest",
+  "blocks": [
+    {
+      "id": "moonstones_held",
+      "label": "Moonstones your troupe holds at game end (1 each)",
+      "type": "count",
+      "value": 1,
+      "min": 0,
+      "max": 7
+    }
+  ],
+  "sections": [
+    {
+      "id": "end",
+      "title": "At the end of the game",
+      "blocks": [
+        "moonstones_held"
+      ],
+      "end_of_game": true
+    }
+  ],
+  "tiebreakers": [
+    {
+      "outcome": "replay"
+    }
+  ],
+  "tests": [
+    {
+      "values": {
+        "moonstones_held": 4
+      },
+      "total": 4
+    },
+    {
+      "values": {
+        "moonstones_held": 3
+      },
+      "total": 3
+    },
+    {
+      "values": {
+        "moonstones_held": 0
+      },
+      "total": 0
+    }
+  ],
+  "meta": {
+    "made_with": "Muse (Muse Spark 1.3), from the official rulebook",
+    "license": "CC0-1.0",
+    "updated": "2026-12-14",
+    "reviewed": false,
+    "notes": "Not checked at a real table yet.",
+    "source_url": "https://www.moonstonethegame.com/s/moonstone-basic-rules-v3.pdf",
+    "source_page": "pages 2, 5-7, 13"
+  }
+}
