@@ -1,6 +1,6 @@
 {
   "format": "open-score-sheet/0.4",
-  "count": 80,
+  "count": 81,
   "sheets": [
     {
       "id": "bgg-102794-top100",
@@ -768,6 +768,18 @@
       "format": "open-score-sheet/0.1",
       "kind": "sheet",
       "updated": "2026-12-11",
+      "badge": "checked",
+      "reviewed": false
+    },
+    {
+      "id": "bgg-367220-base",
+      "name": "Sea Salt & Paper",
+      "bgg_id": 367220,
+      "edition": "base game",
+      "path": "sheets/367220/bgg-367220-base.json",
+      "format": "open-score-sheet/0.4",
+      "kind": "sheet",
+      "updated": "2026-12-14",
       "badge": "checked",
       "reviewed": false
     },
