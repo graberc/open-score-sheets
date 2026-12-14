@@ -1,6 +1,6 @@
 {
   "format": "open-score-sheet/0.4",
-  "count": 91,
+  "count": 92,
   "sheets": [
     {
       "id": "bgg-102794-top100",
@@ -311,6 +311,18 @@
       "format": "open-score-sheet/0.2",
       "kind": "sheet",
       "updated": "2026-12-11",
+      "badge": "checked",
+      "reviewed": false
+    },
+    {
+      "id": "bgg-210292-base",
+      "name": "Moonstone",
+      "bgg_id": 210292,
+      "edition": "base game, standard scenario, Basic Rules v3; alternate scenarios, campaign and organised-play tournament scoring excluded",
+      "path": "sheets/210292/bgg-210292-base.json",
+      "format": "open-score-sheet/0.4",
+      "kind": "sheet",
+      "updated": "2026-12-14",
       "badge": "checked",
       "reviewed": false
     },
