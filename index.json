@@ -1,6 +1,6 @@
 {
   "format": "open-score-sheet/0.4",
-  "count": 94,
+  "count": 95,
   "sheets": [
     {
       "id": "bgg-102794-top100",
@@ -720,6 +720,18 @@
       "format": "open-score-sheet/0.1",
       "kind": "sheet",
       "updated": "2026-12-11",
+      "badge": "checked",
+      "reviewed": false
+    },
+    {
+      "id": "bgg-329465-base",
+      "name": "Red Rising",
+      "bgg_id": 329465,
+      "edition": "base game, multiplayer rules (solo Automa excluded)",
+      "path": "sheets/329465/bgg-329465-base.json",
+      "format": "open-score-sheet/0.4",
+      "kind": "sheet",
+      "updated": "2026-12-14",
       "badge": "checked",
       "reviewed": false
     },
