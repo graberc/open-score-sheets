@@ -1,0 +1,203 @@
+{
+  "$schema": "https://raw.githubusercontent.com/graberc/open-score-sheets/main/schema/open-score-sheet-0.4.json",
+  "format": "open-score-sheet/0.4",
+  "id": "bgg-446699-base",
+  "game": {
+    "name": "Ants",
+    "bgg_id": 446699,
+    "edition": "base game (Cranio Creations), 2-4 players"
+  },
+  "players": {
+    "min": 2,
+    "max": 4,
+    "scoring": "per_player"
+  },
+  "win": "highest",
+  "blocks": [
+    {
+      "id": "stars_nest",
+      "label": "Nest stars: VP showing on top of that stack (20 if all taken)",
+      "type": "points",
+      "min": 0
+    },
+    {
+      "id": "stars_pheromones",
+      "label": "Pheromone stars: VP showing on top of that stack (20 if all taken)",
+      "type": "points",
+      "min": 0
+    },
+    {
+      "id": "stars_deeds",
+      "label": "Deed stars: VP showing on top of that stack (20 if all taken)",
+      "type": "points",
+      "min": 0
+    },
+    {
+      "id": "swarming",
+      "label": "Swarming spaces your discs hold on the Nuptial Flight track",
+      "type": "points",
+      "min": 0
+    },
+    {
+      "id": "cards",
+      "label": "Played cards (printed VP plus card scoring effects)",
+      "type": "points",
+      "min": 0
+    },
+    {
+      "id": "enemies",
+      "label": "Defeated enemies (VP on your Abilities area)",
+      "type": "points",
+      "min": 0
+    },
+    {
+      "id": "special_objects",
+      "label": "Special Object tiles collected",
+      "type": "points",
+      "min": 0
+    },
+    {
+      "id": "production_4th",
+      "label": "Production tracks stopped on the 4th space (1 each)",
+      "type": "count",
+      "value": 1,
+      "min": 0,
+      "max": 5
+    },
+    {
+      "id": "production_5th",
+      "label": "Production tracks on the 5th space (3 each)",
+      "type": "count",
+      "value": 3,
+      "min": 0,
+      "max": 5
+    },
+    {
+      "id": "ants",
+      "label": "Ants left on your board, Wild Ants too (1 each; not eggs or larvae)",
+      "type": "count",
+      "value": 1,
+      "min": 0
+    },
+    {
+      "id": "storage_penalty",
+      "label": "Emergency Storage: rightmost penalty showing",
+      "type": "points",
+      "subtracts": true,
+      "min": 0
+    },
+    {
+      "id": "minus3_tokens",
+      "label": "-3 VP tokens taken (-3 each)",
+      "type": "count",
+      "value": -3,
+      "min": 0
+    },
+    {
+      "id": "stars_count",
+      "label": "Stars obtained (only for ties)",
+      "type": "reference",
+      "counts_toward_total": false,
+      "min": 0,
+      "max": 9
+    },
+    {
+      "id": "cubes_left",
+      "label": "Food, Leaf and Mushroom cubes left (only for ties)",
+      "type": "reference",
+      "counts_toward_total": false,
+      "min": 0
+    }
+  ],
+  "sections": [
+    {
+      "id": "end",
+      "title": "At the end of the game",
+      "blocks": [
+        "stars_nest",
+        "stars_pheromones",
+        "stars_deeds",
+        "swarming",
+        "cards",
+        "enemies",
+        "special_objects",
+        "production_4th",
+        "production_5th",
+        "ants",
+        "storage_penalty",
+        "minus3_tokens"
+      ],
+      "end_of_game": true
+    },
+    {
+      "id": "ties",
+      "title": "Tie-breaks",
+      "blocks": [
+        "stars_count",
+        "cubes_left"
+      ]
+    }
+  ],
+  "tiebreakers": [
+    {
+      "block": "stars_count",
+      "order": "most"
+    },
+    {
+      "block": "cubes_left",
+      "order": "most"
+    },
+    {
+      "outcome": "shared"
+    }
+  ],
+  "tests": [
+    {
+      "values": {
+        "stars_nest": 12,
+        "stars_pheromones": 12,
+        "stars_deeds": 10,
+        "swarming": 15,
+        "cards": 21,
+        "enemies": 11,
+        "special_objects": 6,
+        "production_4th": 1,
+        "production_5th": 1,
+        "ants": 6,
+        "storage_penalty": 4,
+        "minus3_tokens": 0,
+        "stars_count": 7,
+        "cubes_left": 3
+      },
+      "total": 93
+    },
+    {
+      "values": {
+        "stars_nest": 0,
+        "stars_pheromones": 5,
+        "stars_deeds": 0,
+        "swarming": 0,
+        "cards": 8,
+        "enemies": 3,
+        "special_objects": 0,
+        "production_4th": 2,
+        "production_5th": 0,
+        "ants": 3,
+        "storage_penalty": 2,
+        "minus3_tokens": 2,
+        "stars_count": 1,
+        "cubes_left": 0
+      },
+      "total": 13
+    }
+  ],
+  "meta": {
+    "made_with": "Claude (Claude Opus 5.5), from the official rulebook",
+    "license": "CC0-1.0",
+    "updated": "2026-12-14",
+    "reviewed": false,
+    "notes": "Not checked at a real table yet.",
+    "source_url": "https://capstone-games.com/cdn/shop/files/ANTS_Rules_ENG_web.pdf",
+    "source_page": "page 16 (end of game, scoring, ties, worked example); pages 14-15 (stars, swarming, storage)"
+  }
+}
