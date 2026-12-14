@@ -1,0 +1,234 @@
+{
+  "$schema": "https://raw.githubusercontent.com/graberc/open-score-sheets/main/schema/open-score-sheet-0.4.json",
+  "format": "open-score-sheet/0.4",
+  "id": "bgg-271869-base",
+  "game": {
+    "name": "Sushi Roll",
+    "bgg_id": 271869,
+    "edition": "base game"
+  },
+  "players": {
+    "min": 2,
+    "max": 5,
+    "scoring": "per_player"
+  },
+  "win": "highest",
+  "blocks": [
+    {
+      "id": "maki_each_round",
+      "label": "Maki rolls each round (most 6, second most 3)",
+      "type": "per_round",
+      "rounds": 3,
+      "min": 0
+    },
+    {
+      "id": "nigiri_each_round",
+      "label": "Nigiri each round (egg 1, salmon 2, squid 3; on wasabi, triple)",
+      "type": "per_round",
+      "rounds": 3,
+      "min": 0
+    },
+    {
+      "id": "appetizers_each_round",
+      "label": "Appetizers each round (dumpling, tempura and sashimi sets)",
+      "type": "per_round",
+      "rounds": 3,
+      "min": 0
+    },
+    {
+      "id": "pudding_most",
+      "label": "Pudding tokens (most: +6)",
+      "type": "majority",
+      "places": [
+        6
+      ],
+      "ties": "all_get",
+      "min": 0,
+      "end_of_game": true
+    },
+    {
+      "id": "pudding_fewest",
+      "label": "Pudding tokens again (fewest: -6; no penalty with 2 players)",
+      "type": "majority",
+      "places": [
+        -6
+      ],
+      "places_by_players": {
+        "2": [
+          0
+        ]
+      },
+      "order": "fewest",
+      "ties": "all_get",
+      "min": 0,
+      "end_of_game": true
+    },
+    {
+      "id": "leftover_tokens",
+      "label": "Unused menu and chopsticks tokens (1 point per pair)",
+      "type": "count",
+      "value": 1,
+      "per": 2,
+      "min": 0,
+      "end_of_game": true
+    }
+  ],
+  "sections": [
+    {
+      "id": "rounds",
+      "title": "Each round",
+      "blocks": [
+        "maki_each_round",
+        "nigiri_each_round",
+        "appetizers_each_round"
+      ],
+      "subtotal": true
+    },
+    {
+      "id": "end",
+      "title": "At the end of the game",
+      "blocks": [
+        "pudding_most",
+        "pudding_fewest",
+        "leftover_tokens"
+      ],
+      "subtotal": true,
+      "end_of_game": true
+    }
+  ],
+  "tiebreakers": [
+    {
+      "block": "pudding_most",
+      "order": "most"
+    },
+    {
+      "outcome": "shared"
+    }
+  ],
+  "tests": [
+    {
+      "values": {
+        "appetizers_each_round": [
+          8,
+          10,
+          6
+        ],
+        "leftover_tokens": 5,
+        "maki_each_round": [
+          6,
+          3,
+          0
+        ],
+        "nigiri_each_round": [
+          5,
+          4,
+          7
+        ],
+        "pudding_fewest": 6,
+        "pudding_most": 6
+      },
+      "others": [
+        {
+          "pudding_fewest": 6,
+          "pudding_most": 6
+        },
+        {
+          "pudding_fewest": 0,
+          "pudding_most": 0
+        },
+        {
+          "pudding_fewest": 0,
+          "pudding_most": 0
+        }
+      ],
+      "subtotals": {
+        "end": 8,
+        "rounds": 49
+      },
+      "total": 57
+    },
+    {
+      "values": {
+        "appetizers_each_round": [
+          0,
+          13,
+          2
+        ],
+        "leftover_tokens": 3,
+        "maki_each_round": [
+          3,
+          6,
+          3
+        ],
+        "nigiri_each_round": [
+          9,
+          2,
+          3
+        ],
+        "pudding_fewest": 1,
+        "pudding_most": 1
+      },
+      "others": [
+        {
+          "pudding_fewest": 4,
+          "pudding_most": 4
+        }
+      ],
+      "subtotals": {
+        "end": 1,
+        "rounds": 41
+      },
+      "total": 42
+    },
+    {
+      "values": {
+        "appetizers_each_round": [
+          1,
+          0,
+          5
+        ],
+        "leftover_tokens": 1,
+        "maki_each_round": [
+          0,
+          0,
+          3
+        ],
+        "nigiri_each_round": [
+          1,
+          2,
+          3
+        ],
+        "pudding_fewest": 0,
+        "pudding_most": 0
+      },
+      "others": [
+        {
+          "pudding_fewest": 6,
+          "pudding_most": 6
+        },
+        {
+          "pudding_fewest": 6,
+          "pudding_most": 6
+        },
+        {
+          "pudding_fewest": 3,
+          "pudding_most": 3
+        }
+      ],
+      "subtotals": {
+        "end": -6,
+        "rounds": 15
+      },
+      "total": 9
+    }
+  ],
+  "meta": {
+    "made_with": "Muse (Muse Spark 1.3), from the official rulebook",
+    "license": "CC0-1.0",
+    "updated": "2026-12-14",
+    "reviewed": false,
+    "notes": "Not checked at a real table yet.",
+    "source_url": "https://gamewright.com/gamewright/pdfs/Rules/Sushi-Roll-Rules.pdf",
+    "source_page": "page 4 (scoring a round and ending the game); page 1 (2-5 players)"
+  }
+}
