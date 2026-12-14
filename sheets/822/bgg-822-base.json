@@ -1,0 +1,149 @@
+{
+    "$schema": "https://raw.githubusercontent.com/graberc/open-score-sheets/main/schema/open-score-sheet-0.4.json",
+    "blocks": [
+        {
+            "id": "completed_road_tiles",
+            "label": "Tiles in your finished roads (1 each)",
+            "min": 0,
+            "type": "count",
+            "value": 1
+        },
+        {
+            "id": "completed_city_tiles",
+            "label": "Tiles in your finished cities (2 each)",
+            "min": 0,
+            "type": "count",
+            "value": 2
+        },
+        {
+            "id": "completed_city_coats",
+            "label": "Coats of arms in finished cities (2 each)",
+            "min": 0,
+            "type": "count",
+            "value": 2
+        },
+        {
+            "id": "completed_monasteries",
+            "label": "Finished monasteries (9 each)",
+            "min": 0,
+            "type": "count",
+            "value": 9
+        },
+        {
+            "id": "incomplete_road_tiles",
+            "label": "Tiles in your unfinished roads (1 each)",
+            "min": 0,
+            "type": "count",
+            "value": 1
+        },
+        {
+            "id": "incomplete_city_tiles",
+            "label": "Tiles in your unfinished cities (1 each)",
+            "min": 0,
+            "type": "count",
+            "value": 1
+        },
+        {
+            "id": "incomplete_city_coats",
+            "label": "Coats of arms in unfinished cities (1 each)",
+            "min": 0,
+            "type": "count",
+            "value": 1
+        },
+        {
+            "id": "incomplete_monastery_tiles",
+            "label": "Unfinished monastery tiles plus neighbours (1 each)",
+            "min": 0,
+            "type": "count",
+            "value": 1
+        },
+        {
+            "id": "field_cities",
+            "label": "Finished cities touching your fields (3 each)",
+            "min": 0,
+            "type": "count",
+            "value": 3
+        }
+    ],
+    "format": "open-score-sheet/0.4",
+    "game": {
+        "bgg_id": 822,
+        "edition": "base game, current Z-Man/Hans im Gl\u00fcck v3 rules (2021), farmers included; River and Abbot mini-expansions excluded",
+        "name": "Carcassonne"
+    },
+    "id": "bgg-822-base",
+    "meta": {
+        "license": "CC0-1.0",
+        "made_with": "Muse (Muse Spark 1.3), from the official rulebook",
+        "notes": "Not checked at a real table yet.",
+        "reviewed": false,
+        "source_page": "pages 3-6",
+        "source_url": "https://cdn.svc.asmodee.net/production-zman/uploads/2024/09/carcassonne_v3_rulesheet_en-1.pdf",
+        "updated": "2026-12-14"
+    },
+    "players": {
+        "max": 5,
+        "min": 2,
+        "scoring": "per_player"
+    },
+    "sections": [
+        {
+            "blocks": [
+                "completed_road_tiles",
+                "completed_city_tiles",
+                "completed_city_coats",
+                "completed_monasteries"
+            ],
+            "id": "during",
+            "title": "During the game"
+        },
+        {
+            "blocks": [
+                "incomplete_road_tiles",
+                "incomplete_city_tiles",
+                "incomplete_city_coats",
+                "incomplete_monastery_tiles",
+                "field_cities"
+            ],
+            "end_of_game": true,
+            "id": "end",
+            "title": "At the end of the game"
+        }
+    ],
+    "tests": [
+        {
+            "total": 45,
+            "values": {
+                "completed_city_coats": 1,
+                "completed_city_tiles": 6,
+                "completed_monasteries": 1,
+                "completed_road_tiles": 7,
+                "field_cities": 2,
+                "incomplete_city_coats": 0,
+                "incomplete_city_tiles": 2,
+                "incomplete_monastery_tiles": 4,
+                "incomplete_road_tiles": 3
+            }
+        },
+        {
+            "total": 34,
+            "values": {
+                "completed_city_coats": 0,
+                "completed_city_tiles": 2,
+                "completed_monasteries": 0,
+                "completed_road_tiles": 4,
+                "field_cities": 4,
+                "incomplete_city_coats": 3,
+                "incomplete_city_tiles": 5,
+                "incomplete_monastery_tiles": 1,
+                "incomplete_road_tiles": 5
+            }
+        }
+    ],
+    "tiebreakers": [
+        {
+            "outcome": "shared"
+        }
+    ],
+    "win": "highest"
+}
