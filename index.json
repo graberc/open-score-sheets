@@ -1,6 +1,6 @@
 {
   "format": "open-score-sheet/0.4",
-  "count": 78,
+  "count": 79,
   "sheets": [
     {
       "id": "bgg-102794-top100",
@@ -837,6 +837,18 @@
       "bgg_id": 397598,
       "edition": "Uprising 3-4 player base rules, main rulebook 2023-10-12; solo/2-player supplements, CHOAM, modules and 6-player excluded",
       "path": "sheets/397598/bgg-397598-top100.json",
+      "format": "open-score-sheet/0.4",
+      "kind": "sheet",
+      "updated": "2026-12-11",
+      "badge": "checked",
+      "reviewed": false
+    },
+    {
+      "id": "bgg-403250-base",
+      "name": "Little Tavern",
+      "bgg_id": 403250,
+      "edition": "base game",
+      "path": "sheets/403250/bgg-403250-base.json",
       "format": "open-score-sheet/0.4",
       "kind": "sheet",
       "updated": "2026-12-11",
