@@ -1,6 +1,6 @@
 {
   "format": "open-score-sheet/0.4",
-  "count": 83,
+  "count": 84,
   "sheets": [
     {
       "id": "bgg-102794-top100",
@@ -876,6 +876,18 @@
       "format": "open-score-sheet/0.4",
       "kind": "sheet",
       "updated": "2026-12-11",
+      "badge": "checked",
+      "reviewed": false
+    },
+    {
+      "id": "bgg-408180-base",
+      "name": "Shackleton Base: A Journey to the Moon",
+      "bgg_id": 408180,
+      "edition": "base game, 2 to 4 players; solo mode against AstroBot not covered",
+      "path": "sheets/408180/bgg-408180-base.json",
+      "format": "open-score-sheet/0.4",
+      "kind": "sheet",
+      "updated": "2026-12-14",
       "badge": "checked",
       "reviewed": false
     },
