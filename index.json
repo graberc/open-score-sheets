@@ -1,6 +1,6 @@
 {
   "format": "open-score-sheet/0.4",
-  "count": 87,
+  "count": 88,
   "sheets": [
     {
       "id": "bgg-102794-top100",
@@ -780,6 +780,18 @@
       "format": "open-score-sheet/0.1",
       "kind": "sheet",
       "updated": "2026-12-11",
+      "badge": "checked",
+      "reviewed": false
+    },
+    {
+      "id": "bgg-367199-base",
+      "name": "Clandestine",
+      "bgg_id": 367199,
+      "edition": "base game, Brookspun Games 2026 rulebook v1.0, 2-5 player competitive rules; solo Nemesis scoring excluded",
+      "path": "sheets/367199/bgg-367199-base.json",
+      "format": "open-score-sheet/0.4",
+      "kind": "sheet",
+      "updated": "2026-12-14",
       "badge": "checked",
       "reviewed": false
     },
