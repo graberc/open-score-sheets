@@ -1,0 +1,196 @@
+{
+  "$schema": "https://raw.githubusercontent.com/graberc/open-score-sheets/main/schema/open-score-sheet-0.4.json",
+  "format": "open-score-sheet/0.4",
+  "id": "bgg-375459-base",
+  "game": {
+    "name": "Speakeasy",
+    "bgg_id": 375459,
+    "edition": "base game, 2-4 players (rules v18c); solo bot and stretch goals not included"
+  },
+  "players": {
+    "min": 2,
+    "max": 4,
+    "scoring": "per_player"
+  },
+  "win": "highest",
+  "blocks": [
+    {
+      "id": "cash",
+      "label": "Cash in hand ($)",
+      "type": "points",
+      "min": 0
+    },
+    {
+      "id": "safe",
+      "label": "Money in your safe ($, full value)",
+      "type": "points",
+      "min": 0
+    },
+    {
+      "id": "prot_speakeasies",
+      "label": "Protected Speakeasies ($10 each)",
+      "type": "count",
+      "value": 10,
+      "min": 0
+    },
+    {
+      "id": "prot_nightclubs",
+      "label": "Protected Nightclubs ($15 each)",
+      "type": "count",
+      "value": 15,
+      "min": 0
+    },
+    {
+      "id": "prot_stills",
+      "label": "Protected Stills ($20 each)",
+      "type": "count",
+      "value": 20,
+      "min": 0
+    },
+    {
+      "id": "prot_casinos",
+      "label": "Protected Casinos ($20 each)",
+      "type": "count",
+      "value": 20,
+      "min": 0
+    },
+    {
+      "id": "helpers",
+      "label": "Helper cards, one per bottle type (add their $)",
+      "type": "points",
+      "min": 0
+    },
+    {
+      "id": "protected_total",
+      "label": "Protected buildings (for ties)",
+      "type": "formula",
+      "expr": "prot_speakeasies + prot_nightclubs + prot_stills + prot_casinos",
+      "counts_toward_total": false
+    },
+    {
+      "id": "all_buildings",
+      "label": "All your buildings, protected or not (for ties)",
+      "type": "reference",
+      "min": 0,
+      "counts_toward_total": false
+    },
+    {
+      "id": "books_placed",
+      "label": "Books placed on the board (for ties)",
+      "type": "reference",
+      "min": 0,
+      "counts_toward_total": false
+    },
+    {
+      "id": "family_members",
+      "label": "Family Members on board, Docks and your board (for ties)",
+      "type": "reference",
+      "min": 0,
+      "counts_toward_total": false
+    }
+  ],
+  "sections": [
+    {
+      "id": "money",
+      "title": "Money at the end",
+      "blocks": [
+        "cash",
+        "safe"
+      ],
+      "subtotal": true
+    },
+    {
+      "id": "final",
+      "title": "Final scoring (1933)",
+      "blocks": [
+        "prot_speakeasies",
+        "prot_nightclubs",
+        "prot_stills",
+        "prot_casinos",
+        "helpers"
+      ],
+      "subtotal": true,
+      "end_of_game": true
+    },
+    {
+      "id": "ties",
+      "title": "Tie-breaks",
+      "blocks": [
+        "protected_total",
+        "all_buildings",
+        "books_placed",
+        "family_members"
+      ]
+    }
+  ],
+  "tiebreakers": [
+    {
+      "block": "protected_total",
+      "order": "most"
+    },
+    {
+      "block": "all_buildings",
+      "order": "most"
+    },
+    {
+      "block": "books_placed",
+      "order": "most"
+    },
+    {
+      "block": "family_members",
+      "order": "most"
+    },
+    {
+      "outcome": "replay"
+    }
+  ],
+  "tests": [
+    {
+      "values": {
+        "cash": 50,
+        "safe": 220,
+        "prot_speakeasies": 2,
+        "prot_nightclubs": 2,
+        "prot_stills": 1,
+        "prot_casinos": 1,
+        "helpers": 45,
+        "all_buildings": 7,
+        "books_placed": 4,
+        "family_members": 5
+      },
+      "subtotals": {
+        "money": 270,
+        "final": 135
+      },
+      "total": 405
+    },
+    {
+      "values": {
+        "cash": 12,
+        "safe": 180,
+        "prot_speakeasies": 1,
+        "prot_nightclubs": 0,
+        "prot_stills": 1,
+        "prot_casinos": 0,
+        "helpers": 25,
+        "all_buildings": 4,
+        "books_placed": 6,
+        "family_members": 3
+      },
+      "subtotals": {
+        "money": 192,
+        "final": 55
+      },
+      "total": 247
+    }
+  ],
+  "meta": {
+    "made_with": "Claude (Claude Opus 5.5), from the official rulebook",
+    "license": "CC0-1.0",
+    "updated": "2026-12-14",
+    "reviewed": false,
+    "notes": "Not checked at a real table yet.",
+    "source_url": "https://boardgamegeek.com/boardgame/375459",
+    "source_page": "rules v18c pages 8 and 20 (final scoring, tie-breaks), page 24 (Helper cards)"
+  }
+}
