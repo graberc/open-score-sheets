@@ -19,7 +19,7 @@ Format: done box · game (year) · BoardGameGeek number and link · weight
 - [x] Carcassonne (2000) · [BGG 822](https://boardgamegeek.com/boardgame/822) · weight 1.9 · PR #4
 - [x] Dice Forge (2017) · [BGG 194594](https://boardgamegeek.com/boardgame/194594) · weight 2.0 · PR #5
 - [x] Cat in the Box: Deluxe Edition (2022) · [BGG 345972](https://boardgamegeek.com/boardgame/345972) · weight 2.1 · PR #12
-- [ ] Kingdom Builder (2011) · [BGG 107529](https://boardgamegeek.com/boardgame/107529) · weight 2.1
+- [x] Kingdom Builder (2011) · [BGG 107529](https://boardgamegeek.com/boardgame/107529) · weight 2.1 · PR #13
 - [ ] Moonstone (2016) · [BGG 210292](https://boardgamegeek.com/boardgame/210292) · weight 2.1
 - [ ] Marvel Dice Throne (2022) · [BGG 348406](https://boardgamegeek.com/boardgame/348406) · weight 2.2
 - [ ] Dice Throne: Season Two – Battle Chest (2019) · [BGG 244271](https://boardgamegeek.com/boardgame/244271) · weight 2.2
