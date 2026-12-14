@@ -1,6 +1,6 @@
 {
   "format": "open-score-sheet/0.4",
-  "count": 82,
+  "count": 83,
   "sheets": [
     {
       "id": "bgg-102794-top100",
@@ -900,6 +900,18 @@
       "format": "open-score-sheet/0.1",
       "kind": "sheet",
       "updated": "2026-12-11",
+      "badge": "checked",
+      "reviewed": false
+    },
+    {
+      "id": "bgg-474125-base",
+      "name": "-60° Sixty Below",
+      "bgg_id": 474125,
+      "edition": "base game, 2-4 players; the solo game against Arka scores Arka differently and is not covered",
+      "path": "sheets/474125/bgg-474125-base.json",
+      "format": "open-score-sheet/0.4",
+      "kind": "sheet",
+      "updated": "2026-12-14",
       "badge": "checked",
       "reviewed": false
     },
