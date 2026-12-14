@@ -1,0 +1,185 @@
+{
+  "$schema": "https://raw.githubusercontent.com/graberc/open-score-sheets/main/schema/open-score-sheet-0.4.json",
+  "format": "open-score-sheet/0.4",
+  "id": "bgg-367199-base",
+  "game": {
+    "name": "Clandestine",
+    "bgg_id": 367199,
+    "edition": "base game, Brookspun Games 2026 rulebook v1.0, 2-5 player competitive rules; solo Nemesis scoring excluded"
+  },
+  "players": {
+    "min": 2,
+    "max": 5,
+    "scoring": "per_player"
+  },
+  "win": "highest",
+  "blocks": [
+    {
+      "id": "intrigue_tokens_tiles",
+      "label": "Intrigue tokens plus Intrigue shown on your tiles",
+      "type": "points",
+      "min": 0
+    },
+    {
+      "id": "level",
+      "label": "Your Level (scores Level x Level)",
+      "type": "table",
+      "table": [0, 1, 4, 9, 16, 25],
+      "min": 1,
+      "max": 5
+    },
+    {
+      "id": "conjunction_matches",
+      "label": "Assigned Relics matching your Conjunction (2 each, max 6)",
+      "type": "count",
+      "value": 2,
+      "min": 0,
+      "max": 6
+    },
+    {
+      "id": "chamber_relics",
+      "label": "End-scoring Relics in your Chambers (their values)",
+      "type": "points",
+      "min": 0
+    },
+    {
+      "id": "ascend_relics",
+      "label": "Relics tucked from Ascending (their values)",
+      "type": "points",
+      "min": 0
+    },
+    {
+      "id": "hand_secrets",
+      "label": "Secrets left in your hand (their values)",
+      "type": "points",
+      "min": 0
+    },
+    {
+      "id": "leaders_in_city",
+      "label": "Your Society Leaders in the City (3 each)",
+      "type": "count",
+      "value": 3,
+      "min": 0
+    },
+    {
+      "id": "followers_on_path",
+      "label": "Universal Followers on your Society path (1 each)",
+      "type": "count",
+      "value": 1,
+      "min": 0
+    },
+    {
+      "id": "chaos_penalty",
+      "label": "Chaos: value of your highest filled slot (penalty)",
+      "type": "points",
+      "min": 0,
+      "subtracts": true
+    },
+    {
+      "id": "masks_purged_chaos",
+      "label": "Twilight Masks only: Chaos purged (3 per 2)",
+      "type": "count",
+      "value": 3,
+      "per": 2,
+      "min": 0
+    },
+    {
+      "id": "first_to_level_tile",
+      "label": "Highest First-to-Level tile you hold (its Level, 0 if none)",
+      "type": "reference",
+      "counts_toward_total": false,
+      "min": 0,
+      "max": 5
+    }
+  ],
+  "sections": [
+    {
+      "id": "during",
+      "title": "During the game",
+      "blocks": [
+        "intrigue_tokens_tiles"
+      ]
+    },
+    {
+      "id": "end",
+      "title": "At the end of the game",
+      "blocks": [
+        "level",
+        "conjunction_matches",
+        "chamber_relics",
+        "ascend_relics",
+        "hand_secrets",
+        "leaders_in_city",
+        "followers_on_path",
+        "chaos_penalty",
+        "masks_purged_chaos"
+      ],
+      "end_of_game": true
+    },
+    {
+      "id": "ties",
+      "title": "Tie-breaks",
+      "blocks": [
+        "first_to_level_tile"
+      ]
+    }
+  ],
+  "tiebreakers": [
+    { "block": "first_to_level_tile", "order": "most" },
+    { "block": "level", "order": "most" },
+    { "block": "conjunction_matches", "order": "most" },
+    { "block": "chamber_relics", "order": "most" },
+    { "block": "ascend_relics", "order": "most" },
+    { "block": "hand_secrets", "order": "most" },
+    { "block": "leaders_in_city", "order": "most" },
+    { "block": "followers_on_path", "order": "most" },
+    { "block": "intrigue_tokens_tiles", "order": "most" },
+    { "block": "chaos_penalty", "order": "least" },
+    { "block": "masks_purged_chaos", "order": "most" },
+    { "outcome": "shared" }
+  ],
+  "tests": [
+    {
+      "values": {
+        "intrigue_tokens_tiles": 6,
+        "level": 4,
+        "conjunction_matches": 3,
+        "chamber_relics": 4,
+        "ascend_relics": 10,
+        "hand_secrets": 7,
+        "leaders_in_city": 3,
+        "followers_on_path": 5,
+        "chaos_penalty": 4,
+        "masks_purged_chaos": 0,
+        "first_to_level_tile": 0
+      },
+      "total": 59
+    },
+    {
+      "values": {
+        "intrigue_tokens_tiles": 11,
+        "level": 5,
+        "conjunction_matches": 6,
+        "chamber_relics": 8,
+        "ascend_relics": 15,
+        "hand_secrets": 0,
+        "leaders_in_city": 2,
+        "followers_on_path": 3,
+        "chaos_penalty": 9,
+        "masks_purged_chaos": 7,
+        "first_to_level_tile": 5
+      },
+      "total": 80
+    }
+  ],
+  "meta": {
+    "author": "Chris Graber",
+    "made_with": "Claude (Claude Opus 5.5), from the official rulebook",
+    "license": "CC0-1.0",
+    "updated": "2026-12-14",
+    "reviewed": false,
+    "notes": "Not checked at a real table yet.",
+    "source_url": "https://boardgamegeek.com/boardgame/367199",
+    "source_page": "rulebook v1.0 pages 18-21 (Levels, Ascension tiles, Conjunctions, Chaos, The End); solo pages 26-31"
+  }
+}
