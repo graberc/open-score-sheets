@@ -1,6 +1,6 @@
 {
   "format": "open-score-sheet/0.4",
-  "count": 95,
+  "count": 96,
   "sheets": [
     {
       "id": "bgg-102794-top100",
@@ -828,6 +828,18 @@
       "format": "open-score-sheet/0.1",
       "kind": "sheet",
       "updated": "2026-12-11",
+      "badge": "checked",
+      "reviewed": false
+    },
+    {
+      "id": "bgg-36218-base",
+      "name": "Dominion",
+      "bgg_id": 36218,
+      "edition": "Second Edition base game, 2-4 players; expansions and 5-6 player base-cards rules excluded",
+      "path": "sheets/36218/bgg-36218-base.json",
+      "format": "open-score-sheet/0.4",
+      "kind": "sheet",
+      "updated": "2026-12-14",
       "badge": "checked",
       "reviewed": false
     },
