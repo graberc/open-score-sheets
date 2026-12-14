@@ -1,6 +1,6 @@
 {
   "format": "open-score-sheet/0.4",
-  "count": 79,
+  "count": 80,
   "sheets": [
     {
       "id": "bgg-102794-top100",
@@ -516,6 +516,18 @@
       "format": "open-score-sheet/0.1",
       "kind": "sheet",
       "updated": "2026-12-11",
+      "badge": "checked",
+      "reviewed": false
+    },
+    {
+      "id": "bgg-271869-base",
+      "name": "Sushi Roll",
+      "bgg_id": 271869,
+      "edition": "base game",
+      "path": "sheets/271869/bgg-271869-base.json",
+      "format": "open-score-sheet/0.4",
+      "kind": "sheet",
+      "updated": "2026-12-14",
       "badge": "checked",
       "reviewed": false
     },
