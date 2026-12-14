@@ -1,0 +1,140 @@
+{
+  "$schema": "https://raw.githubusercontent.com/graberc/open-score-sheets/main/schema/open-score-sheet-0.4.json",
+  "format": "open-score-sheet/0.4",
+  "id": "bgg-408180-base",
+  "game": {
+    "name": "Shackleton Base: A Journey to the Moon",
+    "bgg_id": 408180,
+    "edition": "base game, 2 to 4 players; solo mode against AstroBot not covered"
+  },
+  "players": {
+    "min": 2,
+    "max": 4,
+    "scoring": "per_player"
+  },
+  "win": "highest",
+  "blocks": [
+    {
+      "id": "vp_track",
+      "label": "VP on the track when round 3 ends",
+      "type": "points",
+      "min": 0
+    },
+    {
+      "id": "projects",
+      "label": "Funded projects (VP printed on each)",
+      "type": "points",
+      "min": 0
+    },
+    {
+      "id": "lab_top",
+      "label": "Top lab: matching astronauts (0 to 3)",
+      "type": "table",
+      "table": [0, 2, 5, 10],
+      "min": 0,
+      "max": 3
+    },
+    {
+      "id": "lab_middle",
+      "label": "Middle lab: matching astronauts (0 to 3)",
+      "type": "table",
+      "table": [0, 2, 5, 10],
+      "min": 0,
+      "max": 3
+    },
+    {
+      "id": "lab_bottom",
+      "label": "Bottom lab: matching astronauts (0 to 3)",
+      "type": "table",
+      "table": [0, 2, 5, 10],
+      "min": 0,
+      "max": 3
+    },
+    {
+      "id": "reputation",
+      "label": "Reputation level (VP equal to it)",
+      "type": "points",
+      "min": 0,
+      "max": 15
+    },
+    {
+      "id": "corp_1",
+      "label": "Top corporation's end scoring",
+      "type": "points",
+      "min": 0
+    },
+    {
+      "id": "corp_2",
+      "label": "Middle corporation's end scoring",
+      "type": "points",
+      "min": 0
+    },
+    {
+      "id": "corp_3",
+      "label": "Bottom corporation's end scoring",
+      "type": "points",
+      "min": 0
+    }
+  ],
+  "sections": [
+    {
+      "id": "during",
+      "title": "During the game",
+      "blocks": ["vp_track"]
+    },
+    {
+      "id": "end",
+      "title": "At the end of the game",
+      "blocks": ["projects", "lab_top", "lab_middle", "lab_bottom", "reputation", "corp_1", "corp_2", "corp_3"],
+      "end_of_game": true
+    }
+  ],
+  "tiebreakers": [
+    {
+      "block": "reputation",
+      "order": "most"
+    },
+    {
+      "outcome": "shared"
+    }
+  ],
+  "tests": [
+    {
+      "values": {
+        "vp_track": 40,
+        "projects": 18,
+        "lab_top": 1,
+        "lab_middle": 2,
+        "lab_bottom": 0,
+        "reputation": 9,
+        "corp_1": 6,
+        "corp_2": 3,
+        "corp_3": 0
+      },
+      "total": 83
+    },
+    {
+      "values": {
+        "vp_track": 25,
+        "projects": 4,
+        "lab_top": 3,
+        "lab_middle": 0,
+        "lab_bottom": 0,
+        "reputation": 15,
+        "corp_1": 0,
+        "corp_2": 0,
+        "corp_3": 2
+      },
+      "total": 56
+    }
+  ],
+  "meta": {
+    "made_with": "Claude (Claude Opus 5.5), from the official rulebook",
+    "license": "CC0-1.0",
+    "updated": "2026-12-14",
+    "reviewed": false,
+    "notes": "Not checked at a real table yet.",
+    "source_url": "https://export.gigamic.com/wp-content/uploads/2024/06/RULES-Shackleton_EN-1.pdf",
+    "source_page": "pages 8, 10"
+  }
+}
