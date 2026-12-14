@@ -23,7 +23,7 @@ Format: done box · game (year) · BoardGameGeek number and link · weight
 - [x] Moonstone (2016) · [BGG 210292](https://boardgamegeek.com/boardgame/210292) · weight 2.1 · PR #14
 - [x] Marvel Dice Throne (2022) · [BGG 348406](https://boardgamegeek.com/boardgame/348406) · weight 2.2 · PR #15
 - [x] Dice Throne: Season Two – Battle Chest (2019) · [BGG 244271](https://boardgamegeek.com/boardgame/244271) · weight 2.2 · PR #16
-- [ ] Red Rising (2021) · [BGG 329465](https://boardgamegeek.com/boardgame/329465) · weight 2.3
+- [x] Red Rising (2021) · [BGG 329465](https://boardgamegeek.com/boardgame/329465) · weight 2.3 · PR #17
 - [ ] Dominion (2008) · [BGG 36218](https://boardgamegeek.com/boardgame/36218) · weight 2.3
 - [ ] Formaggio (2025) · [BGG 430533](https://boardgamegeek.com/boardgame/430533) · weight 2.4
 - [ ] Invincible: The Hero-Building Game (2024) · [BGG 396251](https://boardgamegeek.com/boardgame/396251) · weight 2.5
