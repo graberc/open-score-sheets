@@ -1,6 +1,6 @@
 {
   "format": "open-score-sheet/0.4",
-  "count": 86,
+  "count": 87,
   "sheets": [
     {
       "id": "bgg-102794-top100",
@@ -936,6 +936,18 @@
       "format": "open-score-sheet/0.1",
       "kind": "sheet",
       "updated": "2026-12-11",
+      "badge": "checked",
+      "reviewed": false
+    },
+    {
+      "id": "bgg-446699-base",
+      "name": "Ants",
+      "bgg_id": 446699,
+      "edition": "base game (Cranio Creations), 2-4 players",
+      "path": "sheets/446699/bgg-446699-base.json",
+      "format": "open-score-sheet/0.4",
+      "kind": "sheet",
+      "updated": "2026-12-14",
       "badge": "checked",
       "reviewed": false
     },
