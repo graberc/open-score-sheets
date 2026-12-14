@@ -1,0 +1,226 @@
+{
+  "$schema": "https://raw.githubusercontent.com/graberc/open-score-sheets/main/schema/open-score-sheet-0.4.json",
+  "format": "open-score-sheet/0.4",
+  "id": "bgg-367220-base",
+  "game": {
+    "name": "Sea Salt & Paper",
+    "bgg_id": 367220,
+    "edition": "base game"
+  },
+  "players": {
+    "min": 2,
+    "max": 4,
+    "scoring": "per_player"
+  },
+  "win": [
+    {
+      "type": "target",
+      "target": 30,
+      "label": "Reached the target (40 with 2 players, 35 with 3, 30 with 4); most points wins"
+    },
+    {
+      "type": "highest",
+      "label": "Placed all 4 mermaids (wins at once)"
+    }
+  ],
+  "blocks": [
+    {
+      "id": "duo_points_each_round",
+      "label": "Duo pairs each round (1 point per pair)",
+      "type": "per_round",
+      "min": 0
+    },
+    {
+      "id": "collector_points_each_round",
+      "label": "Collector cards each round (shells, octopuses, penguins, sailors by count)",
+      "type": "per_round",
+      "min": 0
+    },
+    {
+      "id": "mermaid_points_each_round",
+      "label": "Mermaids each round (1 per card in each mermaid's color)",
+      "type": "per_round",
+      "min": 0
+    },
+    {
+      "id": "multiplier_points_each_round",
+      "label": "Multiplier cards each round (per boat, fish, penguin or sailor)",
+      "type": "per_round",
+      "min": 0
+    },
+    {
+      "id": "color_bonus_each_round",
+      "label": "Color bonus each round (LAST CHANCE only; 1 per card in your biggest color)",
+      "type": "per_round",
+      "min": 0
+    },
+    {
+      "id": "four_mermaids",
+      "label": "Placed all 4 mermaids (wins the game at once)",
+      "type": "check",
+      "value": 0,
+      "only_one": true,
+      "end_of_game": true
+    },
+    {
+      "id": "last_round_points",
+      "label": "Points scored in the last round (only for ties)",
+      "type": "reference",
+      "min": 0,
+      "counts_toward_total": false
+    }
+  ],
+  "sections": [
+    {
+      "id": "rounds",
+      "title": "Each round",
+      "blocks": [
+        "duo_points_each_round",
+        "collector_points_each_round",
+        "mermaid_points_each_round",
+        "multiplier_points_each_round",
+        "color_bonus_each_round"
+      ],
+      "subtotal": true
+    },
+    {
+      "id": "end",
+      "title": "At the end of the game",
+      "blocks": [
+        "four_mermaids",
+        "last_round_points"
+      ],
+      "subtotal": true,
+      "end_of_game": true
+    }
+  ],
+  "tiebreakers": [
+    {
+      "block": "last_round_points",
+      "order": "most"
+    },
+    {
+      "outcome": "shared"
+    }
+  ],
+  "outcome": {
+    "results": [
+      "won"
+    ]
+  },
+  "tests": [
+    {
+      "values": {
+        "duo_points_each_round": [
+          2,
+          1,
+          3
+        ],
+        "collector_points_each_round": [
+          4,
+          3,
+          5
+        ],
+        "mermaid_points_each_round": [
+          0,
+          4,
+          0
+        ],
+        "multiplier_points_each_round": [
+          0,
+          2,
+          3
+        ],
+        "color_bonus_each_round": [
+          0,
+          0,
+          0
+        ],
+        "four_mermaids": false,
+        "last_round_points": 11
+      },
+      "subtotals": {
+        "rounds": 27,
+        "end": 0
+      },
+      "total": 27
+    },
+    {
+      "values": {
+        "duo_points_each_round": [
+          1,
+          0,
+          2
+        ],
+        "collector_points_each_round": [
+          8,
+          0,
+          6
+        ],
+        "mermaid_points_each_round": [
+          0,
+          0,
+          7
+        ],
+        "multiplier_points_each_round": [
+          0,
+          0,
+          0
+        ],
+        "color_bonus_each_round": [
+          0,
+          3,
+          4
+        ],
+        "four_mermaids": false,
+        "last_round_points": 19
+      },
+      "subtotals": {
+        "rounds": 31,
+        "end": 0
+      },
+      "total": 31
+    },
+    {
+      "values": {
+        "duo_points_each_round": [
+          1,
+          0
+        ],
+        "collector_points_each_round": [
+          4,
+          0
+        ],
+        "mermaid_points_each_round": [
+          0,
+          0
+        ],
+        "multiplier_points_each_round": [
+          0,
+          0
+        ],
+        "color_bonus_each_round": [
+          0,
+          0
+        ],
+        "four_mermaids": true,
+        "last_round_points": 0
+      },
+      "subtotals": {
+        "rounds": 5,
+        "end": 0
+      },
+      "total": 5,
+      "result": "won"
+    }
+  ],
+  "meta": {
+    "made_with": "Muse (Muse Spark 1.3), from the official rulebook",
+    "license": "CC0-1.0",
+    "updated": "2026-12-14",
+    "reviewed": false,
+    "notes": "Not checked at a real table yet.",
+    "source_url": "https://studiobombyx.com/assets/SSAP_rulebook_EN-3.pdf",
+    "source_page": "page 1"
+  }
+}
