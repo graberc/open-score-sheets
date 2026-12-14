@@ -1,6 +1,6 @@
 {
   "format": "open-score-sheet/0.4",
-  "count": 85,
+  "count": 86,
   "sheets": [
     {
       "id": "bgg-102794-top100",
@@ -684,6 +684,18 @@
       "format": "open-score-sheet/0.1",
       "kind": "sheet",
       "updated": "2026-12-11",
+      "badge": "checked",
+      "reviewed": false
+    },
+    {
+      "id": "bgg-334537-base",
+      "name": "Altay: Dawn of Civilization",
+      "bgg_id": 334537,
+      "edition": "base game (Ares Games 2024, rules v1.0); Seafarers expansion and promos excluded; trading optional rule scores nothing",
+      "path": "sheets/334537/bgg-334537-base.json",
+      "format": "open-score-sheet/0.4",
+      "kind": "sheet",
+      "updated": "2026-12-14",
       "badge": "checked",
       "reviewed": false
     },
