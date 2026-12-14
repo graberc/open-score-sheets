@@ -1,6 +1,6 @@
 {
   "format": "open-score-sheet/0.4",
-  "count": 81,
+  "count": 82,
   "sheets": [
     {
       "id": "bgg-102794-top100",
@@ -924,6 +924,18 @@
       "format": "open-score-sheet/0.2",
       "kind": "sheet",
       "updated": "2026-12-11",
+      "badge": "checked",
+      "reviewed": false
+    },
+    {
+      "id": "bgg-822-base",
+      "name": "Carcassonne",
+      "bgg_id": 822,
+      "edition": "base game, current Z-Man/Hans im Glück v3 rules (2021), farmers included; River and Abbot mini-expansions excluded",
+      "path": "sheets/822/bgg-822-base.json",
+      "format": "open-score-sheet/0.4",
+      "kind": "sheet",
+      "updated": "2026-12-14",
       "badge": "checked",
       "reviewed": false
     },
