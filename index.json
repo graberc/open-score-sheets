@@ -1,6 +1,6 @@
 {
   "format": "open-score-sheet/0.4",
-  "count": 103,
+  "count": 104,
   "sheets": [
     {
       "id": "bgg-102794-top100",
@@ -1065,6 +1065,18 @@
       "bgg_id": 408180,
       "edition": "base game, 2 to 4 players; solo mode against AstroBot not covered",
       "path": "sheets/408180/bgg-408180-base.json",
+      "format": "open-score-sheet/0.4",
+      "kind": "sheet",
+      "updated": "2026-12-14",
+      "badge": "checked",
+      "reviewed": false
+    },
+    {
+      "id": "bgg-410201-base",
+      "name": "Wyrmspan",
+      "bgg_id": 410201,
+      "edition": "base game, 2-5 player multiplayer; solo Automa and expansions excluded",
+      "path": "sheets/410201/bgg-410201-base.json",
       "format": "open-score-sheet/0.4",
       "kind": "sheet",
       "updated": "2026-12-14",
