@@ -1,6 +1,6 @@
 {
   "format": "open-score-sheet/0.4",
-  "count": 109,
+  "count": 110,
   "sheets": [
     {
       "id": "bgg-102794-top100",
@@ -669,6 +669,18 @@
       "bgg_id": 296151,
       "edition": "base game, 2-4 player multiplayer; solo AI and expansions excluded",
       "path": "sheets/296151/bgg-296151-base.json",
+      "format": "open-score-sheet/0.4",
+      "kind": "sheet",
+      "updated": "2026-12-15",
+      "badge": "checked",
+      "reviewed": false
+    },
+    {
+      "id": "bgg-299659-base",
+      "name": "Clash of Cultures: Monumental Edition",
+      "bgg_id": 299659,
+      "edition": "Monumental Edition, 2-4 players, including in-box Civilizations expansion; variants excluded",
+      "path": "sheets/299659/bgg-299659-base.json",
       "format": "open-score-sheet/0.4",
       "kind": "sheet",
       "updated": "2026-12-15",
