@@ -1,6 +1,6 @@
 {
   "format": "open-score-sheet/0.4",
-  "count": 97,
+  "count": 98,
   "sheets": [
     {
       "id": "bgg-102794-top100",
@@ -984,6 +984,18 @@
       "format": "open-score-sheet/0.1",
       "kind": "sheet",
       "updated": "2026-12-11",
+      "badge": "checked",
+      "reviewed": false
+    },
+    {
+      "id": "bgg-396251-base",
+      "name": "Invincible: The Hero-Building Game",
+      "bgg_id": 396251,
+      "edition": "base game; one shared team score per episode, including campaign scoring (helper bonus skipped in campaign)",
+      "path": "sheets/396251/bgg-396251-base.json",
+      "format": "open-score-sheet/0.4",
+      "kind": "sheet",
+      "updated": "2026-12-14",
       "badge": "checked",
       "reviewed": false
     },
