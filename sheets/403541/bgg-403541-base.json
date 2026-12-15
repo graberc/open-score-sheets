@@ -1,0 +1,82 @@
+{
+  "$schema": "https://raw.githubusercontent.com/graberc/open-score-sheets/main/schema/open-score-sheet-0.4.json",
+  "blocks": [
+    {
+      "id": "prestige",
+      "label": "Prestige on the track at game end (never below 1)",
+      "min": 1,
+      "type": "points"
+    }
+  ],
+  "format": "open-score-sheet/0.4",
+  "game": {
+    "bgg_id": 403541,
+    "edition": "base game; standard rules, variant rules and amulets excluded",
+    "name": "Armello: The Board Game"
+  },
+  "id": "bgg-403541-base",
+  "meta": {
+    "license": "CC0-1.0",
+    "made_with": "Muse (Muse Spark 1.3), from the official rulebook",
+    "notes": "Not checked at a real table yet.",
+    "reviewed": false,
+    "source_page": "pages 3, 11, 14, 18",
+    "source_url": "https://www.dropbox.com/scl/fi/wixhprhspr5t54nxl9ety/Armello-The-Board-Game-RULEBOOK.pdf?rlkey=06xdra9hllarjzwxt24ljtln7&st=4uo7nynn&dl=0",
+    "updated": "2026-12-15"
+  },
+  "outcome": {
+    "results": [
+      "won",
+      "lost"
+    ]
+  },
+  "players": {
+    "max": 4,
+    "min": 2,
+    "scoring": "per_player"
+  },
+  "sections": [
+    {
+      "blocks": [
+        "prestige"
+      ],
+      "end_of_game": true,
+      "id": "end",
+      "title": "At the end of the game"
+    }
+  ],
+  "tests": [
+    {
+      "result": "won",
+      "total": 34,
+      "values": {
+        "prestige": 34
+      }
+    },
+    {
+      "result": "won",
+      "total": 73,
+      "values": {
+        "prestige": 73
+      }
+    },
+    {
+      "result": "lost",
+      "total": 18,
+      "values": {
+        "prestige": 18
+      }
+    }
+  ],
+  "win": [
+    {
+      "label": "Slew the King after reaching 30 Prestige",
+      "type": "none"
+    },
+    {
+      "label": "Started the End Phase at 70 or more Prestige",
+      "target": 70,
+      "type": "target"
+    }
+  ]
+}
