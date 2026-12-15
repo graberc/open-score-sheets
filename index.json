@@ -1,6 +1,6 @@
 {
   "format": "open-score-sheet/0.4",
-  "count": 101,
+  "count": 102,
   "sheets": [
     {
       "id": "bgg-102794-top100",
@@ -1080,6 +1080,18 @@
       "format": "open-score-sheet/0.1",
       "kind": "sheet",
       "updated": "2026-12-11",
+      "badge": "checked",
+      "reviewed": false
+    },
+    {
+      "id": "bgg-425005-base",
+      "name": "Everdell Duo",
+      "bgg_id": 425005,
+      "edition": "base game, competitive 2-player mode only; cooperative, campaign, Challenge and solo modes excluded",
+      "path": "sheets/425005/bgg-425005-base.json",
+      "format": "open-score-sheet/0.4",
+      "kind": "sheet",
+      "updated": "2026-12-14",
       "badge": "checked",
       "reviewed": false
     },
