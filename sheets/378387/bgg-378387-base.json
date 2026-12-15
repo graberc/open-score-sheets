@@ -1,0 +1,227 @@
+{
+  "$schema": "https://raw.githubusercontent.com/graberc/open-score-sheets/main/schema/open-score-sheet-0.4.json",
+  "format": "open-score-sheet/0.4",
+  "id": "bgg-378387-base",
+  "game": {
+    "name": "Inventors of the South Tigris",
+    "bgg_id": 378387,
+    "edition": "base game, 2-4 player multiplayer; solo opponent excluded"
+  },
+  "players": {
+    "min": 2,
+    "max": 4,
+    "scoring": "per_player"
+  },
+  "win": "highest",
+  "blocks": [
+    {
+      "id": "blue_guild",
+      "label": "Blue guild VP (4 for most, 1 for second; tents count 2)",
+      "type": "points",
+      "min": 0
+    },
+    {
+      "id": "orange_guild",
+      "label": "Orange guild VP (5 for most, 2 for second; tents count 2)",
+      "type": "points",
+      "min": 0
+    },
+    {
+      "id": "charcoal_guild",
+      "label": "Charcoal guild VP (6 for most, 3 for second; tents count 2)",
+      "type": "points",
+      "min": 0
+    },
+    {
+      "id": "royalties",
+      "label": "Royalties track printed VP",
+      "type": "points",
+      "min": 0
+    },
+    {
+      "id": "research",
+      "label": "Research river influence printed VP",
+      "type": "points",
+      "min": 0
+    },
+    {
+      "id": "craftspeople",
+      "label": "Craftspeople tower printed VP",
+      "type": "points",
+      "min": 0
+    },
+    {
+      "id": "workshop",
+      "label": "Workshop tiles printed VP",
+      "type": "points",
+      "min": 0
+    },
+    {
+      "id": "invention",
+      "label": "Uncovered invention-row VP",
+      "type": "points",
+      "min": 0
+    },
+    {
+      "id": "built_testing",
+      "label": "Testing dice on built devices you built (1 each)",
+      "type": "count",
+      "value": 1,
+      "min": 0
+    },
+    {
+      "id": "published_built_by_you",
+      "label": "Published devices you built, another published (3 each)",
+      "type": "count",
+      "value": 3,
+      "min": 0
+    },
+    {
+      "id": "published_by_you_testing",
+      "label": "Testing dice on devices you published for another builder",
+      "type": "count",
+      "value": 1,
+      "min": 0
+    },
+    {
+      "id": "self_published",
+      "label": "Devices you both built and published (1 each)",
+      "type": "count",
+      "value": 1,
+      "min": 0
+    },
+    {
+      "id": "self_testing",
+      "label": "Testing dice on devices you both built and published",
+      "type": "count",
+      "value": 1,
+      "min": 0
+    },
+    {
+      "id": "condition_lower",
+      "label": "Device roles meeting only the lower condition (2 each)",
+      "type": "count",
+      "value": 2,
+      "min": 0
+    },
+    {
+      "id": "condition_higher",
+      "label": "Device roles meeting the higher condition (4 each)",
+      "type": "count",
+      "value": 4,
+      "min": 0
+    },
+    {
+      "id": "leftover",
+      "label": "Leftover silver plus device cards (1 per 4)",
+      "type": "count",
+      "value": 1,
+      "min": 0,
+      "per": 4
+    },
+    {
+      "id": "ship_order",
+      "label": "Ship order (further right higher; lower ship ahead if shared)",
+      "type": "reference",
+      "min": 0,
+      "counts_toward_total": false
+    }
+  ],
+  "sections": [
+    {
+      "id": "end",
+      "title": "At the end of the game",
+      "blocks": [
+        "blue_guild",
+        "orange_guild",
+        "charcoal_guild",
+        "royalties",
+        "research",
+        "craftspeople",
+        "workshop",
+        "invention",
+        "built_testing",
+        "published_built_by_you",
+        "published_by_you_testing",
+        "self_published",
+        "self_testing",
+        "condition_lower",
+        "condition_higher",
+        "leftover"
+      ],
+      "end_of_game": true,
+      "subtotal": true
+    },
+    {
+      "id": "ties",
+      "title": "Tie-breaks",
+      "blocks": [
+        "ship_order"
+      ]
+    }
+  ],
+  "tiebreakers": [
+    {
+      "block": "ship_order",
+      "order": "most"
+    },
+    {
+      "outcome": "shared"
+    }
+  ],
+  "tests": [
+    {
+      "values": {
+        "blue_guild": 4,
+        "orange_guild": 2,
+        "charcoal_guild": 0,
+        "royalties": 2,
+        "research": 3,
+        "craftspeople": 6,
+        "workshop": 4,
+        "invention": 3,
+        "built_testing": 2,
+        "published_built_by_you": 1,
+        "published_by_you_testing": 3,
+        "self_published": 1,
+        "self_testing": 2,
+        "condition_lower": 2,
+        "condition_higher": 1,
+        "leftover": 9,
+        "ship_order": 3
+      },
+      "total": 45
+    },
+    {
+      "values": {
+        "blue_guild": 1,
+        "orange_guild": 5,
+        "charcoal_guild": 6,
+        "royalties": 5,
+        "research": 6,
+        "craftspeople": 12,
+        "workshop": 7,
+        "invention": 6,
+        "built_testing": 0,
+        "published_built_by_you": 2,
+        "published_by_you_testing": 5,
+        "self_published": 2,
+        "self_testing": 4,
+        "condition_lower": 1,
+        "condition_higher": 3,
+        "leftover": 14,
+        "ship_order": 4
+      },
+      "total": 82
+    }
+  ],
+  "meta": {
+    "made_with": "Muse (Muse Spark 1.3), from the official rulebook",
+    "reviewed": false,
+    "notes": "Not checked at a real table yet.",
+    "source_url": "https://www.garphill.com/cdn/shop/files/Inventors-Rulebook-Web.pdf?v=16905389455870866212",
+    "source_page": "24-25",
+    "license": "CC0-1.0",
+    "updated": "2026-12-15"
+  }
+}
