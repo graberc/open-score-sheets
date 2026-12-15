@@ -1,0 +1,176 @@
+{
+    "$schema": "https://raw.githubusercontent.com/graberc/open-score-sheets/main/schema/open-score-sheet-0.4.json",
+    "blocks": [
+        {
+            "id": "guild_points",
+            "label": "Dragon Guild end-game marker points",
+            "min": 0,
+            "type": "points"
+        },
+        {
+            "id": "printed_dragon_points",
+            "label": "Printed points on visible dragons on your mat",
+            "min": 0,
+            "type": "points"
+        },
+        {
+            "id": "end_game_ability_points",
+            "label": "End-game ability points from visible dragons",
+            "min": 0,
+            "type": "points"
+        },
+        {
+            "id": "eggs",
+            "label": "Eggs on your mat (1 each)",
+            "min": 0,
+            "type": "count",
+            "value": 1
+        },
+        {
+            "id": "cached_resources",
+            "label": "Cached resources (1 each)",
+            "min": 0,
+            "type": "count",
+            "value": 1
+        },
+        {
+            "id": "tucked_cards",
+            "label": "Tucked cards (1 each)",
+            "min": 0,
+            "type": "count",
+            "value": 1
+        },
+        {
+            "id": "objective_points",
+            "label": "Public objective points from the round tracker",
+            "min": 0,
+            "type": "points"
+        },
+        {
+            "id": "leftover_coins",
+            "label": "Leftover coins (1 each)",
+            "min": 0,
+            "type": "count",
+            "value": 1
+        },
+        {
+            "id": "leftover_items",
+            "label": "Leftover resources and cards (1 per 4, round down)",
+            "min": 0,
+            "per": 4,
+            "type": "count",
+            "value": 1
+        },
+        {
+            "counts_toward_total": false,
+            "id": "visible_dragons",
+            "label": "Visible dragons on your mat (only for ties)",
+            "max": 12,
+            "min": 0,
+            "type": "reference"
+        }
+    ],
+    "format": "open-score-sheet/0.4",
+    "game": {
+        "bgg_id": 410201,
+        "edition": "base game, 2-5 player multiplayer; solo Automa and expansions excluded",
+        "name": "Wyrmspan"
+    },
+    "id": "bgg-410201-base",
+    "meta": {
+        "license": "CC0-1.0",
+        "made_with": "Muse (Muse Spark 1.3), from the official rulebook",
+        "notes": "Not checked at a real table yet.",
+        "reviewed": false,
+        "source_page": "pages 12, 14-15",
+        "source_url": "https://www.dropbox.com/scl/fo/ulyfze69rb24tsgip7mn7/h/Wyrmspan/Wyr_Rulebook_r19.pdf?rlkey=ha4lz6kvkwmjaglah0lwtzjto&dl=0",
+        "updated": "2026-12-14"
+    },
+    "players": {
+        "max": 5,
+        "min": 2,
+        "scoring": "per_player"
+    },
+    "sections": [
+        {
+            "blocks": [
+                "guild_points",
+                "printed_dragon_points",
+                "end_game_ability_points",
+                "eggs",
+                "cached_resources",
+                "tucked_cards",
+                "objective_points",
+                "leftover_coins",
+                "leftover_items"
+            ],
+            "end_of_game": true,
+            "id": "end",
+            "title": "At the end of the game"
+        },
+        {
+            "blocks": [
+                "visible_dragons"
+            ],
+            "id": "ties",
+            "title": "Tie-breaks"
+        }
+    ],
+    "tests": [
+        {
+            "total": 86,
+            "values": {
+                "cached_resources": 4,
+                "eggs": 9,
+                "end_game_ability_points": 7,
+                "guild_points": 6,
+                "leftover_coins": 3,
+                "leftover_items": 11,
+                "objective_points": 12,
+                "printed_dragon_points": 38,
+                "tucked_cards": 5,
+                "visible_dragons": 10
+            }
+        },
+        {
+            "total": 103,
+            "values": {
+                "cached_resources": 8,
+                "eggs": 6,
+                "end_game_ability_points": 12,
+                "guild_points": 4,
+                "leftover_coins": 0,
+                "leftover_items": 7,
+                "objective_points": 18,
+                "printed_dragon_points": 45,
+                "tucked_cards": 9,
+                "visible_dragons": 12
+            }
+        },
+        {
+            "total": 32,
+            "values": {
+                "cached_resources": 0,
+                "eggs": 2,
+                "end_game_ability_points": 0,
+                "guild_points": 0,
+                "leftover_coins": 5,
+                "leftover_items": 3,
+                "objective_points": 4,
+                "printed_dragon_points": 20,
+                "tucked_cards": 1,
+                "visible_dragons": 7
+            }
+        }
+    ],
+    "tiebreakers": [
+        {
+            "block": "visible_dragons",
+            "order": "most"
+        },
+        {
+            "outcome": "shared"
+        }
+    ],
+    "win": "highest"
+}
