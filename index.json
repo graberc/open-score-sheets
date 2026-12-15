@@ -1,6 +1,6 @@
 {
   "format": "open-score-sheet/0.4",
-  "count": 102,
+  "count": 103,
   "sheets": [
     {
       "id": "bgg-102794-top100",
@@ -852,6 +852,18 @@
       "format": "open-score-sheet/0.1",
       "kind": "sheet",
       "updated": "2026-12-11",
+      "badge": "checked",
+      "reviewed": false
+    },
+    {
+      "id": "bgg-356873-base",
+      "name": "Lunar Rush",
+      "bgg_id": 356873,
+      "edition": "base game including solo/AI and in-box mini-expansions; team totals are the sum of individual scores",
+      "path": "sheets/356873/bgg-356873-base.json",
+      "format": "open-score-sheet/0.4",
+      "kind": "sheet",
+      "updated": "2026-12-14",
       "badge": "checked",
       "reviewed": false
     },
