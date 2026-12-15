@@ -1,6 +1,6 @@
 {
   "format": "open-score-sheet/0.4",
-  "count": 108,
+  "count": 109,
   "sheets": [
     {
       "id": "bgg-102794-top100",
@@ -660,6 +660,18 @@
       "format": "open-score-sheet/0.1",
       "kind": "sheet",
       "updated": "2026-12-11",
+      "badge": "checked",
+      "reviewed": false
+    },
+    {
+      "id": "bgg-296151-base",
+      "name": "Viscounts of the West Kingdom",
+      "bgg_id": 296151,
+      "edition": "base game, 2-4 player multiplayer; solo AI and expansions excluded",
+      "path": "sheets/296151/bgg-296151-base.json",
+      "format": "open-score-sheet/0.4",
+      "kind": "sheet",
+      "updated": "2026-12-15",
       "badge": "checked",
       "reviewed": false
     },
