@@ -1,0 +1,107 @@
+{
+  "$schema": "https://raw.githubusercontent.com/graberc/open-score-sheets/main/schema/open-score-sheet-0.4.json",
+  "blocks": [
+    {
+      "id": "got_out_safely",
+      "label": "Left by lander or shuttle, or slept in a hibernation pod",
+      "type": "check",
+      "value": 0
+    },
+    {
+      "id": "objective_done",
+      "label": "Kept objective finished when revealed at the end",
+      "type": "check",
+      "value": 0
+    },
+    {
+      "id": "alive_after_final_checks",
+      "label": "Still alive after the final infection checks",
+      "type": "check",
+      "value": 0
+    }
+  ],
+  "format": "open-score-sheet/0.4",
+  "game": {
+    "bgg_id": 381248,
+    "edition": "base game, standard semi-cooperative mode, 2-5 players; solo/co-op mode, Deadly mode and expansions excluded",
+    "name": "Nemesis: Retaliation"
+  },
+  "id": "bgg-381248-base",
+  "meta": {
+    "license": "CC0-1.0",
+    "made_with": "Muse (Muse Spark 1.3), from the official rulebook",
+    "notes": "Not checked at a real table yet.",
+    "reviewed": false,
+    "source_page": "7, 39-40",
+    "source_url": "https://awakenrealms.com/images/download/Nemesis_Retaliation/ENG/Nemesis_RT_Rulebook_210x285mm_bleed3mm%20[40%20pages]%20[lowres].pdf",
+    "updated": "2026-12-15"
+  },
+  "outcome": {
+    "results": [
+      "won",
+      "lost",
+      "no_winner"
+    ]
+  },
+  "players": {
+    "max": 5,
+    "min": 2,
+    "scoring": "per_player"
+  },
+  "sections": [
+    {
+      "blocks": [
+        "got_out_safely",
+        "objective_done",
+        "alive_after_final_checks"
+      ],
+      "end_of_game": true,
+      "id": "end",
+      "title": "At the end of the game"
+    }
+  ],
+  "tests": [
+    {
+      "result": "won",
+      "total": 0,
+      "values": {
+        "alive_after_final_checks": true,
+        "got_out_safely": true,
+        "objective_done": true
+      }
+    },
+    {
+      "result": "lost",
+      "total": 0,
+      "values": {
+        "alive_after_final_checks": true,
+        "got_out_safely": true,
+        "objective_done": false
+      }
+    },
+    {
+      "result": "lost",
+      "total": 0,
+      "values": {
+        "alive_after_final_checks": false,
+        "got_out_safely": true,
+        "objective_done": true
+      }
+    },
+    {
+      "result": "lost",
+      "total": 0,
+      "values": {
+        "alive_after_final_checks": false,
+        "got_out_safely": false,
+        "objective_done": false
+      }
+    }
+  ],
+  "win": [
+    {
+      "label": "Got out, finished your kept objective and lived through the final checks",
+      "type": "none"
+    }
+  ]
+}

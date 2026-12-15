@@ -48,7 +48,7 @@ Format: done box · game (year) · BoardGameGeek number and link · weight
 - [ ] Avalon: The Riven Veil (2026) · [BGG 402276](https://boardgamegeek.com/boardgame/402276) · weight 3.7
 - [ ] Ants (2026) · [BGG 446699](https://boardgamegeek.com/boardgame/446699) · weight 3.7
 - [x] Clash of Cultures: Monumental Edition (2021) · [BGG 299659](https://boardgamegeek.com/boardgame/299659) · weight 3.8 · PR #32
-- [ ] Nemesis: Retaliation (2025) · [BGG 381248](https://boardgamegeek.com/boardgame/381248) · weight 3.8
+- [x] Nemesis: Retaliation (2025) · [BGG 381248](https://boardgamegeek.com/boardgame/381248) · weight 3.8 · PR #33
 - [ ] -60° (2026) · [BGG 474125](https://boardgamegeek.com/boardgame/474125) · weight 3.8
 - [ ] The Great Wall (2021) · [BGG 292375](https://boardgamegeek.com/boardgame/292375) · weight 3.9
 - [ ] Shackleton Base: A Journey to the Moon (2024) · [BGG 408180](https://boardgamegeek.com/boardgame/408180) · weight 3.9
