@@ -1,0 +1,94 @@
+{
+  "$schema": "https://raw.githubusercontent.com/graberc/open-score-sheets/main/schema/open-score-sheet-0.4.json",
+  "format": "open-score-sheet/0.4",
+  "id": "bgg-5-base",
+  "game": {
+    "name": "Acquire",
+    "bgg_id": 5,
+    "edition": "base game"
+  },
+  "players": {
+    "min": 2,
+    "max": 6,
+    "scoring": "per_player"
+  },
+  "win": "highest",
+  "blocks": [
+    {
+      "id": "cash_on_hand",
+      "label": "Cash you hold before final bonuses and share sales ($)",
+      "type": "points",
+      "min": 0
+    },
+    {
+      "id": "final_stockholder_bonuses",
+      "label": "Final bonuses for chains on board, all together ($; top 2 Classic, top 3 Tycoon)",
+      "type": "points",
+      "min": 0
+    },
+    {
+      "id": "share_sales",
+      "label": "Selling shares in chains still on board ($; off-board shares $0)",
+      "type": "points",
+      "min": 0
+    }
+  ],
+  "sections": [
+    {
+      "id": "cash",
+      "title": "Cash before the final payout",
+      "blocks": [
+        "cash_on_hand"
+      ]
+    },
+    {
+      "id": "end",
+      "title": "At the end of the game",
+      "blocks": [
+        "final_stockholder_bonuses",
+        "share_sales"
+      ],
+      "end_of_game": true
+    }
+  ],
+  "tiebreakers": [
+    {
+      "outcome": "shared"
+    }
+  ],
+  "tests": [
+    {
+      "values": {
+        "cash_on_hand": 4200,
+        "final_stockholder_bonuses": 7000,
+        "share_sales": 2100
+      },
+      "total": 13300
+    },
+    {
+      "values": {
+        "cash_on_hand": 1000,
+        "final_stockholder_bonuses": 4300,
+        "share_sales": 1400
+      },
+      "total": 6700
+    },
+    {
+      "values": {
+        "cash_on_hand": 500,
+        "final_stockholder_bonuses": 3000,
+        "share_sales": 200
+      },
+      "total": 3700
+    }
+  ],
+  "meta": {
+    "made_with": "Muse (Muse Spark 1.3), from the official rulebook",
+    "license": "CC0-1.0",
+    "updated": "2026-12-14",
+    "reviewed": false,
+    "notes": "Not checked at a real table yet.",
+    "source_url": "https://renegadegamestudios.com/content/File%20Storage%20for%20site/Rulebooks/Acquire/Acquire_RGS_Rulebook_WEB.pdf",
+    "source_page": "pages 1, 9-12 and 14"
+  }
+}
