@@ -53,5 +53,5 @@ Format: done box · game (year) · BoardGameGeek number and link · weight
 - [ ] The Great Wall (2021) · [BGG 292375](https://boardgamegeek.com/boardgame/292375) · weight 3.9
 - [ ] Shackleton Base: A Journey to the Moon (2024) · [BGG 408180](https://boardgamegeek.com/boardgame/408180) · weight 3.9
 - [ ] Unconscious Mind (2024) · [BGG 329500](https://boardgamegeek.com/boardgame/329500) · weight 4.0
-- [ ] Spirit Island (2017) · [BGG 162886](https://boardgamegeek.com/boardgame/162886) · weight 4.1
+- [x] Spirit Island (2017) · [BGG 162886](https://boardgamegeek.com/boardgame/162886) · weight 4.1 · PR #34
 - [ ] Inventors of the South Tigris (2024) · [BGG 378387](https://boardgamegeek.com/boardgame/378387) · weight 4.5
