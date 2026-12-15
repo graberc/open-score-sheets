@@ -1,0 +1,210 @@
+{
+    "$schema": "https://raw.githubusercontent.com/graberc/open-score-sheets/main/schema/open-score-sheet-0.4.json",
+    "blocks": [
+        {
+            "id": "coins",
+            "label": "Coins left (1 point each)",
+            "min": 0,
+            "type": "count",
+            "value": 1
+        },
+        {
+            "id": "brocade",
+            "label": "Brocade (5 points each)",
+            "min": 0,
+            "type": "count",
+            "value": 5
+        },
+        {
+            "id": "wool",
+            "label": "Wool (4 points each)",
+            "min": 0,
+            "type": "count",
+            "value": 4
+        },
+        {
+            "id": "wine",
+            "label": "Wine (3 points each)",
+            "min": 0,
+            "type": "count",
+            "value": 3
+        },
+        {
+            "id": "cheese",
+            "label": "Cheese (2 points each)",
+            "min": 0,
+            "type": "count",
+            "value": 2
+        },
+        {
+            "id": "grain",
+            "label": "Grain, not counting bread (1 point each)",
+            "min": 0,
+            "type": "count",
+            "value": 1
+        },
+        {
+            "counts_toward_total": false,
+            "id": "trading_stations",
+            "label": "Trading Stations built, incl. Road tile (count only)",
+            "max": 10,
+            "min": 0,
+            "type": "reference"
+        },
+        {
+            "counts_toward_total": false,
+            "id": "citizens",
+            "label": "Citizens collected, incl. last Citizen and Gaming Room (count only)",
+            "max": 16,
+            "min": 0,
+            "type": "reference"
+        },
+        {
+            "counts_toward_total": false,
+            "id": "bread",
+            "label": "Bread on Bakery tile, not counted as grain (count only)",
+            "min": 0,
+            "type": "reference"
+        },
+        {
+            "counts_toward_total": false,
+            "default": 1,
+            "id": "development_status",
+            "label": "Development Status star value, +1 with Cathedral (count only)",
+            "max": 7,
+            "min": 1,
+            "type": "reference"
+        },
+        {
+            "expr": "(trading_stations + citizens + bread) * development_status",
+            "id": "stations_citizens_points",
+            "label": "Stations, Citizens and bread x Development Status",
+            "type": "formula"
+        },
+        {
+            "id": "place_tile_bonus",
+            "label": "End-game bonus points from Place tiles (Merchant House, Port, Depot)",
+            "min": 0,
+            "type": "points"
+        },
+        {
+            "counts_toward_total": false,
+            "id": "development_track_position",
+            "label": "Development track position, spaces from start (only for ties)",
+            "min": 0,
+            "type": "reference"
+        }
+    ],
+    "format": "open-score-sheet/0.4",
+    "game": {
+        "bgg_id": 420068,
+        "edition": "Big Box base game, 2-5 players; Trade & Intrigue, The Plague, Invasion, Prosperity, The Duel and solo scenarios excluded",
+        "name": "Orléans: Big Box"
+    },
+    "id": "bgg-420068-base",
+    "meta": {
+        "license": "CC0-1.0",
+        "made_with": "Muse (Muse Spark 1.3), from the official rulebook",
+        "notes": "Not checked at a real table yet.",
+        "reviewed": false,
+        "source_page": "pages 11, 52-56",
+        "source_url": "https://cdn02.plentymarkets.com/9gjbo7zbn9p8/frontend/Spiele/Orleans_Jubilaeum/Regeln/OrleansBB_Regeln_EN_WEB_klein.pdf",
+        "updated": "2026-12-15"
+    },
+    "players": {
+        "max": 5,
+        "min": 2,
+        "scoring": "per_player"
+    },
+    "sections": [
+        {
+            "blocks": [
+                "coins",
+                "brocade",
+                "wool",
+                "wine",
+                "cheese",
+                "grain",
+                "trading_stations",
+                "citizens",
+                "bread",
+                "development_status",
+                "stations_citizens_points",
+                "place_tile_bonus"
+            ],
+            "end_of_game": true,
+            "id": "end",
+            "title": "At the end of the game"
+        },
+        {
+            "blocks": [
+                "development_track_position"
+            ],
+            "id": "ties",
+            "title": "Tie-breaks"
+        }
+    ],
+    "tests": [
+        {
+            "total": 72,
+            "values": {
+                "bread": 0,
+                "brocade": 2,
+                "cheese": 3,
+                "citizens": 2,
+                "coins": 12,
+                "development_status": 4,
+                "development_track_position": 18,
+                "grain": 2,
+                "place_tile_bonus": 0,
+                "trading_stations": 6,
+                "wine": 2,
+                "wool": 1
+            }
+        },
+        {
+            "total": 103,
+            "values": {
+                "bread": 2,
+                "brocade": 1,
+                "cheese": 1,
+                "citizens": 3,
+                "coins": 5,
+                "development_status": 5,
+                "development_track_position": 24,
+                "grain": 0,
+                "place_tile_bonus": 15,
+                "trading_stations": 8,
+                "wine": 1,
+                "wool": 2
+            }
+        },
+        {
+            "total": 62,
+            "values": {
+                "bread": 3,
+                "brocade": 0,
+                "cheese": 0,
+                "citizens": 0,
+                "coins": 2,
+                "development_status": 7,
+                "development_track_position": 30,
+                "grain": 0,
+                "place_tile_bonus": 8,
+                "trading_stations": 4,
+                "wine": 1,
+                "wool": 0
+            }
+        }
+    ],
+    "tiebreakers": [
+        {
+            "block": "development_track_position",
+            "order": "most"
+        },
+        {
+            "outcome": "shared"
+        }
+    ],
+    "win": "highest"
+}
