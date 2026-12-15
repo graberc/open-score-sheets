@@ -1,6 +1,6 @@
 {
   "format": "open-score-sheet/0.4",
-  "count": 104,
+  "count": 105,
   "sheets": [
     {
       "id": "bgg-102794-top100",
@@ -1104,6 +1104,18 @@
       "format": "open-score-sheet/0.1",
       "kind": "sheet",
       "updated": "2026-12-11",
+      "badge": "checked",
+      "reviewed": false
+    },
+    {
+      "id": "bgg-420068-base",
+      "name": "Orléans: Big Box",
+      "bgg_id": 420068,
+      "edition": "Big Box base game, 2-5 players; Trade & Intrigue, The Plague, Invasion, Prosperity, The Duel and solo scenarios excluded",
+      "path": "sheets/420068/bgg-420068-base.json",
+      "format": "open-score-sheet/0.4",
+      "kind": "sheet",
+      "updated": "2026-12-15",
       "badge": "checked",
       "reviewed": false
     },
