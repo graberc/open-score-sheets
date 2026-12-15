@@ -1,6 +1,6 @@
 {
   "format": "open-score-sheet/0.4",
-  "count": 100,
+  "count": 101,
   "sheets": [
     {
       "id": "bgg-102794-top100",
@@ -792,6 +792,18 @@
       "format": "open-score-sheet/0.1",
       "kind": "sheet",
       "updated": "2026-12-11",
+      "badge": "checked",
+      "reviewed": false
+    },
+    {
+      "id": "bgg-342032-base",
+      "name": "Wild Tiled West",
+      "bgg_id": 342032,
+      "edition": "base game, 2-5 player rules (solo play excluded; wild-side boards included)",
+      "path": "sheets/342032/bgg-342032-base.json",
+      "format": "open-score-sheet/0.4",
+      "kind": "sheet",
+      "updated": "2026-12-14",
       "badge": "checked",
       "reviewed": false
     },
