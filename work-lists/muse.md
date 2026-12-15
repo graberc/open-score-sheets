@@ -33,7 +33,7 @@ Format: done box · game (year) · BoardGameGeek number and link · weight
 - [x] Everdell Duo (2025) · [BGG 425005](https://boardgamegeek.com/boardgame/425005) · weight 2.7 · PR #24
 - [x] Lunar Rush (2023) · [BGG 356873](https://boardgamegeek.com/boardgame/356873) · weight 2.8 · PR #25
 - [ ] Everdell Farshore (2023) · [BGG 394106](https://boardgamegeek.com/boardgame/394106) · weight 2.8
-- [ ] Wyrmspan (2024) · [BGG 410201](https://boardgamegeek.com/boardgame/410201) · weight 2.8
+- [x] Wyrmspan (2024) · [BGG 410201](https://boardgamegeek.com/boardgame/410201) · weight 2.8 · PR #26
 - [ ] The Witcher: Old World (2023) · [BGG 331106](https://boardgamegeek.com/boardgame/331106) · weight 2.9
 - [ ] Orléans: Big Box (2024) · [BGG 420068](https://boardgamegeek.com/boardgame/420068) · weight 3.0
 - [ ] The White Castle Duel (2025) · [BGG 438936](https://boardgamegeek.com/boardgame/438936) · weight 3.0
