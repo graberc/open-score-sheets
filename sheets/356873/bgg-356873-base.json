@@ -1,0 +1,161 @@
+{
+  "$schema": "https://raw.githubusercontent.com/graberc/open-score-sheets/main/schema/open-score-sheet-0.4.json",
+  "blocks": [
+    {
+      "id": "gc_on_track",
+      "label": "GC on score track after turn 7 market phase",
+      "min": 0,
+      "type": "points"
+    },
+    {
+      "id": "late_ship_sales",
+      "label": "GC from Earthbound ships arriving after turn 7",
+      "min": 0,
+      "type": "points"
+    },
+    {
+      "id": "non_moon_items_left",
+      "label": "Non-Moon items left in base (1 GC per full 3)",
+      "min": 0,
+      "per": 3,
+      "type": "count",
+      "value": 1
+    },
+    {
+      "id": "moon_items_left_gc",
+      "label": "GC for Moon items left in base at end values",
+      "min": 0,
+      "type": "points"
+    },
+    {
+      "id": "module_gc",
+      "label": "GC on built modules incl. Gold, best version only",
+      "min": 0,
+      "type": "points"
+    },
+    {
+      "id": "moon_wonder_gc",
+      "label": "Moon Wonder bonus GC, if using that mini-expansion",
+      "min": 0,
+      "type": "points"
+    },
+    {
+      "id": "role_card_end_gc",
+      "label": "Beginner, Faction or Challenge card end GC",
+      "type": "points"
+    },
+    {
+      "id": "ai_bid_bonus_gc",
+      "label": "AI only: leftover bid-card bonus GC",
+      "min": 0,
+      "type": "points"
+    },
+    {
+      "counts_toward_total": false,
+      "id": "final_initiative_place",
+      "label": "Final-turn initiative place, 1 first (tie-break only)",
+      "max": 4,
+      "min": 1,
+      "type": "reference"
+    }
+  ],
+  "format": "open-score-sheet/0.4",
+  "game": {
+    "bgg_id": 356873,
+    "edition": "base game including solo/AI and in-box mini-expansions; team totals are the sum of individual scores",
+    "name": "Lunar Rush"
+  },
+  "id": "bgg-356873-base",
+  "meta": {
+    "license": "CC0-1.0",
+    "made_with": "Muse (Muse Spark 1.3), from the official rulebook",
+    "notes": "Not checked at a real table yet.",
+    "reviewed": false,
+    "source_page": "pages 7-11, 18, 20-26",
+    "source_url": "https://drive.google.com/file/d/15htKi_AylexTPOgYuvR3GE03qrtWCWme/view?usp=drive_link",
+    "updated": "2026-12-14"
+  },
+  "players": {
+    "max": 4,
+    "min": 1,
+    "scoring": "per_player"
+  },
+  "sections": [
+    {
+      "blocks": [
+        "gc_on_track",
+        "late_ship_sales",
+        "non_moon_items_left",
+        "moon_items_left_gc",
+        "module_gc",
+        "moon_wonder_gc",
+        "role_card_end_gc",
+        "ai_bid_bonus_gc"
+      ],
+      "end_of_game": true,
+      "id": "end",
+      "title": "At the end of the game"
+    },
+    {
+      "blocks": [
+        "final_initiative_place"
+      ],
+      "id": "tie_breaks",
+      "title": "Tie-breaks"
+    }
+  ],
+  "tests": [
+    {
+      "total": 279,
+      "values": {
+        "ai_bid_bonus_gc": 0,
+        "final_initiative_place": 2,
+        "gc_on_track": 180,
+        "late_ship_sales": 42,
+        "module_gc": 35,
+        "moon_items_left_gc": 18,
+        "moon_wonder_gc": 0,
+        "non_moon_items_left": 14,
+        "role_card_end_gc": 0
+      }
+    },
+    {
+      "total": 234,
+      "values": {
+        "ai_bid_bonus_gc": 0,
+        "final_initiative_place": 4,
+        "gc_on_track": 95,
+        "late_ship_sales": 0,
+        "module_gc": 20,
+        "moon_items_left_gc": 6,
+        "moon_wonder_gc": 110,
+        "non_moon_items_left": 11,
+        "role_card_end_gc": 0
+      }
+    },
+    {
+      "total": 231,
+      "values": {
+        "ai_bid_bonus_gc": 45,
+        "final_initiative_place": 1,
+        "gc_on_track": 150,
+        "late_ship_sales": 36,
+        "module_gc": 0,
+        "moon_items_left_gc": 0,
+        "moon_wonder_gc": 0,
+        "non_moon_items_left": 0,
+        "role_card_end_gc": 0
+      }
+    }
+  ],
+  "tiebreakers": [
+    {
+      "block": "final_initiative_place",
+      "order": "most"
+    },
+    {
+      "outcome": "shared"
+    }
+  ],
+  "win": "highest"
+}
