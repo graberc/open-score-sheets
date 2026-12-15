@@ -29,7 +29,7 @@ Format: done box · game (year) · BoardGameGeek number and link · weight
 - [x] Invincible: The Hero-Building Game (2024) · [BGG 396251](https://boardgamegeek.com/boardgame/396251) · weight 2.5 · PR #20
 - [x] Acquire (1963) · [BGG 5](https://boardgamegeek.com/boardgame/5) · weight 2.5 · PR #21
 - [x] Neuroshima Hex (2006) · [BGG 21241](https://boardgamegeek.com/boardgame/21241) · weight 2.6 · PR #22
-- [ ] Wild Tiled West (2023) · [BGG 342032](https://boardgamegeek.com/boardgame/342032) · weight 2.7
+- [x] Wild Tiled West (2023) · [BGG 342032](https://boardgamegeek.com/boardgame/342032) · weight 2.7 · PR #23
 - [ ] Everdell Duo (2025) · [BGG 425005](https://boardgamegeek.com/boardgame/425005) · weight 2.7
 - [ ] Lunar Rush (2023) · [BGG 356873](https://boardgamegeek.com/boardgame/356873) · weight 2.8
 - [ ] Everdell Farshore (2023) · [BGG 394106](https://boardgamegeek.com/boardgame/394106) · weight 2.8
