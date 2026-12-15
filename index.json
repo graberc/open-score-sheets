@@ -1,6 +1,6 @@
 {
   "format": "open-score-sheet/0.4",
-  "count": 112,
+  "count": 113,
   "sheets": [
     {
       "id": "bgg-102794-top100",
@@ -1020,6 +1020,18 @@
       "format": "open-score-sheet/0.4",
       "kind": "sheet",
       "updated": "2026-12-14",
+      "badge": "checked",
+      "reviewed": false
+    },
+    {
+      "id": "bgg-378387-base",
+      "name": "Inventors of the South Tigris",
+      "bgg_id": 378387,
+      "edition": "base game, 2-4 player multiplayer; solo opponent excluded",
+      "path": "sheets/378387/bgg-378387-base.json",
+      "format": "open-score-sheet/0.4",
+      "kind": "sheet",
+      "updated": "2026-12-15",
       "badge": "checked",
       "reviewed": false
     },
