@@ -1,6 +1,6 @@
 {
   "format": "open-score-sheet/0.4",
-  "count": 99,
+  "count": 100,
   "sheets": [
     {
       "id": "bgg-102794-top100",
@@ -320,6 +320,18 @@
       "bgg_id": 210292,
       "edition": "base game, standard scenario, Basic Rules v3; alternate scenarios, campaign and organised-play tournament scoring excluded",
       "path": "sheets/210292/bgg-210292-base.json",
+      "format": "open-score-sheet/0.4",
+      "kind": "sheet",
+      "updated": "2026-12-14",
+      "badge": "checked",
+      "reviewed": false
+    },
+    {
+      "id": "bgg-21241-base",
+      "name": "Neuroshima Hex",
+      "bgg_id": 21241,
+      "edition": "Neuroshima Hex! 3.0 Year of Moloch edition (Portal, 2020/2021) base game; standard 2-player and 3-4 player Deathmatch only; team, One vs Two, optional-score, campaign and expansions excluded",
+      "path": "sheets/21241/bgg-21241-base.json",
       "format": "open-score-sheet/0.4",
       "kind": "sheet",
       "updated": "2026-12-14",
