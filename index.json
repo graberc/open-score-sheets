@@ -1,6 +1,6 @@
 {
   "format": "open-score-sheet/0.4",
-  "count": 107,
+  "count": 108,
   "sheets": [
     {
       "id": "bgg-102794-top100",
@@ -600,6 +600,18 @@
       "format": "open-score-sheet/0.1",
       "kind": "sheet",
       "updated": "2026-12-11",
+      "badge": "checked",
+      "reviewed": false
+    },
+    {
+      "id": "bgg-276182-base",
+      "name": "Dead Reckoning",
+      "bgg_id": 276182,
+      "edition": "base game, 2-4 player multiplayer; solo and expansions excluded, optional bonus achievement tokens included",
+      "path": "sheets/276182/bgg-276182-base.json",
+      "format": "open-score-sheet/0.4",
+      "kind": "sheet",
+      "updated": "2026-12-15",
       "badge": "checked",
       "reviewed": false
     },
