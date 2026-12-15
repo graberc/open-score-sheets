@@ -1,6 +1,6 @@
 {
   "format": "open-score-sheet/0.4",
-  "count": 111,
+  "count": 112,
   "sheets": [
     {
       "id": "bgg-102794-top100",
@@ -95,6 +95,18 @@
       "format": "open-score-sheet/0.1",
       "kind": "sheet",
       "updated": "2026-12-11",
+      "badge": "checked",
+      "reviewed": false
+    },
+    {
+      "id": "bgg-162886-base",
+      "name": "Spirit Island",
+      "bgg_id": 162886,
+      "edition": "base game, 1-4 players, one shared team score; adversaries, scenarios and thematic map enter only through Difficulty; expansions excluded",
+      "path": "sheets/162886/bgg-162886-base.json",
+      "format": "open-score-sheet/0.4",
+      "kind": "sheet",
+      "updated": "2026-12-15",
       "badge": "checked",
       "reviewed": false
     },
