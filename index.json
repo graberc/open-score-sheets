@@ -1,6 +1,6 @@
 {
   "format": "open-score-sheet/0.4",
-  "count": 110,
+  "count": 111,
   "sheets": [
     {
       "id": "bgg-102794-top100",
@@ -1032,6 +1032,18 @@
       "format": "open-score-sheet/0.1",
       "kind": "sheet",
       "updated": "2026-12-11",
+      "badge": "checked",
+      "reviewed": false
+    },
+    {
+      "id": "bgg-381248-base",
+      "name": "Nemesis: Retaliation",
+      "bgg_id": 381248,
+      "edition": "base game, standard semi-cooperative mode, 2-5 players; solo/co-op mode, Deadly mode and expansions excluded",
+      "path": "sheets/381248/bgg-381248-base.json",
+      "format": "open-score-sheet/0.4",
+      "kind": "sheet",
+      "updated": "2026-12-15",
       "badge": "checked",
       "reviewed": false
     },
