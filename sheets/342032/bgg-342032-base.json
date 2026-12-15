@@ -1,0 +1,208 @@
+{
+  "$schema": "https://raw.githubusercontent.com/graberc/open-score-sheets/main/schema/open-score-sheet-0.4.json",
+  "blocks": [
+    {
+      "id": "score_track",
+      "label": "Score track before endgame (starts at 5)",
+      "type": "points"
+    },
+    {
+      "id": "uncovered_horseshoes",
+      "label": "Uncovered horseshoes (-1 point each)",
+      "min": 0,
+      "type": "count",
+      "value": -1
+    },
+    {
+      "id": "pink_buildings",
+      "label": "Pink-sign buildings (Chapel, Ranch House, Stables)",
+      "min": 0,
+      "type": "points"
+    },
+    {
+      "id": "tombstones",
+      "label": "Tombstones (2 points each)",
+      "min": 0,
+      "type": "count",
+      "value": 2
+    },
+    {
+      "id": "ace_matching_3",
+      "label": "Ace sets of 3 matching (6 points each)",
+      "min": 0,
+      "type": "count",
+      "value": 6
+    },
+    {
+      "id": "ace_matching_4",
+      "label": "Ace sets of 4 matching (12 points each)",
+      "min": 0,
+      "type": "count",
+      "value": 12
+    },
+    {
+      "id": "ace_different_3",
+      "label": "Ace sets of 3 different (6 points each)",
+      "min": 0,
+      "type": "count",
+      "value": 6
+    },
+    {
+      "id": "ace_different_4",
+      "label": "Ace sets of 4 different (12 points each)",
+      "min": 0,
+      "type": "count",
+      "value": 12
+    },
+    {
+      "id": "pocket_aces_bonus",
+      "label": "Pocket Aces wild-side bonus (3 per matching ace)",
+      "min": 0,
+      "type": "points"
+    },
+    {
+      "id": "other_wild_side",
+      "label": "Other wild-side board endgame points",
+      "type": "points"
+    },
+    {
+      "id": "mining_points",
+      "label": "Mining track points shown by your marker",
+      "min": 0,
+      "type": "points"
+    },
+    {
+      "id": "partner_points",
+      "label": "Partner cards (all of your partners)",
+      "type": "points"
+    },
+    {
+      "counts_toward_total": false,
+      "id": "unused_gold_bullets",
+      "label": "Unused gold + bullets (only for ties)",
+      "min": 0,
+      "type": "reference"
+    }
+  ],
+  "format": "open-score-sheet/0.4",
+  "game": {
+    "bgg_id": 342032,
+    "edition": "base game, 2-5 player rules (solo play excluded; wild-side boards included)",
+    "name": "Wild Tiled West"
+  },
+  "id": "bgg-342032-base",
+  "meta": {
+    "license": "CC0-1.0",
+    "made_with": "Muse (Muse Spark 1.3), from the official rulebook",
+    "notes": "Not checked at a real table yet.",
+    "reviewed": false,
+    "source_page": "pages 7-12 and 15 (tussles, scoring, endgame, wild sides, building guide)",
+    "source_url": "https://d19y2ttatozxjp.cloudfront.net/pdfs/EN_WILD_TILED_WEST_Rulebook.pdf",
+    "updated": "2026-12-14"
+  },
+  "players": {
+    "max": 5,
+    "min": 2,
+    "scoring": "per_player"
+  },
+  "sections": [
+    {
+      "blocks": [
+        "score_track"
+      ],
+      "id": "main",
+      "title": "During the game"
+    },
+    {
+      "blocks": [
+        "uncovered_horseshoes",
+        "pink_buildings",
+        "tombstones",
+        "ace_matching_3",
+        "ace_matching_4",
+        "ace_different_3",
+        "ace_different_4",
+        "pocket_aces_bonus",
+        "other_wild_side",
+        "mining_points",
+        "partner_points"
+      ],
+      "end_of_game": true,
+      "id": "end",
+      "title": "At the end of the game"
+    },
+    {
+      "blocks": [
+        "unused_gold_bullets"
+      ],
+      "id": "tiebreaks",
+      "title": "Tie-breaks"
+    }
+  ],
+  "tests": [
+    {
+      "total": 106,
+      "values": {
+        "ace_different_3": 1,
+        "ace_different_4": 0,
+        "ace_matching_3": 1,
+        "ace_matching_4": 0,
+        "mining_points": 10,
+        "other_wild_side": 0,
+        "partner_points": 12,
+        "pink_buildings": 5,
+        "pocket_aces_bonus": 0,
+        "score_track": 62,
+        "tombstones": 4,
+        "uncovered_horseshoes": 3,
+        "unused_gold_bullets": 4
+      }
+    },
+    {
+      "total": 134,
+      "values": {
+        "ace_different_3": 0,
+        "ace_different_4": 1,
+        "ace_matching_3": 0,
+        "ace_matching_4": 1,
+        "mining_points": 15,
+        "other_wild_side": 0,
+        "partner_points": 9,
+        "pink_buildings": 10,
+        "pocket_aces_bonus": 18,
+        "score_track": 48,
+        "tombstones": 6,
+        "uncovered_horseshoes": 2,
+        "unused_gold_bullets": 1
+      }
+    },
+    {
+      "total": 0,
+      "values": {
+        "ace_different_3": 0,
+        "ace_different_4": 0,
+        "ace_matching_3": 0,
+        "ace_matching_4": 0,
+        "mining_points": 0,
+        "other_wild_side": 0,
+        "partner_points": 0,
+        "pink_buildings": 0,
+        "pocket_aces_bonus": 0,
+        "score_track": 5,
+        "tombstones": 0,
+        "uncovered_horseshoes": 5,
+        "unused_gold_bullets": 0
+      }
+    }
+  ],
+  "tiebreakers": [
+    {
+      "block": "unused_gold_bullets",
+      "order": "most"
+    },
+    {
+      "outcome": "shared"
+    }
+  ],
+  "win": "highest"
+}
