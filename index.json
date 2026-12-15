@@ -1,6 +1,6 @@
 {
   "format": "open-score-sheet/0.4",
-  "count": 105,
+  "count": 106,
   "sheets": [
     {
       "id": "bgg-102794-top100",
@@ -972,6 +972,18 @@
       "format": "open-score-sheet/0.4",
       "kind": "sheet",
       "updated": "2026-12-14",
+      "badge": "checked",
+      "reviewed": false
+    },
+    {
+      "id": "bgg-379078-base",
+      "name": "Expeditions",
+      "bgg_id": 379078,
+      "edition": "base game, 2-5 player multiplayer; solo Automa and expansions excluded",
+      "path": "sheets/379078/bgg-379078-base.json",
+      "format": "open-score-sheet/0.4",
+      "kind": "sheet",
+      "updated": "2026-12-15",
       "badge": "checked",
       "reviewed": false
     },
