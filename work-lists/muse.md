@@ -42,7 +42,7 @@ Format: done box · game (year) · BoardGameGeek number and link · weight
 - [ ] Kinfire Council (2025) · [BGG 411894](https://boardgamegeek.com/boardgame/411894) · weight 3.2
 - [x] Armello: The Board Game (2026) · [BGG 403541](https://boardgamegeek.com/boardgame/403541) · weight 3.3 · PR #29
 - [ ] Rising Sun (2018) · [BGG 205896](https://boardgamegeek.com/boardgame/205896) · weight 3.3
-- [ ] Dead Reckoning (2022) · [BGG 276182](https://boardgamegeek.com/boardgame/276182) · weight 3.4
+- [x] Dead Reckoning (2022) · [BGG 276182](https://boardgamegeek.com/boardgame/276182) · weight 3.4 · PR #30
 - [ ] Viscounts of the West Kingdom (2020) · [BGG 296151](https://boardgamegeek.com/boardgame/296151) · weight 3.5
 - [ ] Recall (2025) · [BGG 446493](https://boardgamegeek.com/boardgame/446493) · weight 3.6
 - [ ] Avalon: The Riven Veil (2026) · [BGG 402276](https://boardgamegeek.com/boardgame/402276) · weight 3.7
