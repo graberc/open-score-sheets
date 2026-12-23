@@ -1,6 +1,6 @@
 {
   "format": "open-score-sheet/0.4",
-  "count": 113,
+  "count": 114,
   "sheets": [
     {
       "id": "bgg-102794-top100",
@@ -1236,6 +1236,18 @@
       "format": "open-score-sheet/0.4",
       "kind": "sheet",
       "updated": "2026-12-14",
+      "badge": "checked",
+      "reviewed": false
+    },
+    {
+      "id": "bgg-438936-base",
+      "name": "The White Castle Duel",
+      "bgg_id": 438936,
+      "edition": "base game, 2 players",
+      "path": "sheets/438936/bgg-438936-base.json",
+      "format": "open-score-sheet/0.4",
+      "kind": "sheet",
+      "updated": "2026-12-23",
       "badge": "checked",
       "reviewed": false
     },
