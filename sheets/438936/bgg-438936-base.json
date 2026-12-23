@@ -1,0 +1,318 @@
+{
+    "$schema": "https://raw.githubusercontent.com/graberc/open-score-sheets/main/schema/open-score-sheet-0.4.json",
+    "blocks": [
+        {
+            "id": "clan_points_track",
+            "label": "Clan Points on the track (red fans, incl. any +40/+80 tile)",
+            "min": 0,
+            "type": "points"
+        },
+        {
+            "id": "coins_and_daimyo_seals",
+            "label": "Coins + Daimyo Seals left (1 point per full 5)",
+            "max": 10,
+            "min": 0,
+            "table": [
+                0,
+                0,
+                0,
+                0,
+                0,
+                1,
+                1,
+                1,
+                1,
+                1,
+                2
+            ],
+            "type": "table"
+        },
+        {
+            "id": "food_left",
+            "label": "Food left (3-6 = 1 point, 7 = 2 points)",
+            "max": 7,
+            "min": 0,
+            "table": [
+                0,
+                0,
+                0,
+                1,
+                1,
+                1,
+                1,
+                2
+            ],
+            "type": "table"
+        },
+        {
+            "id": "iron_left",
+            "label": "Iron left (3-6 = 1 point, 7 = 2 points)",
+            "max": 7,
+            "min": 0,
+            "table": [
+                0,
+                0,
+                0,
+                1,
+                1,
+                1,
+                1,
+                2
+            ],
+            "type": "table"
+        },
+        {
+            "id": "mother_of_pearl_left",
+            "label": "Mother-of-Pearl left (3-6 = 1 point, 7 = 2 points)",
+            "max": 7,
+            "min": 0,
+            "table": [
+                0,
+                0,
+                0,
+                1,
+                1,
+                1,
+                1,
+                2
+            ],
+            "type": "table"
+        },
+        {
+            "counts_toward_total": false,
+            "id": "nobori_flags",
+            "label": "Nobori flag icons (count only, points below)",
+            "min": 0,
+            "type": "reference"
+        },
+        {
+            "counts_toward_total": false,
+            "default": 1,
+            "id": "courtier_level",
+            "label": "Courtier level reached, 1 to 3 (flags score this many each)",
+            "max": 3,
+            "min": 1,
+            "type": "reference"
+        },
+        {
+            "expr": "nobori_flags * courtier_level",
+            "id": "nobori_points",
+            "label": "Nobori points (flags x Courtier level)",
+            "type": "formula"
+        },
+        {
+            "counts_toward_total": false,
+            "id": "basic_training_seals",
+            "label": "Your Clan Seals in the Basic Training Yard (count only)",
+            "max": 8,
+            "min": 0,
+            "type": "reference"
+        },
+        {
+            "counts_toward_total": false,
+            "id": "elite_training_seals",
+            "label": "Your Clan Seals in the Elite Training Yard (count only)",
+            "max": 8,
+            "min": 0,
+            "type": "reference"
+        },
+        {
+            "counts_toward_total": false,
+            "id": "katana_icons",
+            "label": "Katana icons (count only, points below)",
+            "min": 0,
+            "type": "reference"
+        },
+        {
+            "expr": "basic_training_seals * katana_icons",
+            "id": "katana_points",
+            "label": "Katana points (Basic Yard seals x katanas)",
+            "type": "formula"
+        },
+        {
+            "counts_toward_total": false,
+            "id": "kabuto_icons",
+            "label": "Kabuto icons (count only, points below)",
+            "min": 0,
+            "type": "reference"
+        },
+        {
+            "expr": "(basic_training_seals + 2 * elite_training_seals) * kabuto_icons",
+            "id": "kabuto_points",
+            "label": "Kabuto points ((Basic seals + 2 x Elite seals) x kabutos)",
+            "type": "formula"
+        },
+        {
+            "counts_toward_total": false,
+            "id": "blue_cranes",
+            "label": "Blue origami cranes (count only, points below)",
+            "min": 0,
+            "type": "reference"
+        },
+        {
+            "counts_toward_total": false,
+            "id": "white_cranes",
+            "label": "White origami cranes (count only, points below)",
+            "min": 0,
+            "type": "reference"
+        },
+        {
+            "expr": "blue_cranes * white_cranes",
+            "id": "origami_points",
+            "label": "Origami points (blue cranes x white cranes)",
+            "type": "formula"
+        },
+        {
+            "counts_toward_total": false,
+            "id": "clan_seals_placed",
+            "label": "Clan Seals you placed in total (only for ties)",
+            "max": 8,
+            "min": 0,
+            "type": "reference"
+        },
+        {
+            "counts_toward_total": false,
+            "id": "social_climbing_position",
+            "label": "Social Climbing position, higher is further (only for ties)",
+            "min": 0,
+            "type": "reference"
+        }
+    ],
+    "format": "open-score-sheet/0.4",
+    "game": {
+        "bgg_id": 438936,
+        "edition": "base game, 2 players",
+        "name": "The White Castle Duel"
+    },
+    "id": "bgg-438936-base",
+    "meta": {
+        "license": "CC0-1.0",
+        "made_with": "Muse (Muse Spark 1.3), from the official rulebook",
+        "notes": "Not checked at a real table yet.",
+        "reviewed": false,
+        "source_page": "pages 6-7, 16-17 and 20-21",
+        "source_url": "https://devirinvestments.s3.eu-west-1.amazonaws.com/media/8436607949947-Rules-EN-1.pdf",
+        "updated": "2026-12-23"
+    },
+    "players": {
+        "max": 2,
+        "min": 2,
+        "scoring": "per_player"
+    },
+    "sections": [
+        {
+            "blocks": [
+                "clan_points_track"
+            ],
+            "id": "main",
+            "title": "During the game"
+        },
+        {
+            "blocks": [
+                "coins_and_daimyo_seals",
+                "food_left",
+                "iron_left",
+                "mother_of_pearl_left",
+                "nobori_flags",
+                "courtier_level",
+                "nobori_points",
+                "basic_training_seals",
+                "elite_training_seals",
+                "katana_icons",
+                "katana_points",
+                "kabuto_icons",
+                "kabuto_points",
+                "blue_cranes",
+                "white_cranes",
+                "origami_points"
+            ],
+            "end_of_game": true,
+            "id": "end",
+            "title": "At the end of the game"
+        },
+        {
+            "blocks": [
+                "clan_seals_placed",
+                "social_climbing_position"
+            ],
+            "id": "ties",
+            "title": "Tie-breaks"
+        }
+    ],
+    "tests": [
+        {
+            "total": 57,
+            "values": {
+                "basic_training_seals": 2,
+                "blue_cranes": 5,
+                "clan_points_track": 6,
+                "clan_seals_placed": 3,
+                "coins_and_daimyo_seals": 5,
+                "courtier_level": 2,
+                "elite_training_seals": 1,
+                "food_left": 0,
+                "iron_left": 0,
+                "kabuto_icons": 2,
+                "katana_icons": 2,
+                "mother_of_pearl_left": 3,
+                "nobori_flags": 6,
+                "social_climbing_position": 4,
+                "white_cranes": 5
+            }
+        },
+        {
+            "total": 14,
+            "values": {
+                "basic_training_seals": 1,
+                "blue_cranes": 2,
+                "clan_points_track": 4,
+                "clan_seals_placed": 2,
+                "coins_and_daimyo_seals": 4,
+                "courtier_level": 1,
+                "elite_training_seals": 0,
+                "food_left": 2,
+                "iron_left": 3,
+                "kabuto_icons": 1,
+                "katana_icons": 1,
+                "mother_of_pearl_left": 7,
+                "nobori_flags": 3,
+                "social_climbing_position": 1,
+                "white_cranes": 1
+            }
+        },
+        {
+            "total": 105,
+            "values": {
+                "basic_training_seals": 3,
+                "blue_cranes": 4,
+                "clan_points_track": 28,
+                "clan_seals_placed": 7,
+                "coins_and_daimyo_seals": 10,
+                "courtier_level": 3,
+                "elite_training_seals": 2,
+                "food_left": 7,
+                "iron_left": 6,
+                "kabuto_icons": 2,
+                "katana_icons": 3,
+                "mother_of_pearl_left": 3,
+                "nobori_flags": 8,
+                "social_climbing_position": 7,
+                "white_cranes": 6
+            }
+        }
+    ],
+    "tiebreakers": [
+        {
+            "block": "clan_seals_placed",
+            "order": "most"
+        },
+        {
+            "block": "social_climbing_position",
+            "order": "most"
+        },
+        {
+            "outcome": "shared"
+        }
+    ],
+    "win": "highest"
+}
