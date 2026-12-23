@@ -1,6 +1,6 @@
 {
   "format": "open-score-sheet/0.4",
-  "count": 114,
+  "count": 115,
   "sheets": [
     {
       "id": "bgg-102794-top100",
@@ -660,6 +660,18 @@
       "format": "open-score-sheet/0.1",
       "kind": "sheet",
       "updated": "2026-12-11",
+      "badge": "checked",
+      "reviewed": false
+    },
+    {
+      "id": "bgg-292375-base",
+      "name": "The Great Wall",
+      "bgg_id": 292375,
+      "edition": "base game, standard competitive mode, 2-4 players; solo and co-op modes and expansions excluded",
+      "path": "sheets/292375/bgg-292375-base.json",
+      "format": "open-score-sheet/0.4",
+      "kind": "sheet",
+      "updated": "2026-12-23",
       "badge": "checked",
       "reviewed": false
     },
