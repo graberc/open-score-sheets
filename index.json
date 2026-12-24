@@ -1,6 +1,6 @@
 {
   "format": "open-score-sheet/0.4",
-  "count": 115,
+  "count": 116,
   "sheets": [
     {
       "id": "bgg-102794-top100",
@@ -1188,6 +1188,18 @@
       "format": "open-score-sheet/0.4",
       "kind": "sheet",
       "updated": "2026-12-14",
+      "badge": "checked",
+      "reviewed": false
+    },
+    {
+      "id": "bgg-411894-base",
+      "name": "Kinfire Council",
+      "bgg_id": 411894,
+      "edition": "base game, 2-6 players; enter the Cult as an extra column",
+      "path": "sheets/411894/bgg-411894-base.json",
+      "format": "open-score-sheet/0.4",
+      "kind": "sheet",
+      "updated": "2026-12-24",
       "badge": "checked",
       "reviewed": false
     },
