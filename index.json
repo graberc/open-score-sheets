@@ -1,6 +1,6 @@
 {
   "format": "open-score-sheet/0.4",
-  "count": 116,
+  "count": 117,
   "sheets": [
     {
       "id": "bgg-102794-top100",
@@ -1116,6 +1116,18 @@
       "format": "open-score-sheet/0.1",
       "kind": "sheet",
       "updated": "2026-12-11",
+      "badge": "checked",
+      "reviewed": false
+    },
+    {
+      "id": "bgg-394106-base",
+      "name": "Everdell Farshore",
+      "bgg_id": 394106,
+      "edition": "base game, 2-4 players; solo Captain Bonny excluded",
+      "path": "sheets/394106/bgg-394106-base.json",
+      "format": "open-score-sheet/0.4",
+      "kind": "sheet",
+      "updated": "2026-12-25",
       "badge": "checked",
       "reviewed": false
     },
