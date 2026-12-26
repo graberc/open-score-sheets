@@ -1,6 +1,6 @@
 {
   "format": "open-score-sheet/0.4",
-  "count": 117,
+  "count": 118,
   "sheets": [
     {
       "id": "bgg-102794-top100",
@@ -924,6 +924,18 @@
       "format": "open-score-sheet/0.4",
       "kind": "sheet",
       "updated": "2026-12-14",
+      "badge": "checked",
+      "reviewed": false
+    },
+    {
+      "id": "bgg-358661-base",
+      "name": "Andromeda's Edge",
+      "bgg_id": 358661,
+      "edition": "base game, 2-4 players; Escalation solo and 5th player excluded",
+      "path": "sheets/358661/bgg-358661-base.json",
+      "format": "open-score-sheet/0.4",
+      "kind": "sheet",
+      "updated": "2026-12-26",
       "badge": "checked",
       "reviewed": false
     },
