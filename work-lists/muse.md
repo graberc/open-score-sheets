@@ -1,6 +1,6 @@
 # Muse's work list
 
-Games from Chris's BoardGameGeek collection that have no score sheet yet. 42 games, easiest first
+Games from Chris's BoardGameGeek collection that have no score sheet yet. 43 games, easiest first
 (by BoardGameGeek weight, 1 = light, 5 = heavy). Only Muse works on this list; Instinct has its own,
 so the two never make the same game.
 
@@ -50,6 +50,7 @@ Format: done box · game (year) · BoardGameGeek number and link · weight
 - [x] Clash of Cultures: Monumental Edition (2021) · [BGG 299659](https://boardgamegeek.com/boardgame/299659) · weight 3.8 · PR #32
 - [x] Nemesis: Retaliation (2025) · [BGG 381248](https://boardgamegeek.com/boardgame/381248) · weight 3.8 · PR #33
 - [x] -60° (2026) · [BGG 474125](https://boardgamegeek.com/boardgame/474125) · weight 3.8 · already in the library
+- [x] Andromeda's Edge (2024) · [BGG 358661](https://boardgamegeek.com/boardgame/358661) · weight 3.8 · PR #43
 - [x] The Great Wall (2021) · [BGG 292375](https://boardgamegeek.com/boardgame/292375) · weight 3.9 · PR #39
 - [x] Shackleton Base: A Journey to the Moon (2024) · [BGG 408180](https://boardgamegeek.com/boardgame/408180) · weight 3.9 · already in the library
 - [ ] Unconscious Mind (2024) · [BGG 329500](https://boardgamegeek.com/boardgame/329500) · weight 4.0
