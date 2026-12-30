@@ -1,6 +1,6 @@
 {
   "format": "open-score-sheet/0.4",
-  "count": 120,
+  "count": 121,
   "sheets": [
     {
       "id": "bgg-102794-top100",
@@ -1320,6 +1320,18 @@
       "format": "open-score-sheet/0.4",
       "kind": "sheet",
       "updated": "2026-12-23",
+      "badge": "checked",
+      "reviewed": false
+    },
+    {
+      "id": "bgg-446493-base",
+      "name": "Recall",
+      "bgg_id": 446493,
+      "edition": "base game, 2-4 players; solo mode excluded",
+      "path": "sheets/446493/bgg-446493-base.json",
+      "format": "open-score-sheet/0.4",
+      "kind": "sheet",
+      "updated": "2026-12-30",
       "badge": "checked",
       "reviewed": false
     },
