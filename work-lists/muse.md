@@ -44,7 +44,7 @@ Format: done box · game (year) · BoardGameGeek number and link · weight
 - [x] Rising Sun (2018) · [BGG 205896](https://boardgamegeek.com/boardgame/205896) · weight 3.3 · PR #45
 - [x] Dead Reckoning (2022) · [BGG 276182](https://boardgamegeek.com/boardgame/276182) · weight 3.4 · PR #30
 - [x] Viscounts of the West Kingdom (2020) · [BGG 296151](https://boardgamegeek.com/boardgame/296151) · weight 3.5 · PR #31
-- [ ] Recall (2025) · [BGG 446493](https://boardgamegeek.com/boardgame/446493) · weight 3.6
+- [x] Recall (2025) · [BGG 446493](https://boardgamegeek.com/boardgame/446493) · weight 3.6 · PR #46
 - [ ] Avalon: The Riven Veil (2026) · [BGG 402276](https://boardgamegeek.com/boardgame/402276) · weight 3.7
 - [x] Ants (2026) · [BGG 446699](https://boardgamegeek.com/boardgame/446699) · weight 3.7 · already in the library
 - [x] Clash of Cultures: Monumental Edition (2021) · [BGG 299659](https://boardgamegeek.com/boardgame/299659) · weight 3.8 · PR #32
