@@ -1,6 +1,6 @@
 {
   "format": "open-score-sheet/0.4",
-  "count": 119,
+  "count": 120,
   "sheets": [
     {
       "id": "bgg-102794-top100",
@@ -323,6 +323,18 @@
       "format": "open-score-sheet/0.2",
       "kind": "sheet",
       "updated": "2026-12-11",
+      "badge": "checked",
+      "reviewed": false
+    },
+    {
+      "id": "bgg-205896-base",
+      "name": "Rising Sun",
+      "bgg_id": 205896,
+      "edition": "base game, 3-5 players; expansions excluded",
+      "path": "sheets/205896/bgg-205896-base.json",
+      "format": "open-score-sheet/0.4",
+      "kind": "sheet",
+      "updated": "2026-12-30",
       "badge": "checked",
       "reviewed": false
     },
