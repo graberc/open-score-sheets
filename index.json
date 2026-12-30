@@ -1,6 +1,6 @@
 {
   "format": "open-score-sheet/0.4",
-  "count": 118,
+  "count": 119,
   "sheets": [
     {
       "id": "bgg-102794-top100",
@@ -395,6 +395,18 @@
       "format": "open-score-sheet/0.1",
       "kind": "sheet",
       "updated": "2026-12-11",
+      "badge": "checked",
+      "reviewed": false
+    },
+    {
+      "id": "bgg-227935-base",
+      "name": "Wonderland's War",
+      "bgg_id": 227935,
+      "edition": "base game, 2-5 players; expansions excluded",
+      "path": "sheets/227935/bgg-227935-base.json",
+      "format": "open-score-sheet/0.4",
+      "kind": "sheet",
+      "updated": "2026-12-30",
       "badge": "checked",
       "reviewed": false
     },
