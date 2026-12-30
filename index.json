@@ -1,6 +1,6 @@
 {
   "format": "open-score-sheet/0.4",
-  "count": 121,
+  "count": 122,
   "sheets": [
     {
       "id": "bgg-102794-top100",
@@ -1188,6 +1188,18 @@
       "format": "open-score-sheet/0.4",
       "kind": "sheet",
       "updated": "2026-12-11",
+      "badge": "checked",
+      "reviewed": false
+    },
+    {
+      "id": "bgg-402276-base",
+      "name": "Avalon: The Riven Veil",
+      "bgg_id": 402276,
+      "edition": "base game, 2-4 players; expansions excluded",
+      "path": "sheets/402276/bgg-402276-base.json",
+      "format": "open-score-sheet/0.4",
+      "kind": "sheet",
+      "updated": "2026-12-30",
       "badge": "checked",
       "reviewed": false
     },
