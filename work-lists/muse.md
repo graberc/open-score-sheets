@@ -37,7 +37,7 @@ Format: done box · game (year) · BoardGameGeek number and link · weight
 - [ ] The Witcher: Old World (2023) · [BGG 331106](https://boardgamegeek.com/boardgame/331106) · weight 2.9
 - [x] Orléans: Big Box (2024) · [BGG 420068](https://boardgamegeek.com/boardgame/420068) · weight 3.0 · PR #27
 - [x] The White Castle Duel (2025) · [BGG 438936](https://boardgamegeek.com/boardgame/438936) · weight 3.0 · PR #38
-- [ ] Wonderland's War (2022) · [BGG 227935](https://boardgamegeek.com/boardgame/227935) · weight 3.1
+- [x] Wonderland's War (2022) · [BGG 227935](https://boardgamegeek.com/boardgame/227935) · weight 3.1 · PR #44
 - [x] Expeditions (2023) · [BGG 379078](https://boardgamegeek.com/boardgame/379078) · weight 3.1 · PR #28
 - [x] Kinfire Council (2025) · [BGG 411894](https://boardgamegeek.com/boardgame/411894) · weight 3.2 · PR #40
 - [x] Armello: The Board Game (2026) · [BGG 403541](https://boardgamegeek.com/boardgame/403541) · weight 3.3 · PR #29
